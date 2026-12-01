@@ -253,7 +253,11 @@
   // is kept in localStorage, so ordinary browsing does not send extra requests to ChabadOne.
   function cachedPage(key, ttl, url, parse, done) {
     var now = Date.now();
-    try { var c = JSON.parse(localStorage.getItem(key) || "null"); if (c && now - c.at < ttl) { done(c.d); return; } } catch (e) {}
+    // A failed fetch (nothing, or an empty list) is kept for two minutes only. It used to be kept for the full
+    // time: one bad answer from ChabadOne and that visitor's homepage had no quotes for six hours (Levi's
+    // computer, Nov 30).
+    function empty(v) { return v == null || (Array.isArray(v) && !v.length); }
+    try { var c = JSON.parse(localStorage.getItem(key) || "null"); if (c && now - c.at < (empty(c.d) ? Math.min(ttl, 120000) : ttl)) { done(c.d); return; } } catch (e) {}
     if (!url || !window.fetch || !window.DOMParser) { done(null); return; }
     function save(v) { try { localStorage.setItem(key, JSON.stringify({ at: Date.now(), d: v })); } catch (e) {} done(v); }
     fetch(url, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.text() : ""; })
@@ -1991,10 +1995,14 @@
      course page. The event's own banner picture (the same art with JLI's lettering) is left out, since the
      band now does its job. The form itself is ChabadOne's and is not touched. */
   function registrationCourse() {
-    if (!/cc-v2/.test(html.className) || !window.fetch || !window.ccBase) { return; }
-    if (!/\/tools\/events\/register/i.test(location.pathname)) { return; }
+    // theme.css keeps a registration page's title band and form unseen until this function has decided
+    // (Levi, Nov 30: the page flashed ChabadOne's own event header for half a second before the course
+    // band replaced it). done() lets the page show; the stylesheet also lets go by itself after 3 seconds.
+    function done() { addClass(html, "cc-reg-done"); }
+    if (!/cc-v2/.test(html.className) || !window.fetch || !window.ccBase) { done(); return; }
+    if (!/\/tools\/events\/register/i.test(location.pathname)) { done(); return; }
     var m = /eventid[=\/](\d+)/i.exec(location.pathname + location.search), head = q("header.article-header");
-    if (!m || !head || !q("#co_body_container") || q(".cc-regtop")) { return; }
+    if (!m || !head || !q("#co_body_container") || q(".cc-regtop")) { done(); return; }
     fetch(window.ccBase + "course-pages.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       var all = (data && data.courses) || {}, slug = "", c = null;
       Object.keys(all).forEach(function (k) { if (new RegExp("eventid=" + m[1] + "(\\D|$)").test(all[k].register || "")) { slug = k; c = all[k]; } });
@@ -2046,7 +2054,7 @@
         form.style.setProperty("--cc-ink", dark);
         form.style.setProperty("--cc-tint", "color-mix(in srgb, " + main + " 8%, #fff)");
       }
-    }).catch(function () {});
+    }).catch(function () {}).then(done);
   }
 
   /* The "Date" line of a registration page is ChabadOne's own, made from the event's settings. An event saved

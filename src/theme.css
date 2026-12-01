@@ -2610,3 +2610,11 @@ html body.cco_body #RegisterSinglePage .reservation:not(:last-child) .embedded_f
 /* A form page that opens with a designed section (the menorah lighting page): ChabadOne's 40px of form padding
    left a white band between the header and the section (Levi, Nov 27). */
 html body.cco_body form.userform-form .form-all:has(.form-line:first-child .cc-landing) { padding-top: 0 !important; }
+/* Registration pages: nothing of the page body is seen until theme.js has decided whether this event gets a
+   course band (html.cc-reg-done). Before, ChabadOne's own title band and event header showed for half a second
+   and were then replaced (Levi, Nov 30). If the script never runs, the page shows by itself after 3 seconds. */
+@keyframes cc-reg-show { to { opacity: 1; } }
+html.cc-v2 body.cco_body:has(#RegisterSinglePage) header.article-header,
+html.cc-v2 body.cco_body #co_body_container:has(#RegisterSinglePage) { opacity: 0; animation: cc-reg-show .01s linear 3s forwards; }
+html.cc-v2.cc-reg-done body.cco_body:has(#RegisterSinglePage) header.article-header,
+html.cc-v2.cc-reg-done body.cco_body #co_body_container:has(#RegisterSinglePage) { opacity: 1; animation: none; }
