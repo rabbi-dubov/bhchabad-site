@@ -14,6 +14,17 @@
   if (window.__ccThemeLoaded) { return; }
   window.__ccThemeLoaded = true;
 
+  /* Short addresses that ChabadOne will not hand over as a Virtual Path ("reserved path": Chabad.org's own
+     section lives there). The visitor is sent on to our page as soon as this script runs, before anything
+     is built. Levi, Nov 30: /kabbalah goes to the Kabbalah course page; he does not mind that Chabad.org's
+     Kabbalah section can then no longer be reached on this site. Ordinary short addresses belong in
+     Site Control > Settings > Virtual Paths, not here. */
+  var SHORT_PATHS = { "/kabbalah": "/7645563" };
+  try {
+    var shortTo = SHORT_PATHS[location.pathname.toLowerCase().replace(/\/(default\.asp)?$/, "")];
+    if (shortTo) { html.style.visibility = "hidden"; location.replace(shortTo); return; }
+  } catch (e) {}
+
   /* The look (launch switch, Nov 27, 2026). The new look (html.cc-v2; theme.css section 25 onward) is what
      every visitor gets: LOOK_DEFAULT = "next". Adding "?look=now" to any address brings the previous look back
      for that browser only (a way back if a page misbehaves); "?look=next" returns to the new one.
