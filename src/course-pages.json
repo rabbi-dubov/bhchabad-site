@@ -1,5 +1,5 @@
 {
-  "_about": "One entry per course page of the new look (theme.js coursePageNext draws every course from this file with one template). Built into test/ and live/ as course-pages.json by tools/build.mjs. Pictures are addresses only: JLI's own public files or pictures already on ChabadOne; no picture files live in this repo. A \"Can I get CE credits?\" answer goes in a course's faq only when that course really offers them (Levi, Nov 27).",
+  "_about": "One entry per course page of the new look (theme.js coursePageNext draws every course from this file with one template). Built into test/ and live/ as course-pages.json by tools/build.mjs. Pictures are addresses only: JLI's own public files or pictures already on ChabadOne; no picture files live in this repo. A \"Can I get CE credits?\" answer goes in a course's faq only when that course really offers them (Levi, Nov 27). Dates (Levi, Nov 30): every course has \"kind\" (jli, rcs...), \"starts\" and \"ends\" (YYYY-MM-DD, first and last class). theme.js (courseTimeline) writes the status of a closed or finished course from them: its bar, its Status fact, its \"Next course\" button and the words that replace {next} in closing.text all point to the open course of the same kind that starts soonest. So a new course is added with its own facts only; no older course is edited. \"state\": \"closed\" still marks registration as closed before the last class.",
   "courses": {
     "missing-piece": {
       "page": "7645556",
@@ -149,15 +149,14 @@
         "M560 -40 700 41 700 203 560 284 420 203 420 41Z",
         "M610 430 720 494 720 620 610 684 500 620 500 494Z"
       ],
-      "lessonsShape": "hex"
+      "lessonsShape": "hex",
+      "kind": "jli",
+      "starts": "2027-01-20",
+      "ends": "2027-02-24"
     },
     "kabbalah": {
       "page": "7645563",
       "state": "closed",
-      "next": {
-        "text": "Next course: The Missing Piece",
-        "course": "missing-piece"
-      },
       "colors": {
         "bg": "#DDD8CC",
         "ink": "#2F2A1F",
@@ -179,7 +178,7 @@
       "em": "Architecture",
       "lead": "Reincarnation, soulmates, dreams, names: what these and other mysteries reveal about the hidden design of your life.",
       "note": "",
-      "bar": "Registration has closed",
+      "bar": "",
       "price": "",
       "about": {
         "lead": "Life begins before earth.",
@@ -202,11 +201,6 @@
         [
           "Teacher",
           "Rabbi Levi Dubov",
-          ""
-        ],
-        [
-          "Status",
-          "Registration closed",
           ""
         ]
       ],
@@ -267,9 +261,12 @@
       "closing": {
         "title": "Missed this",
         "em": "one?",
-        "text": "The next course starts in January. Or tell us you’d like this one to come back.",
+        "text": "{next} Or tell us you’d like this one to come back.",
         "ask": "Ask for this course again"
-      }
+      },
+      "kind": "jli",
+      "starts": "2026-10-27",
+      "ends": "2026-12-02"
     },
     "genesis": {
       "page": "7593500",
@@ -418,7 +415,10 @@
         "or $20 a session"
       ],
       "lessonsZoom": true,
-      "regArt": "fit"
+      "regArt": "fit",
+      "kind": "rcs",
+      "starts": "2026-11-17",
+      "ends": "2027-05-18"
     }
   }
 }

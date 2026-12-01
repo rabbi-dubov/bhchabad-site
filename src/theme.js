@@ -1880,6 +1880,42 @@
     Object.keys(cfg.pages || {}).forEach(function (k) { if (cfg.pages[k] === slug) { id = k; } });
     return id ? "/" + id : cfg.host + "?course=" + slug;
   }
+  /* A course's status writes itself from its dates (Levi, Nov 30: "is there some way to make that automatic,
+     or part of the workflow of putting in each new course?"). course-pages.json gives every course "kind",
+     "starts" and "ends" (first and last class). For a course whose registration has closed (state "closed")
+     or whose last class has passed, this returns a copy whose bar, Status fact, "Next course" button and
+     closing text point to the next course of its kind: the open one that starts soonest. An open course whose
+     last class has passed stops offering registration by itself. Nothing on an old course is edited by hand
+     when a new course is added. */
+  function courseTimeline(c, slug, all) {
+    var now = new Date(), today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+    function ended(x) { return !!x.ends && today > x.ends; }
+    var over = ended(c);
+    if (c.state !== "closed" && !over) { return c; }
+    var next = null, nextSlug = "";
+    Object.keys(all || {}).forEach(function (k) {
+      var x = all[k];
+      if (k === slug || x.state === "closed" || ended(x) || !x.starts || (c.kind && x.kind !== c.kind)) { return; }
+      if (!next || x.starts < next.starts) { next = x; nextSlug = k; }
+    });
+    var LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+    var m = next ? /^(\d{4})-(\d\d)-(\d\d)$/.exec(next.starts) : null;
+    var shortDay = m ? LONG[+m[2] - 1].slice(0, 3) + " " + (+m[3]) : "", longDay = m ? LONG[+m[2] - 1] + " " + (+m[3]) : "";
+    var out = {};
+    Object.keys(c).forEach(function (k) { out[k] = c[k]; });
+    out.state = "closed";
+    var running = !!next && next.starts <= today;   // the next course has already begun and still takes people
+    out.bar = (over ? "This course has finished" : "Registration has closed") + (shortDay && !running ? " \u00b7 next course starts " + shortDay : "");
+    out.price = ""; out.priceShort = null;
+    if (!c.next && next) { out.next = { course: nextSlug, text: (running ? "Current course: " : "Next course: ") + next.title }; }
+    out.facts = (c.facts || []).filter(function (f) { return !/^(status|fee)$/i.test(f[0]); })
+      .concat([["Status", over ? "Finished" : "Registration closed", next ? (running ? "Now: " + next.title : "Next: " + next.title + (shortDay ? ", from " + shortDay : "")) : ""]]);
+    var cl = c.closing && c.state === "closed" ? c.closing : { title: "Missed this", em: "one?", text: "{next} Or tell us you\u2019d like this one to come back.", ask: "Ask for this course again" };
+    out.closing = { title: cl.title, em: cl.em, ask: cl.ask,
+      text: String(cl.text || "").replace("{next}", !next ? "" : running ? "The current course is " + next.title + "." : "The next course, " + next.title + (longDay ? ", starts " + longDay : " is open") + ".")
+        .replace(/^\s+/, "").replace(/^Or (\w)/, function (all0, ch) { return ch.toUpperCase(); }) };
+    return out;
+  }
   function buildCourse(c) {
     var open = c.state !== "closed", col = c.colors || {}, vars = [];
     Object.keys(col).forEach(function (k) { if (/^#[0-9a-f]{3,8}$/i.test(col[k])) { vars.push("--cp-" + k.replace(/[A-Z]/g, function (x) { return "-" + x.toLowerCase(); }) + ":" + col[k]); } });
@@ -2018,6 +2054,7 @@
     fetch(window.ccBase + "course-pages.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       var all = (data && data.courses) || {}, slug = "", c = null;
       Object.keys(all).forEach(function (k) { if (new RegExp("eventid=" + m[1] + "(\\D|$)").test(all[k].register || "")) { slug = k; c = all[k]; } });
+      if (c) { c = courseTimeline(c, slug, all); }
       if (!c || c.state === "closed" || q(".cc-regtop")) { return; }
       // The stylesheet and this script reach browsers separately, and the file host can hand out a new script
       // with an older stylesheet for a while (it did on Nov 27: the band came out unstyled, with the art at
@@ -2159,6 +2196,7 @@
     fetch(window.ccBase + "course-pages.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       var c = data && data.courses && data.courses[slug];
       if (!c) { done(); return; }
+      c = courseTimeline(c, slug, data.courses);
       var page = buildCourse(c);
       qa(":scope > *", holder).forEach(function (n) { n.hidden = true; n.setAttribute("aria-hidden", "true"); addClass(n, "cc-cp-parked"); });
       holder.appendChild(page);
