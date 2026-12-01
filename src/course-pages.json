@@ -174,12 +174,12 @@
       "banner": "https://w2.chabad.org/media/images/1398/bfrD13982964.jpg",
       "art": "https://jli-marketing.web.app/chabadone-minisite/theme/assets/about-main.jpg",
       "artAlt": "Course art: a collage of an old key, an eye, a record and a diagram of the sefirot",
-      "eyebrow": "JLI course · Fall 2026 · Now in session",
+      "eyebrow": "JLI course · Fall 2026",
       "title": "Kabbalah and the Hidden Architecture of You",
       "em": "Architecture",
       "lead": "Reincarnation, soulmates, dreams, names: what these and other mysteries reveal about the hidden design of your life.",
       "note": "",
-      "bar": "In session · registration has closed",
+      "bar": "Registration has closed",
       "price": "",
       "about": {
         "lead": "Life begins before earth.",
@@ -206,7 +206,7 @@
         ],
         [
           "Status",
-          "In session, registration closed",
+          "Registration closed",
           ""
         ]
       ],
