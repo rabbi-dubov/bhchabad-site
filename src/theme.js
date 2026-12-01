@@ -21,7 +21,8 @@
      Site Control > Settings > Virtual Paths, not here. */
   var SHORT_PATHS = { "/kabbalah": "/7645563" };
   try {
-    var shortTo = SHORT_PATHS[location.pathname.toLowerCase().replace(/\/(default\.asp)?$/, "")];
+    // "/kabbalah" arrives here as "/kabbalah/default.htm" (by way of "/kabbalah/default.asp")
+    var shortTo = SHORT_PATHS[location.pathname.toLowerCase().replace(/\/(default\.(asp|htm))?$/, "")];
     if (shortTo) { html.style.visibility = "hidden"; location.replace(shortTo); return; }
   } catch (e) {}
 
