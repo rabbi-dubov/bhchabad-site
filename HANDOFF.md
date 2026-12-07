@@ -508,3 +508,4 @@ ext-genesis-body.html` (it carries a contact email and phone); render-tested in 
 - 2026-11-30 · Levi (chat) · Asked that a closed course point to the upcoming one without hand edits: course dates and `courseTimeline` in test v20261201.0419; guide updated.
 - 2026-11-30 · Levi (chat) · "Yes, release": v20261201.0419 released and checked live (Kabbalah page, The Missing Piece page, registration 24326 without submitting, homepage).
 - 2026-12-01 · Levi (chat) · Welcome album widened from five photos to ten for variety, tefillin photo added at his word; live.
+- 2026-12-06 · Levi (chat) · Year-end campaign 2026 "Growing the Light" (campaign 5079, page /7654251) is live: title, tagline, message, receipt note and the site's colours (in the campaign's own style box). bhchabad.org/campaign now opens it. Still open: campaign picture (Levi picks), the same rules for all campaigns in theme.css section 31 (branch only, not built or released).
