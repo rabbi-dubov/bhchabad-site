@@ -120,3 +120,5 @@ donation-summary::part(main){background:#F7F2ED!important;border:1px solid #E7DE
 #fs-donate-form .fs-btn-donate:hover,.featherlight .fs-btn-donate:hover,.fs-thank-you .fs-btn:hover{background-color:#E0661F!important;}
 #fs-donate-form .fs-btn-donate .cs-loader-inner{color:#2A1206!important;}
 .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-unit .fs-countdown-description{font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;text-transform:uppercase;}
+/* Share icons in the top bar hidden (Levi, Dec 7). The share icons on the thank-you screen stay. */
+.fs-root .fs-header-top .fs-share-tools{display:none!important;}
