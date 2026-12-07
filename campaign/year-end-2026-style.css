@@ -1,0 +1,122 @@
+:root,.fs-root{--cm-ink:#4E0A29;--cm-primary:#7E1735;--cm-hover:#651129;--cm-orange:#F27730;--cm-cream:#F7F2ED;--cm-soft:#FBEDE3;--cm-apricot:#F4B48A;--cm-text:#2A2325;--cm-muted:#655A5C;--cm-line:#E7DED7;}
+html body.cco_body .glyphicon{font-family:"Glyphicons Halflings"!important;}
+.fs-root a:focus-visible,.fs-root button:focus-visible,.fs-root input:focus-visible,.fs-root select:focus-visible{outline:2px solid var(--cm-primary)!important;outline-offset:2px;}
+.fs-root .fs-header{background:radial-gradient(120% 150% at 50% 0%,#7E1735 0%,#4E0A29 55%,#2F0619 100%)!important;border-bottom:0!important;}
+.fs-root .fs-header:before{background:transparent!important;}
+.fs-root .fs-header .page-header{border:0!important;}
+.fs-root .fs-header .page-header h1{color:var(--cm-cream)!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em;line-height:1.05;}
+.fs-root .fs-header .page-header h1 span{font-size:clamp(40px,6vw,72px);}
+.fs-root .fs-header .page-header h1 small{color:var(--cm-apricot)!important;font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:13px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.fs-root .fs-header .page-header h2{color:var(--cm-apricot)!important;font-weight:400;font-style:italic;}
+.fs-root .donate-button .donate-button-text{border-radius:999px!important;border:1.5px solid rgba(247,242,237,.6)!important;background:transparent!important;color:var(--cm-cream)!important;font-weight:600;text-transform:none!important;letter-spacing:0;cursor:pointer;transition:background-color .15s,border-color .15s;}
+.fs-root .donate-button.about-modal-btn .donate-button-text:hover{background:rgba(247,242,237,.14)!important;border-color:var(--cm-cream)!important;}
+.fs-root .donate-button:not(.about-modal-btn) .donate-button-text{background:var(--cm-orange)!important;border-color:var(--cm-orange)!important;color:#2A1206!important;}
+.fs-root .donate-button:not(.about-modal-btn) .donate-button-text:hover{background:#E0661F!important;border-color:#E0661F!important;}
+.fs-root .fs-header-top,.fs-root .fs-header-top .fs-logo-container{border-color:var(--cm-line)!important;}
+.fs-root .fs-header-top div.fs-bottom-triangle-border polygon{fill:var(--cm-line)!important;}
+.fs-root .a2a_kit .a2a_svg{background-color:var(--cm-ink)!important;border-radius:999px!important;}
+.fs-root .donate-now,.fs-root .fs-btn{background-color:var(--cm-orange)!important;color:#2A1206!important;border:0!important;border-radius:999px!important;font-weight:600;text-transform:none!important;box-shadow:none!important;transition:background-color .15s;}
+.fs-root .donate-now:hover,.fs-root .fs-btn:hover{background-color:#E0661F!important;}
+.fs-root .fs-btn .glyphicon{font-size:.65em!important;margin-left:6px;top:0;}
+.fs-root .fs-goal{background-color:var(--cm-cream)!important;background-image:none!important;color:var(--cm-ink)!important;border-bottom:1px solid var(--cm-line);}
+.fs-root .fs-goal .fs-goal-text,.fs-root .fs-goal .fs-goal-text strong{color:var(--cm-muted)!important;font-family:"Instrument Sans",system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.14em;font-size:14px!important;font-weight:700;}
+.fs-root .fs-goal .fs-goal-text .fs-goal-amount{color:var(--cm-ink)!important;font-family:"Instrument Serif",Georgia,serif!important;font-size:48px!important;font-weight:400;letter-spacing:0;text-transform:none;}
+.fs-root .fs-goal .fs-goal-graph{background:#fff!important;border:1px solid var(--cm-line);}
+.fs-root .fs-goal .fs-goal-graph .fs-goal-graph-fill{background:var(--cm-primary)!important;}
+.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text,.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text span{color:var(--cm-ink)!important;}
+.fs-root .fs-goal .fs-goal-graph-value{white-space:nowrap;}
+.fs-root .fs-campaign-info{background:#fff!important;border-bottom:0!important;}
+.fs-root .fs-countdowndonate .fs-right-triangle,.fs-root .fs-countdowndonate .fs-bottom-triangle,.fs-root .fs-countdowndonate .fs-left-border-triangle,.fs-root .fs-countdowndonate .fs-left-triangle,.fs-root .fs-countdowndonate .fs-top-border-triangle,.fs-root .fs-countdowndonate .fs-top-triangle{display:none!important;}
+.fs-root .fs-countdowndonate .fs-countdown,.fs-root .fs-countdowndonate .fs-donate{border-radius:24px!important;padding:30px 20px!important;}
+.fs-root .fs-countdown{background-color:var(--cm-ink)!important;background-image:none!important;color:var(--cm-cream)!important;}
+.fs-root .fs-countdown .fs-countdown-widget .fs-countdown-number{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400;color:var(--cm-cream)!important;}
+.fs-root .fs-countdown .fs-countdown-widget .fs-countdown-unit .fs-countdown-description{color:var(--cm-apricot)!important;letter-spacing:.14em;}
+.fs-root .fs-countdown .fs-countdown-widget .fs-countdown-sep{color:var(--cm-orange)!important;}
+.fs-root .fs-countdown h3,.fs-root .fs-countdown .fs-countdown-message{color:var(--cm-cream)!important;}
+.fs-root .fs-countdown h3 strong{color:var(--cm-apricot)!important;font-style:italic;font-weight:400!important;text-transform:lowercase!important;}
+.fs-root .fs-donate{background-color:var(--cm-soft)!important;display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px 18px;}
+.fs-root .fs-donate .fs-donate-amounts,.fs-root .fs-donate .button-wrapper{width:auto!important;float:none!important;margin:0!important;padding:0!important;}
+.fs-root .fs-donate .fs-donate-amounts{color:var(--cm-ink)!important;font-family:"Instrument Serif",Georgia,serif!important;font-size:40px!important;display:flex;align-items:center;gap:8px;}
+.fs-root .fs-donate .fs-donate-amounts .fs-amount{color:var(--cm-ink)!important;font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:26px!important;font-weight:600;width:140px!important;height:56px;background:#fff!important;border-radius:14px!important;border:1px solid var(--cm-line)!important;}
+.fs-root .fs-donate .fs-donate-amounts .fs-amount:focus{border-color:var(--cm-primary)!important;box-shadow:0 0 0 3px rgba(126,23,53,.15);outline:0!important;}
+.fs-root .fs-donate .fs-btn{font-size:19px!important;padding:14px 28px!important;margin:0!important;}
+.fs-root .fs-about-text{max-height:none!important;overflow:visible!important;}
+.fs-root .fs-about-text .fs-btn-read-more{display:none!important;}
+.fs-root .fs-about h3{color:var(--cm-ink)!important;font-size:clamp(32px,3.4vw,44px)!important;font-weight:400;line-height:1.1;margin:0 0 12px;}
+.fs-root .fs-about h4{color:var(--cm-primary)!important;font-size:22px!important;font-weight:400;line-height:1.3;margin:16px 0 10px;}
+.fs-root .fs-about p{color:var(--cm-text)!important;font-size:17px;line-height:1.65;margin:0 0 14px;}
+.fs-root .fs-about-text h4:nth-last-of-type(-n+2){font-size:20px!important;margin:2px 0;}
+.fs-root .fs-partners>div{background:var(--cm-cream)!important;border-top-color:var(--cm-line)!important;border-radius:24px;}
+.fs-root .fs-partners h3,.fs-root .fs-partners h3 span,.fs-root .donar-section .nav-tabs .nav-item.active .nav-link{color:var(--cm-ink)!important;border-bottom-color:var(--cm-ink)!important;text-transform:none!important;}
+.fs-root .donar-section{background:var(--cm-cream)!important;}
+.fs-root .donate-members .donates_user .donate-A{background:var(--cm-primary)!important;color:#fff!important;}
+.fs-root .donate-members .donates_user .donate-A .donate-triangle{border-right-color:var(--cm-primary)!important;}
+.fs-root .donate-members .donates_user .left_userd .user-name{color:var(--cm-ink)!important;}
+.fs-root .fs-footer{background:#2F0619!important;color:var(--cm-cream)!important;}
+.fs-root .fs-footer h3{color:var(--cm-apricot)!important;}
+.fs-root .fs-footer a{color:var(--cm-cream)!important;}
+.featherlight{background:rgba(47,6,25,.78)!important;}
+.featherlight .featherlight-content{border:0!important;border-radius:24px!important;box-shadow:0 24px 60px rgba(47,6,25,.4)!important;background:#fff!important;}
+.fs-open-donate-form .fs-full-donate-form .fs-donate-inner{border:0!important;border-radius:24px!important;box-shadow:0 24px 60px rgba(47,6,25,.4)!important;}
+#fs-donate-form .fs-donate-header{background:#F7F2ED!important;border-bottom:1px solid #E7DED7;padding:20px 15px!important;}
+#fs-donate-form .fs-donate-header .fs-text{color:#4E0A29!important;font-size:inherit!important;}
+#fs-donate-form .fs-donate-header .fs-text h2{color:#4E0A29!important;font-size:34px!important;font-weight:400!important;line-height:1.1;}
+#fs-donate-form .fs-donate-header .fs-btn-close,.fs-thank-you .fs-title .fs-btn-close{background:transparent!important;color:#655A5C!important;font-size:18px;}
+#fs-donate-form .fs-donate-header .fs-btn-close:hover,.fs-thank-you .fs-title .fs-btn-close:hover{background:transparent!important;color:#4E0A29!important;}
+#fs-donate-form .fs-donate-header .fs-btn-close .glyphicon{font-size:1em!important;margin:0;}
+#fs-donate-form .fs-donate-body .fs-donate-section h3{color:#4E0A29!important;font-size:26px!important;font-weight:400!important;margin:22px 0 12px!important;}
+#fs-donate-form .infield-label label,#fs-donate-form input,#fs-donate-form select,#fs-donate-form .fs-donate-body{font-family:"Instrument Sans",system-ui,sans-serif!important;}
+#fs-donate-form .fs-donation-options .fs-donation-option{margin:0 6px 8px 0;}
+#fs-donate-form .fs-donation-options .fs-donation-option span.fs-option-name>*{background:#fff!important;border:1px solid #E7DED7!important;color:#4E0A29!important;font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:17px!important;font-weight:600!important;padding:10px 16px!important;border-radius:999px!important;line-height:1.3;transition:background-color .15s,border-color .15s,color .15s;}
+#fs-donate-form .fs-donation-options .fs-donation-option span.fs-option-name>*:hover{border-color:#7E1735!important;}
+#fs-donate-form .fs-donation-options .fs-donation-option.selected .fs-option-name>div,#fs-donate-form .fs-donation-options .fs-donation-option.fs-other label.selected{background:#7E1735!important;border-color:#7E1735!important;color:#fff!important;}
+#fs-donate-form .fs-donation-options .fs-donation-option.selected .fs-option-name>div:before,#fs-donate-form .fs-donation-options .fs-donation-option.fs-other label.selected:before{display:none!important;}
+#fs-donate-form .fs-donation-options .fs-donation-option input[type="radio"]:focus-visible~.fs-option-name>*{outline:2px solid #7E1735;outline-offset:2px;}
+#fs-donate-form .fs-other-amount{margin-top:8px;}
+#fs-donate-form .fs-other-amount .input-group-addon{background:#F7F2ED;border:1px solid #E7DED7;border-right:0;border-radius:12px 0 0 12px;color:#4E0A29;font-weight:600;}
+#fs-donate-form .fs-other-amount .form-control{background:#fff!important;border:1px solid #E7DED7!important;border-radius:0 12px 12px 0!important;height:44px;font-size:17px;color:#2A2325;box-shadow:none!important;}
+#fs-donate-form input[type="checkbox"]{accent-color:#7E1735;width:16px;height:16px;top:3px!important;}
+#fs-donate-form .fs-donate-section .checkbox label{color:#2A2325!important;font-size:15px;line-height:1.45;padding-left:26px;}
+#fs-donate-form .fs-donate-section .checkbox input:checked~label{color:#4E0A29!important;}
+#fs-donate-form .fs-donate-section .checkbox{margin:10px 0!important;}
+#fs-donate-form .fs-donate-section .form-group{margin-bottom:12px!important;}
+#fs-donate-form .fs-donate-section .form-group.infield-label input.form-control,#fs-donate-form .fs-donate-section .form-group.infield-label .stripe-elements-mountpoint.form-control,#fs-donate-form .fs-donate-section .form-group select.form-control{background:#fff!important;border:1px solid #D9CCC3!important;border-radius:12px!important;height:54px!important;padding:22px 14px 6px!important;font-size:16px!important;color:#2A2325!important;box-shadow:none!important;transition:border-color .15s,box-shadow .15s;}
+#fs-donate-form .fs-donate-section .form-group select.form-control{padding:0 10px!important;}
+#fs-donate-form .fs-donate-section .form-group.infield-label input.form-control:focus,#fs-donate-form .fs-donate-section .form-group.infield-label.placeholder-focus .stripe-elements-mountpoint,#fs-donate-form .fs-donate-section .form-group select.form-control:focus{border:1px solid #7E1735!important;box-shadow:0 0 0 3px rgba(126,23,53,.15)!important;color:#2A2325!important;outline:0!important;}
+#fs-donate-form .fs-donate-section .form-group.infield-label label{color:#655A5C!important;font-size:15px!important;padding:0 29px!important;}
+#fs-donate-form .fs-donate-section .form-group.placeholder-focus label,#fs-donate-form .fs-donate-section .form-group.placeholder-hide label{font-size:11px!important;top:1px!important;line-height:28px!important;letter-spacing:.02em;}
+#fs-donate-form .fs-donate-section .form-group.placeholder-focus label{color:#7E1735!important;}
+#fs-donate-form .fs-donate-section .fs-payment-method{gap:8px;margin:0!important;padding:4px 0 14px!important;}
+#fs-donate-form .fs-donate-section .fs-payment-method .radio-inline{margin:0!important;}
+#fs-donate-form .fs-donate-section .fs-payment-method .radio-inline span{border:1px solid #D9CCC3!important;border-radius:14px!important;color:#4E0A29!important;font-weight:600;padding:12px 10px!important;background:#fff;}
+#fs-donate-form .fs-donate-section .fs-payment-method .radio-inline span:hover{border-color:#7E1735!important;}
+#fs-donate-form .fs-donate-section .fs-payment-method .radio-inline input:checked+span{background:#4E0A29!important;border-color:#4E0A29!important;color:#fff!important;}
+#fs-donate-form .fs-donate-section .fs-payment-method .radio-inline span:before{display:none!important;}
+#fs-donate-form .fs-donate-section .fs-custom,#fs-donate-form .fs-donate-section .fs-daf,#fs-donate-form .fs-donate-section .fs-paypal{color:#2A2325!important;font-size:15px;line-height:1.5;}
+#fs-donate-form .fs-effective-donation-container .fs-effective-donation-amount-container{color:#4E0A29!important;font-family:"Instrument Serif",Georgia,serif!important;}
+#fs-donate-form .fs-effective-donation-container .fs-effective-donation-description{color:#655A5C!important;font-family:"Instrument Sans",system-ui,sans-serif!important;}
+#fs-donate-form .fs-btn-donate{display:block;width:calc(100% - 60px)!important;max-width:none!important;margin:18px 30px 22px!important;min-height:56px!important;padding:12px 20px!important;font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:19px!important;font-weight:600!important;}
+.fs-thank-you .fs-title h2{color:#4E0A29!important;font-weight:400!important;}
+.fs-thank-you .fs-title .fs-check{background:#7E1735!important;color:#fff!important;}
+.fs-thank-you .fs-thank-you-body{color:#2A2325;}
+.fs-root .about-modal .modal-content{border:0!important;border-radius:24px!important;overflow:hidden;box-shadow:0 24px 60px rgba(47,6,25,.4)!important;}
+.fs-root .about-modal .modal-header{background:#F7F2ED;border-bottom:1px solid #E7DED7;padding:18px 24px;}
+.fs-root .about-modal .modal-title{color:#4E0A29;font-family:"Instrument Serif",Georgia,serif!important;font-size:28px;font-weight:400;line-height:1.1;}
+.fs-root .about-modal .modal-header .close{font-size:30px;color:#655A5C;opacity:1;}
+.fs-root .about-modal .modal-body{padding:24px;}
+@media (min-width:992px){.fs-root .fs-countdowndonate .row{gap:20px;}}
+@media (max-width:991px){.fs-root .fs-countdowndonate .fs-countdown{padding-bottom:30px!important;}.fs-root .fs-countdowndonate .fs-donate{padding-top:30px!important;margin-top:16px;}.fs-root .fs-campaign-info{margin-bottom:10px!important;}}
+@media (max-width:550px){.fs-root .fs-header-top .fs-top-tools .fs-btn{display:flex!important;align-items:center;justify-content:center;position:fixed!important;left:16px;right:16px;bottom:14px;top:auto!important;height:54px!important;font-size:18px!important;z-index:4;box-shadow:0 8px 24px rgba(47,6,25,.3)!important;}.fs-root .fs-footer{padding-bottom:96px!important;}.featherlight .featherlight-content{border-radius:0!important;}#fs-donate-form .fs-donate-header .fs-text h2{font-size:28px!important;}}
+.fs-root .fs-goal .fs-goal-text{background-image:none!important;}
+.fs-root .fs-partners>div{border:1px solid var(--cm-line)!important;}
+donation-summary{--primary:#4E0A29;}
+donation-summary::part(main){background:#F7F2ED!important;border:1px solid #E7DED7;border-radius:14px!important;}
+@font-face{font-family:"Patua One";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/instrumentserif/v5/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjg.woff2) format("woff2");}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format("woff2");}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format("woff2");}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format("woff2");}
+@font-face{font-family:"Raleway";font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/instrumentsans/v4/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format("woff2");}
+#fs-donate-form .fs-btn-donate,.featherlight .fs-btn-donate,.fs-thank-you .fs-btn{background-color:#F27730!important;color:#2A1206!important;border:0!important;border-radius:999px!important;box-shadow:none!important;text-transform:none!important;transition:background-color .15s;}
+#fs-donate-form .fs-btn-donate:hover,.featherlight .fs-btn-donate:hover,.fs-thank-you .fs-btn:hover{background-color:#E0661F!important;}
+#fs-donate-form .fs-btn-donate .cs-loader-inner{color:#2A1206!important;}
+.fs-root .fs-countdown .fs-countdown-widget .fs-countdown-unit .fs-countdown-description{font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:12px!important;font-weight:700!important;text-transform:uppercase;}
