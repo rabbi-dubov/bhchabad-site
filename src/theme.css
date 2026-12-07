@@ -2620,48 +2620,144 @@ html.cc-v2.cc-reg-done body.cco_body:has(#RegisterSinglePage) header.article-hea
 html.cc-v2.cc-reg-done body.cco_body #co_body_container:has(#RegisterSinglePage) { opacity: 1; animation: none; }
 
 
-/* ---------- 31. YEAR-END CAMPAIGN PAGES (ChabadOne fundraising template, .fs-root; Levi liked the preview Dec 6, 2026) ----------
-   Colours and fonts only, the layout stays the platform's. Each campaign also has its own style box in
-   ChabadOne (Fundraising, Settings, Website); leave it empty so these rules apply. The countdown stays (Levi, Dec 6: he hides it only once a campaign is over). */
-html body.cco_body .fs-root{--cm-ink:#4E0A29;--cm-primary:#7E1735;--cm-hover:#651129;--cm-orange:#F27730;--cm-cream:#F7F2ED;--cm-soft:#FBEDE3;--cm-apricot:#F4B48A;--cm-text:#2A2325;--cm-muted:#655A5C;--cm-line:#E7DED7;}
-html body.cco_body .fs-root .fs-header{background-color:var(--cm-ink)!important;border-bottom:0!important;}
-html body.cco_body .fs-root .fs-header:before{background-color:rgba(78,10,41,.86)!important;}
-html body.cco_body .fs-root .fs-header .page-header{border:0!important;}
-html body.cco_body .fs-root .fs-header .page-header h1{color:var(--cm-cream)!important;font-weight:400!important;text-transform:none!important;letter-spacing:-.01em;line-height:1.05;}
-html body.cco_body .fs-root .fs-header .page-header h1 span{font-size:clamp(40px,6vw,72px);}
-html body.cco_body .fs-root .fs-header .page-header h1 small{color:var(--cm-apricot)!important;font-family:"Instrument Sans",system-ui,sans-serif!important;font-size:13px!important;font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
-html body.cco_body .fs-root .fs-header .page-header h2{color:var(--cm-apricot)!important;font-weight:400;}
-html body.cco_body .fs-root .donate-button .donate-button-text{border-radius:999px!important;border:1.5px solid rgba(247,242,237,.6)!important;background:transparent!important;color:var(--cm-cream)!important;font-weight:600;text-transform:none!important;letter-spacing:0;}
-html body.cco_body .fs-root .donate-button:not(.about-modal-btn) .donate-button-text{background:var(--cm-orange)!important;border-color:var(--cm-orange)!important;color:#2A1206!important;}
-html body.cco_body .fs-root .fs-header-top, html body.cco_body .fs-root .fs-header-top .fs-logo-container{border-color:var(--cm-line)!important;}
-html body.cco_body .fs-root .fs-header-top div.fs-bottom-triangle-border polygon{fill:var(--cm-line)!important;}
-html body.cco_body .fs-root .donate-now, html body.cco_body .fs-root .fs-btn{background-color:var(--cm-orange)!important;color:#2A1206!important;border:0!important;border-radius:999px!important;font-weight:600;text-transform:none!important;box-shadow:none!important;}
-html body.cco_body .fs-root .donate-now:hover, html body.cco_body .fs-root .fs-btn:hover{background-color:#E0661F!important;}
-html body.cco_body .fs-root .fs-goal{background-color:var(--cm-cream)!important;background-image:none!important;color:var(--cm-ink)!important;border-bottom:1px solid var(--cm-line);}
-html body.cco_body .fs-root .fs-goal .fs-goal-text, html body.cco_body .fs-root .fs-goal .fs-goal-text strong{color:var(--cm-muted)!important;font-family:"Instrument Sans",system-ui,sans-serif!important;text-transform:uppercase;letter-spacing:.14em;font-size:14px!important;font-weight:700;}
-html body.cco_body .fs-root .fs-goal .fs-goal-text .fs-goal-amount{color:var(--cm-ink)!important;font-family:"Instrument Serif",Georgia,serif!important;font-size:48px!important;font-weight:400;letter-spacing:0;text-transform:none;}
-html body.cco_body .fs-root .fs-goal .fs-goal-graph{background:#fff!important;border:1px solid var(--cm-line);}
-html body.cco_body .fs-root .fs-goal .fs-goal-graph .fs-goal-graph-fill{background:var(--cm-primary)!important;}
-html body.cco_body .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text, html body.cco_body .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text span{color:var(--cm-ink)!important;}
-html body.cco_body .fs-root .fs-countdown{background-color:var(--cm-ink)!important;background-image:none!important;color:var(--cm-cream)!important;}
-html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-number{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400;color:var(--cm-cream)!important;}
-html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-unit .fs-countdown-description{color:var(--cm-apricot)!important;letter-spacing:.14em;}
-html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-sep, html body.cco_body .fs-root .fs-countdown h3 strong{color:var(--cm-orange)!important;}
-html body.cco_body .fs-root .fs-countdown h3, html body.cco_body .fs-root .fs-countdown .fs-countdown-message{color:var(--cm-cream)!important;}
-html body.cco_body .fs-root .fs-left-border-triangle polygon, html body.cco_body .fs-root .fs-top-border-triangle polygon{fill:var(--cm-line)!important;}
-html body.cco_body .fs-root .fs-left-triangle polygon, html body.cco_body .fs-root .fs-top-triangle polygon{fill:var(--cm-soft)!important;}
-html body.cco_body .fs-root .fs-donate{background-color:var(--cm-soft)!important;}
-html body.cco_body .fs-root .fs-donate .fs-donate-amounts, html body.cco_body .fs-root .fs-donate .fs-donate-amounts .fs-amount{color:var(--cm-ink)!important;}
-html body.cco_body .fs-root .fs-donate .fs-donate-amounts .fs-amount{border-radius:14px!important;border:1px solid var(--cm-line)!important;}
-html body.cco_body .fs-root .fs-about h3{color:var(--cm-ink)!important;font-size:clamp(32px,3.4vw,44px)!important;font-weight:400;line-height:1.1;}
-html body.cco_body .fs-root .fs-about h4{color:var(--cm-primary)!important;font-size:22px!important;font-weight:400;line-height:1.3;}
-html body.cco_body .fs-root .fs-about p{color:var(--cm-text)!important;font-size:17px;line-height:1.65;}
-html body.cco_body .fs-root .fs-partners>div{background:var(--cm-cream)!important;border-top-color:var(--cm-line)!important;border-radius:24px;}
-html body.cco_body .fs-root .fs-partners h3, html body.cco_body .fs-root .donar-section .nav-tabs .nav-item.active .nav-link{color:var(--cm-ink)!important;border-bottom-color:var(--cm-ink)!important;}
-html body.cco_body .fs-root .donar-section{background:var(--cm-cream)!important;}
-html body.cco_body .fs-root .donate-members .donates_user .donate-A{background:var(--cm-primary)!important;color:#fff!important;}
-html body.cco_body .fs-root .donate-members .donates_user .donate-A .donate-triangle{border-right-color:var(--cm-primary)!important;}
-html body.cco_body .fs-root .donate-members .donates_user .left_userd .user-name{color:var(--cm-ink)!important;}
-html body.cco_body .fs-root .fs-footer{background:#2F0619!important;color:var(--cm-cream)!important;}
-html body.cco_body .fs-root .fs-footer h3{color:var(--cm-apricot)!important;}
-html body.cco_body .fs-root .fs-footer a{color:var(--cm-cream)!important;}
+/* ---------- 31. CAMPAIGN BANNER ON EVERY PAGE (ChabadOne "site ticker", #new-campaign-ticker-wrapper; Levi asked for it Dec 7, 2026) ----------
+   Turned on per campaign in ChabadOne: Fundraising, the campaign, Settings, Ticker, "Show site ticker". The platform adds the banner
+   as the first thing in the page, in its own light blue and navy. Here it becomes one slim maroon strip in the campaign's look.
+   The campaign PAGE itself (.fs-root) is not styled here: its look lives in the campaign's own style box, kept as
+   campaign/year-end-2026-style.css. */
+/* The banner sits above the header. The platform pushes its own (absolute) header down by 100 to 160px to make room;
+   ours is in the page flow, so that push became an empty white band. */
+html body.cco_body #new-campaign-ticker-wrapper ~ #header,
+html body.cco_body #new-campaign-ticker-wrapper ~ #header:not(.on-scroll) { margin-top: 0 !important; }
+html body.cco_body #new-campaign-ticker-wrapper { background: radial-gradient(circle at 78% 50%, #6A1230 0, var(--cc-ink) 46%) !important; border-bottom: 0 !important; position: relative; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container {
+  display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px;
+  max-width: var(--cc-max); margin: 0 auto !important; padding: 10px var(--cc-gutter) !important;
+  background: transparent !important; color: var(--cc-on-dark) !important; font-size: 15px !important; line-height: 1.3;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container:before,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container:after,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading-container:before { display: none !important; content: none !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container div,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container p,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container span,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container b,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container a { font-family: var(--cc-font-body) !important; }
+/* the two wrappers around countdown, goal and button step aside, so all four parts line up in one row */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-campaign-info-container,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-campaign-info { display: contents !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading-container,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-countdown-container,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-donate {
+  width: auto !important; max-width: none !important; min-height: 0 !important; float: none !important;
+  margin: 0 !important; padding: 0 !important; background: none !important; position: static !important; text-align: left !important;
+}
+/* title */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading-container { flex: 1 1 auto; order: 1; min-width: 0; overflow: visible !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading { float: none !important; width: auto !important; max-width: none !important; padding: 0 !important; text-align: left !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading a { text-decoration: none !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large b {
+  font-family: var(--cc-font-head) !important; font-size: 26px !important; font-weight: 400 !important; line-height: 1.1 !important;
+  text-transform: none !important; letter-spacing: -.01em; color: var(--cc-cream) !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-small {
+  display: block !important; margin-top: 3px; font-size: 11px !important; font-weight: 700 !important; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--cc-accent-on-dark) !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+/* goal and progress */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container { order: 2; flex: 0 0 220px; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container .fs-ticker-goal {
+  font-size: 11px !important; font-weight: 700 !important; letter-spacing: .12em; text-transform: uppercase; color: var(--cc-accent-on-dark) !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container .fs-ticker-goal b {
+  font-family: var(--cc-font-head) !important; font-size: 20px !important; font-weight: 400 !important; letter-spacing: 0; color: var(--cc-cream) !important; margin-left: 4px;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-graph {
+  height: 6px !important; margin: 5px 0 4px !important; padding: 0 !important; border: 0 !important; border-radius: 999px !important;
+  background: rgba(247, 242, 237, .22) !important; box-shadow: none !important; overflow: hidden;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-graph .fs-goal-graph-fill {
+  height: 6px !important; min-height: 0 !important; border-radius: 999px !important; background: var(--cc-accent) !important; box-shadow: none !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-complete-container {
+  display: flex !important; justify-content: space-between; gap: 12px; height: auto !important; margin: 0 !important; padding: 0 !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-complete-container div {
+  float: none !important; width: auto !important; padding: 0 !important; font-size: 11px !important; line-height: 1.3 !important; color: var(--cc-on-dark-muted) !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-complete-container span {
+  display: inline !important; font-size: 11px !important; font-weight: 700 !important; color: var(--cc-cream) !important;
+}
+/* before the first gift, "$0 raised, 0%" says nothing: show the goal alone */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container:has(.fs-goal-graph-fill[style*="width: 0%"]) .fs-ticker-goal-complete-container { display: none !important; }
+/* countdown */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-countdown-container { order: 3; flex: 0 0 auto; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-countdown-heading { display: none !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget {
+  display: flex !important; align-items: flex-start; gap: 6px; width: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget:before,
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget:after { display: none !important; content: none !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-unit {
+  float: none !important; width: auto !important; min-width: 34px; margin: 0 !important; padding: 0 !important; text-align: center !important; background: none !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-number {
+  font-family: var(--cc-font-head) !important; font-size: 22px !important; font-weight: 400 !important; line-height: 1 !important; color: var(--cc-cream) !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-description {
+  margin-top: 3px; font-size: 9px !important; font-weight: 700 !important; letter-spacing: .1em; text-transform: uppercase; line-height: 1.2 !important; color: var(--cc-accent-on-dark) !important;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-sep {
+  float: none !important; width: auto !important; margin: 0 !important; padding: 0 !important; font-size: 18px !important; line-height: 22px !important; color: var(--cc-line-dark) !important;
+}
+/* Donate: the site's orange button */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-donate { order: 4; flex: 0 0 auto; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container .fs-ticker-donate .fs-btn {
+  display: inline-flex !important; align-items: center; justify-content: center; min-height: 40px; margin: 0 !important; padding: 8px 22px !important;
+  background: var(--cc-accent) !important; color: #2A1206 !important; border: 0 !important; border-radius: 999px !important;
+  font-family: var(--cc-font-body) !important; font-size: 15px !important; font-weight: 700 !important; line-height: 1.2 !important; text-transform: none !important;
+  text-decoration: none !important; box-shadow: none !important; white-space: nowrap;
+}
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container .fs-ticker-donate .fs-btn:hover,
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container .fs-ticker-donate .fs-btn:focus { background: var(--cc-accent-2) !important; color: #2A1206 !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container .fs-ticker-donate .fs-btn:focus-visible { outline: 2px solid var(--cc-cream) !important; outline-offset: 2px; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-donate .glyphicon { display: none !important; }
+/* the campaign's two-tone title: the platform bolds the first word, so "Growing" is cream and "the Light" apricot italic */
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large { font-style: italic !important; color: var(--cc-accent-on-dark) !important; }
+html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large b { font-style: normal !important; color: var(--cc-cream) !important; }
+/* narrower screens: the tagline steps aside */
+@media (max-width: 1199px) {
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-small { display: none !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container { flex-basis: 180px; }
+}
+/* tablets and phones: days left only, Donate beside the title */
+@media (max-width: 991px) {
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container { padding: 9px 20px !important; gap: 6px 14px; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading-container { flex: 1 1 0; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large,
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large b { font-size: 21px !important; white-space: normal !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-donate { order: 2; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container .fs-ticker-donate .fs-btn { min-height: 44px; padding: 8px 20px !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container { order: 3; flex: 1 1 0; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-countdown-container { order: 4; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-hours,
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-minutes,
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-seconds,
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-sep { display: none !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-unit { display: flex; align-items: baseline; gap: 5px; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-description { font-size: 11px !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-countdown-widget .fs-countdown-days .fs-countdown-description:after { content: " left"; }
+}
+/* phones: title and Donate on the first line, goal and days left on the second */
+@media (max-width: 600px) {
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-container { padding-bottom: 11px !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading-container { flex: 1 1 55%; min-width: 55%; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large,
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-heading .fs-ticker-heading-large b { white-space: nowrap !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container { flex: 1 1 55%; display: flex; align-items: center; gap: 10px; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-container .fs-ticker-goal { white-space: nowrap; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-graph { flex: 1 1 auto; margin: 0 !important; }
+  html body.cco_body #new-campaign-ticker-wrapper .fs-ticker-goal-complete-container { display: none !important; }
+}
