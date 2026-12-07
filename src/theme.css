@@ -2622,7 +2622,7 @@ html.cc-v2.cc-reg-done body.cco_body #co_body_container:has(#RegisterSinglePage)
 
 /* ---------- 31. YEAR-END CAMPAIGN PAGES (ChabadOne fundraising template, .fs-root; Levi liked the preview Dec 6, 2026) ----------
    Colours and fonts only, the layout stays the platform's. Each campaign also has its own style box in
-   ChabadOne (Fundraising, Settings, Website); leave it empty so these rules apply. The countdown is hidden, as in 2025. */
+   ChabadOne (Fundraising, Settings, Website); leave it empty so these rules apply. The countdown stays (Levi, Dec 6: he hides it only once a campaign is over). */
 html body.cco_body .fs-root{--cm-ink:#4E0A29;--cm-primary:#7E1735;--cm-hover:#651129;--cm-orange:#F27730;--cm-cream:#F7F2ED;--cm-soft:#FBEDE3;--cm-apricot:#F4B48A;--cm-text:#2A2325;--cm-muted:#655A5C;--cm-line:#E7DED7;}
 html body.cco_body .fs-root .fs-header{background-color:var(--cm-ink)!important;border-bottom:0!important;}
 html body.cco_body .fs-root .fs-header:before{background-color:rgba(78,10,41,.86)!important;}
@@ -2643,12 +2643,16 @@ html body.cco_body .fs-root .fs-goal .fs-goal-text .fs-goal-amount{color:var(--c
 html body.cco_body .fs-root .fs-goal .fs-goal-graph{background:#fff!important;border:1px solid var(--cm-line);}
 html body.cco_body .fs-root .fs-goal .fs-goal-graph .fs-goal-graph-fill{background:var(--cm-primary)!important;}
 html body.cco_body .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text, html body.cco_body .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text span{color:var(--cm-ink)!important;}
-html body.cco_body .fs-root .fs-countdown, html body.cco_body .fs-root .fs-left-border-triangle, html body.cco_body .fs-root .fs-left-triangle, html body.cco_body .fs-root .fs-top-border-triangle, html body.cco_body .fs-root .fs-top-triangle{display:none!important;}
-html body.cco_body .fs-root .fs-countdowndonate .fs-donate{width:100%!important;}
+html body.cco_body .fs-root .fs-countdown{background-color:var(--cm-ink)!important;background-image:none!important;color:var(--cm-cream)!important;}
+html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-number{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400;color:var(--cm-cream)!important;}
+html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-unit .fs-countdown-description{color:var(--cm-apricot)!important;letter-spacing:.14em;}
+html body.cco_body .fs-root .fs-countdown .fs-countdown-widget .fs-countdown-sep, html body.cco_body .fs-root .fs-countdown h3 strong{color:var(--cm-orange)!important;}
+html body.cco_body .fs-root .fs-countdown h3, html body.cco_body .fs-root .fs-countdown .fs-countdown-message{color:var(--cm-cream)!important;}
+html body.cco_body .fs-root .fs-left-border-triangle polygon, html body.cco_body .fs-root .fs-top-border-triangle polygon{fill:var(--cm-line)!important;}
+html body.cco_body .fs-root .fs-left-triangle polygon, html body.cco_body .fs-root .fs-top-triangle polygon{fill:var(--cm-soft)!important;}
 html body.cco_body .fs-root .fs-donate{background-color:var(--cm-soft)!important;}
 html body.cco_body .fs-root .fs-donate .fs-donate-amounts, html body.cco_body .fs-root .fs-donate .fs-donate-amounts .fs-amount{color:var(--cm-ink)!important;}
 html body.cco_body .fs-root .fs-donate .fs-donate-amounts .fs-amount{border-radius:14px!important;border:1px solid var(--cm-line)!important;}
-@media(min-width:992px){ html body.cco_body .fs-root .fs-donate div{width:unset;}}
 html body.cco_body .fs-root .fs-about h3{color:var(--cm-ink)!important;font-size:clamp(32px,3.4vw,44px)!important;font-weight:400;line-height:1.1;}
 html body.cco_body .fs-root .fs-about h4{color:var(--cm-primary)!important;font-size:22px!important;font-weight:400;line-height:1.3;}
 html body.cco_body .fs-root .fs-about p{color:var(--cm-text)!important;font-size:17px;line-height:1.65;}
