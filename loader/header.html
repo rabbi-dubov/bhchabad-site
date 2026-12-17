@@ -44,6 +44,12 @@ html.cc-hold.cc-home-wait.cc-css.cc-shell-ready body, html.cc-hold.cc-shell-fail
   // start downloading the theme script now; the footer loader runs it from the browser cache
   var p = document.createElement("link"); p.rel = "preload"; p.as = "script"; p.href = base + "theme.min.js" + window.ccV;
   document.head.appendChild(p);
+  // ChabadOne's fundraising (campaign) pages print this header code but not the footer code, so nothing starts the
+  // theme script there. Start it here, for those pages only (Dec 16, 2026: jump buttons on the campaign page).
+  document.addEventListener("DOMContentLoaded", function () {
+    if (window.__ccThemeLoaded || !document.querySelector(".fs-root")) { return; }
+    var s = document.createElement("script"); s.src = base + "theme.min.js" + window.ccV; document.body.appendChild(s);
+  });
   if (home) {
     setTimeout(function () { if (h.className.indexOf("cc-shell-ready") < 0) { h.className += " cc-shell-failed"; } }, 4000);
   }
