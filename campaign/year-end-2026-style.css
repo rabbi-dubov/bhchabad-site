@@ -155,3 +155,6 @@ donation-summary::part(main){background:#F7F2ED!important;border:1px solid #E7DE
 /* Page picture above the letter: rounded like the cards. */
 .fs-root .fs-about-images{margin-bottom:18px;}
 .fs-root .fs-about-images img{border-radius:20px;}
+/* Dec 16 (Levi): jump buttons in the title area (Our Donors is added by the site script, campaignJump). Phones: Donate Now on top, the two jump buttons side by side. */
+@media (max-width:767px){.fs-root .fs-header .donate-flex.cc-fs-has-jump{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;max-width:330px;margin:14px auto 0;padding:0;}.fs-root .fs-header .cc-fs-has-jump .donate-button{margin:0!important;width:auto!important;min-width:0!important;}.fs-root .fs-header .cc-fs-has-jump .donate-button:first-child{grid-column:1/-1;}.fs-root .fs-header .cc-fs-has-jump .donate-button .donate-button-text{width:100%!important;min-width:0!important;}.fs-root .fs-header .cc-fs-has-jump .donate-button.cc-fs-jump .donate-button-text{font-size:14px!important;padding:10px 4px!important;}}
+.fs-root .fs-header .donate-button.cc-fs-jump .donate-button-text:focus-visible{outline:2px solid var(--cm-apricot);outline-offset:3px;}

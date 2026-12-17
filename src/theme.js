@@ -2219,12 +2219,43 @@
     }).catch(done);
   }
 
+  /* ---------- Campaign page (ChabadOne fundraising template): jump buttons in the title area ---------- */
+  // "Our Donors" is added between the template's two buttons and slides down to the donor list; "About Campaign"
+  // slides down to the letter on the page instead of opening the same letter in a popup (Levi, Dec 16, 2026).
+  // The buttons use the template's own classes, so they look right as soon as they exist; their phone layout is
+  // in the campaign's own style box (campaign/year-end-2026-style.css), like the rest of that page's look.
+  function campaignJump() {
+    var hero = q(".fs-root .fs-header"), list = q(".fs-root .fs-partners"), letter = q(".fs-root .fs-about");
+    if (!hero || !list || !letter) { return; }
+    var about = q(".donate-button.about-modal-btn", hero);
+    if (!about || qa(".donate-button", hero).length < 2 || q(".cc-fs-jump", hero)) { return; }
+    var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function go(el) {
+      var y = Math.max(0, el.getBoundingClientRect().top + (window.pageYOffset || 0) - 16);
+      try { window.scrollTo({ top: y, behavior: calm ? "auto" : "smooth" }); } catch (e) { window.scrollTo(0, y); }
+    }
+    function wire(node, target) {
+      var t = q(".donate-button-text", node) || node;
+      t.setAttribute("role", "button"); t.setAttribute("tabindex", "0");
+      node.addEventListener("click", function (e) { e.preventDefault(); e.stopPropagation(); go(target); }, true);
+      t.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(target); } });
+    }
+    var donors = h("div", { "class": "donate-button about-modal-btn cc-fs-jump" }, [h("div", { "class": "donate-button-text", text: "Our Donors" })]);
+    about.parentNode.insertBefore(donors, about);
+    wire(donors, list);
+    var at = q(".donate-button-text", about);
+    if (at) { at.removeAttribute("data-toggle"); at.removeAttribute("data-target"); }
+    addClass(about, "cc-fs-jump");
+    wire(about, letter);
+    addClass(about.parentNode, "cc-fs-has-jump");
+  }
+
   // Tiny hook so a design preview can show the testimonials layout with sample data (never used by the site itself)
   window.ccTheme = { testimonialsSection: testimonialsSection };
 
   /* ---------- Run ---------- */
   onReady(function () {
-    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, fixLinks, smartQuotes].forEach(function (fn) {
+    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
       try { fn(); } catch (e) {
         if (window.console) { console.error("[cc-theme]", fn.name, e); }
         if (fn === homeShell) { addClass(html, "cc-shell-failed"); }
