@@ -178,8 +178,16 @@ donation-summary::part(main){background:#F7F2ED!important;border:1px solid #E7DE
 body:not(.fs-partners-open) .fs-root .fs-about-partners-container>.row>.fs-about{width:58.3333%!important;}
 body:not(.fs-partners-open) .fs-root .fs-about-partners-container>.row>.fs-partners{width:41.6667%!important;}
 .fs-root .fs-about-images .fs-about-image{padding-right:0!important;}
-/* Goal band on the same grid: the goal at the left edge, the bar runs to the right edge. */
-.fs-root .fs-goal .fs-goal-text{width:auto!important;flex:0 0 auto;text-align:left!important;white-space:nowrap;padding:25px 44px 25px 15px!important;}
-.fs-root .fs-goal .fs-goal-graph-container{width:auto!important;flex:1 1 0;min-width:0;padding:15px 15px 15px 0!important;}
+/* Goal band (Levi, Dec 18): the goal is centered above the bar, like the title above it; the bar runs the full width of the grid. */
+.fs-root .fs-goal>.container>.row{flex-direction:column!important;align-items:stretch!important;}
+.fs-root .fs-goal .fs-goal-text{width:100%!important;text-align:center!important;white-space:nowrap;padding:14px 15px 0!important;}
+.fs-root .fs-goal .fs-goal-text:after{display:none!important;}
+.fs-root .fs-goal .fs-goal-graph-container{width:100%!important;padding:2px 15px 18px!important;}
 .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph,.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text{width:100%!important;}
+.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph{height:22px!important;}
+.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-fill{height:100%!important;}
+/* Title area (Levi, Dec 18): more room between the tagline and the three buttons, less under them. */
+.fs-root .fs-header{padding-bottom:56px!important;}
+.fs-root .fs-header .page-header{margin:32px 0 0!important;padding-bottom:0!important;}
+.fs-root .fs-header .donate-flex{padding-top:34px!important;}
 }
