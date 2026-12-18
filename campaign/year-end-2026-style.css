@@ -169,3 +169,17 @@ donation-summary::part(main){background:#F7F2ED!important;border:1px solid #E7DE
 .fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text .fs-goal-graph-value{float:none!important;width:auto!important;padding:0!important;text-align:left!important;}
 .fs-root .fs-goal .fs-goal-graph .fs-goal-graph-fill{min-width:30px;}
 @media (max-width:991px){.fs-root .fs-goal .fs-goal-graph-container{padding-bottom:24px!important;}.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text .fs-goal-graph-value span{font-size:18px!important;}}
+/* Dec 18 (Levi): computer layout. One grid for the whole page: the two cards, the picture, the letter and the donors card share the same left and right edges and the same split between the two columns. */
+@media (min-width:992px){
+.fs-root .fs-countdowndonate>.row{justify-content:space-between!important;gap:30px!important;}
+.fs-root .fs-countdowndonate>.row:before,.fs-root .fs-countdowndonate>.row:after{display:none!important;}
+.fs-root .fs-countdowndonate>.row>.fs-countdown{flex:0 0 calc(58.3333% - 12.5px)!important;width:auto!important;max-width:none!important;margin:0!important;}
+.fs-root .fs-countdowndonate>.row>.fs-donate{flex:0 0 calc(41.6667% - 17.5px)!important;width:auto!important;max-width:none!important;margin:0!important;}
+body:not(.fs-partners-open) .fs-root .fs-about-partners-container>.row>.fs-about{width:58.3333%!important;}
+body:not(.fs-partners-open) .fs-root .fs-about-partners-container>.row>.fs-partners{width:41.6667%!important;}
+.fs-root .fs-about-images .fs-about-image{padding-right:0!important;}
+/* Goal band on the same grid: the goal at the left edge, the bar runs to the right edge. */
+.fs-root .fs-goal .fs-goal-text{width:auto!important;flex:0 0 auto;text-align:left!important;white-space:nowrap;padding:25px 44px 25px 15px!important;}
+.fs-root .fs-goal .fs-goal-graph-container{width:auto!important;flex:1 1 0;min-width:0;padding:15px 15px 15px 0!important;}
+.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph,.fs-root .fs-goal .fs-goal-graph-container .fs-goal-graph-text{width:100%!important;}
+}
