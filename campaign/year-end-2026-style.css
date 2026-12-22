@@ -202,3 +202,5 @@ body:not(.fs-partners-open) .fs-root .fs-about-partners-container>.row>.fs-partn
 #fs-donate-form .fs-express-pay__button{width:100%!important;height:46px!important;border-radius:14px!important;border:1px solid #000!important;gap:6px!important;background:#fff!important;}
 #fs-donate-form .fs-express-pay__button-text{color:#000!important;}
 #fs-donate-form .fs-express-pay__button-logo{filter:invert(1)!important;}
+@media (max-width:767px){.fs-root .fs-header{padding-bottom:34px!important;}.fs-root .fs-header .page-header{margin-bottom:0!important;padding-bottom:0!important;}.fs-root .fs-header .page-header h1 small{padding-bottom:14px!important;}.fs-root .fs-header .page-header h2{margin-top:26px!important;}.fs-root .fs-header .donate-flex.cc-fs-has-jump{margin-top:26px!important;}}
+@media (max-width:550px){@supports (animation-timeline:scroll()){@keyframes cc-pill-in{from{opacity:0;transform:translateY(24px);visibility:hidden;}to{opacity:1;transform:none;visibility:visible;}}.fs-root .fs-header-top .fs-top-tools .fs-btn{animation:cc-pill-in linear both!important;animation-timeline:scroll(root)!important;animation-range:180px 280px!important;}}}
