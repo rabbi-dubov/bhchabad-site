@@ -2494,24 +2494,26 @@
       // groups in the order taught: the introduction, each chapter, a review where one was given
       // (a review given before a chapter's last part does not split the chapter: it follows it)
       var groups = [], cur = null, begun = false, chapters = {};
+      // a lesson that runs on into the next chapter ("Ch. 6 (3) - 7 (1)") is listed there too, so chapter 7
+      // does not open at its part 2; the second line is marked `also` and is not counted twice
+      function runsOn(l) {
+        if (!l.p.into || l.p.into === l.p.ch || chapters[l.p.into]) { return; }
+        cur = { key: "c" + l.p.into, kind: "c", ch: l.p.into, rows: [] }; groups.push(cur); chapters[l.p.into] = cur;
+        cur.rows.push({ n: l.n, date: l.date, raw: l.raw, min: l.min, listen: l.listen, watch: l.watch, also: true,
+          p: { kind: "c", ch: l.p.into, part: l.p.intoPart, from: l.p.ch, name: l.p.name } });
+      }
       list.forEach(function (l) {
         var k = l.p.kind;
         if (k === "x") { k = l.p.kind = begun ? "s" : "i"; }
         if (k === "c") {
           begun = true;
-          if (chapters[l.p.ch]) { chapters[l.p.ch].rows.push(l); return; }
+          if (chapters[l.p.ch]) { chapters[l.p.ch].rows.push(l); runsOn(l); return; }
         }
         var key = k === "c" ? "c" + l.p.ch : k;
         if (!cur || cur.key !== key) { cur = { key: key, kind: k, ch: l.p.ch || 0, rows: [] }; groups.push(cur); }
         if (k === "c") { chapters[l.p.ch] = cur; }
         cur.rows.push(l);
-        // a lesson that runs on into the next chapter ("Ch. 6 (3) - 7 (1)") is listed there too, so chapter 7
-        // does not open at its part 2; the second line is marked `also` and is not counted twice
-        if (k === "c" && l.p.into && l.p.into !== l.p.ch && !chapters[l.p.into]) {
-          cur = { key: "c" + l.p.into, kind: "c", ch: l.p.into, rows: [] }; groups.push(cur); chapters[l.p.into] = cur;
-          cur.rows.push({ n: l.n, date: l.date, raw: l.raw, min: l.min, listen: l.listen, watch: l.watch, also: true,
-            p: { kind: "c", ch: l.p.into, part: l.p.intoPart, from: l.p.ch, name: l.p.name } });
-        }
+        if (k === "c") { runsOn(l); }
       });
       var nCh = groups.filter(function (g) { return g.kind === "c"; }).length, first = list[0], last = list[list.length - 1], show = data.show || {};
       function card(cls, kicker, l, note) {
