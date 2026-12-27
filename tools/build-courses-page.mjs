@@ -54,7 +54,9 @@ const all = DATA.courses.map(c => {
     ? { thumb: CDN + 'covers-thumb/' + stem + '.webp', full: CDN + 'covers/' + stem + '.jpg' } : null;
   return {
     title: c.title.startsWith('Sinai and Civics') ? 'Sinai and Civics' : c.title,
-    when: (women ? `Women's series ${c.season}` : `${season} ${c.year}`) + (c.status === 'current' ? ' · Now in session' : ''),
+    // No status is typed here any more (Dec 27, 2026): theme.js (courseStrips) adds "· Now in session" from the
+    // course's dates in src/course-pages.json and takes it off after the last class.
+    when: women ? `Women's series ${c.season}` : `${season} ${c.year}`,
     sort: `${c.year}-${SEASON[season] || 4}${women ? 'b' : 'a'}`,
     topic: topicOf(c.title), women, desc: c.description || '', lessons: c.lessons || [], details: c.lessonDetails || null, questions: c.questions || null, rec: recs[0] || null,
     cover, current: c.status === 'current', id: 'c-' + c.year + '-' + slug(c.title),
