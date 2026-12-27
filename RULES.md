@@ -56,7 +56,7 @@ Read this right after CLAUDE.md. Standing rules only. Dates say when each was se
 
 - Follow the guide "Course pages: what goes where" (link in HANDOFF.md). Each fact is written once, in `src/course-pages.json`, and shown once per page. Change the guide first if a rule should change. (Nov 27)
 - A course's registration page is the course header and the form, nothing else. (Nov 27)
-- A course gets its dates once; the theme works out the status wording and the pointer to the next course. Never type "in session" or "starts in January" as fixed text. (Nov 30)
+- A course is one entry in the course list (`src/course-pages.json`). Its dates decide what every page says: the Learn menu, the strips on Learn and Events & Holidays, the homepage card, Past courses, its own page. A finished course becomes a past course by itself ("please somehow do this automatically"). Never type "in session", a date or a price into a page. Still by hand: mark a course closed when registration closes before the last class, and move /jli. (Nov 30, Dec 27; live since Dec 27)
 - Every event gets a start and an end time before it is published. (Nov 27)
 - Every person who registers gives a required cell phone number. A Couple always registers 2. (Nov 20, Nov 27)
 
