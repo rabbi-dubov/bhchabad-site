@@ -2519,11 +2519,18 @@
       // A lesson's picture is its own YouTube cover (each carries the lesson's name in the podcast's design).
       // Behind it sits a plain maroon panel with the chapter number, which shows when a lesson has no video yet
       // or the picture cannot be loaded.
-      function thumb(l, mark) {
+      // YouTube's "hqdefault" (480 wide) exists for every video; it is 4:3 with black bands above and below a
+      // wide picture, and the 16:9 frame here crops exactly those. The pop-up asks for the larger "sddefault"
+      // first and falls back to it.
+      function thumb(l, mark, big) {
         var t = h("span", { "class": "cc-tl__thumb" }, [mark ? h("span", { "class": "cc-tl__thumb-n cc-head", "aria-hidden": "true", text: mark }) : null]);
         if (l.yt) {
-          var im = h("img", { src: "https://i.ytimg.com/vi/" + l.yt + "/mqdefault.jpg", alt: "", loading: "lazy", width: "320", height: "180" });
-          im.addEventListener("error", function () { if (im.parentNode) { im.parentNode.removeChild(im); } });
+          var at = "https://i.ytimg.com/vi/" + l.yt + "/", tried = !big;
+          var im = h("img", { src: at + (big ? "sddefault.jpg" : "hqdefault.jpg"), alt: "", loading: big ? null : "lazy" });
+          im.addEventListener("error", function () {
+            if (!tried) { tried = true; im.src = at + "hqdefault.jpg"; return; }
+            if (im.parentNode) { im.parentNode.removeChild(im); }
+          });
           t.appendChild(im);
         }
         return t;
@@ -2576,7 +2583,7 @@
       function openGroup(g) {
         dlgBody.textContent = "";
         dlg.setAttribute("aria-label", groupName(g));
-        var cover = thumb(g.rows[0], g.kind === "c" ? String(g.ch) : "");
+        var cover = thumb(g.rows[0], g.kind === "c" ? String(g.ch) : "", true);
         cover.className += " cc-tl__dlg-cover";
         dlgBody.appendChild(cover);
         dlgBody.appendChild(h("p", { "class": "cc-eyebrow", text: lessonsWord(g.rows.length) }));
@@ -2590,8 +2597,7 @@
         var name = lead.p.kind === "r" && n === 1 ? whereLabel(lead) : lead.p.name;
         var t = h("a", { "class": "cc-tl__tile cc-tl__tile--" + g.kind, href: g.kind === "c" ? "#tanya-ch-" + g.ch : "#", role: "button" }, [
           h("span", { "class": "cc-tl__tile-pic" }, [
-            thumb(lead, g.kind === "c" ? String(g.ch) : ""),
-            g.kind === "c" ? h("span", { "class": "cc-tl__badge", text: String(g.ch) }) : null,
+            thumb(lead, g.kind === "c" ? String(g.ch) : ""),   // no number disc over the picture: it covered the cover's own "TANYA"
             n > 1 ? h("span", { "class": "cc-tl__chip", text: lessonsWord(n) }) : null
           ]),
           h("span", { "class": "cc-tl__tile-k", text: groupName(g) + (n === 1 && lead.min ? " · " + lead.min + " min" : "") }),
