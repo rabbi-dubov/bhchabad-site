@@ -2478,16 +2478,21 @@
         .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.n || 0) - (b.n || 0); });
       if (!list.length) { return; }
       // groups in the order taught: the introduction, each chapter, a review where one was given
+      // (a review given before a chapter's last part does not split the chapter: it follows it)
       var groups = [], cur = null, begun = false, chapters = {};
       list.forEach(function (l) {
         var k = l.p.kind;
         if (k === "x") { k = l.p.kind = begun ? "s" : "i"; }
-        if (k === "c") { begun = true; chapters[l.p.ch] = 1; }
+        if (k === "c") {
+          begun = true;
+          if (chapters[l.p.ch]) { chapters[l.p.ch].rows.push(l); return; }
+        }
         var key = k === "c" ? "c" + l.p.ch : k;
         if (!cur || cur.key !== key) { cur = { key: key, kind: k, ch: l.p.ch || 0, rows: [] }; groups.push(cur); }
+        if (k === "c") { chapters[l.p.ch] = cur; }
         cur.rows.push(l);
       });
-      var nCh = Object.keys(chapters).length, first = list[0], last = list[list.length - 1], show = data.show || {};
+      var nCh = groups.filter(function (g) { return g.kind === "c"; }).length, first = list[0], last = list[list.length - 1], show = data.show || {};
       function card(cls, kicker, l, note) {
         return h("div", { "class": "cc-tl__card " + cls }, [
           h("p", { "class": "cc-tl__k", text: kicker }),
@@ -2508,9 +2513,8 @@
           h("ol", { "class": "cc-tl__rows" }, g.rows.map(function (l) {
             var pl = partLabel(l), li = h("li", { "class": "cc-tl__row" }, [
               h("div", { "class": "cc-tl__text" }, [
-                pl ? h("span", { "class": "cc-tl__part", text: pl }) : null,
-                h("p", { "class": "cc-tl__name cc-head", text: l.p.name }),
-                meta(l) ? h("span", { "class": "cc-tl__meta", text: meta(l) }) : null
+                h("p", { "class": "cc-tl__over" }, [pl ? h("span", { "class": "cc-tl__part", text: pl }) : null, meta(l) ? h("span", { "class": "cc-tl__meta", text: meta(l) }) : null]),
+                h("p", { "class": "cc-tl__name cc-head", text: l.p.name })
               ]),
               goLinks(l)
             ]);
@@ -2520,6 +2524,8 @@
         ]);
         return sec;
       }));
+      var jump = h("nav", { "class": "cc-tl__jump", "aria-label": "Jump to a chapter" }, [h("span", { "class": "cc-tl__jump-k", text: "Jump to chapter" })].concat(
+        groups.filter(function (g) { return g.kind === "c"; }).map(function (g) { return h("a", { href: "#tanya-ch-" + g.ch, text: String(g.ch), "aria-label": "Chapter " + g.ch }); })));
       function total() { return list.length + " lessons · " + nCh + " chapters so far"; }
       function filter() {
         var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
@@ -2535,6 +2541,7 @@
         });
         qa(".cc-tl__group", body).forEach(function (sec) { sec.hidden = !qa(".cc-tl__row", sec).some(function (li) { return !li.hidden; }); });
         none.hidden = shown > 0;
+        jump.hidden = words.length > 0;
         count.textContent = words.length ? shown + (shown === 1 ? " lesson matches" : " lessons match") : total();
       }
       input.addEventListener("input", filter);
@@ -2553,6 +2560,7 @@
           h("div", { "class": "cc-tl__search" }, [h("label", { "class": "cc-tl__label", "for": "cc-tl-q", text: "Find a lesson" }), input]),
           count
         ]),
+        jump,
         none,
         body,
         follow.length ? h("p", { "class": "cc-tl__follow" }, [h("span", { text: "Follow the podcast: " })].concat(follow.map(function (x) {
