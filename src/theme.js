@@ -2412,6 +2412,189 @@
     }).catch(function () {});
   }
 
+  /* ---------- Tanya: every lesson, chapter by chapter (any page with a .cc-tanya-lessons block) ----------
+     The master plan: "every lesson listed by chapter ... Listeners ask for this more than anything."
+     Page markup: <div class="cc-tanya-lessons"><div class="cc-wrap"> a line with the podcast links, shown only
+     if this list cannot be built </div></div>. Everything else is drawn here.
+     Where the lessons come from:
+     1. tanya-lessons.json beside this script (built from data/tanya-lessons.json by tools/build.mjs): every
+        lesson up to the last release, each with its Spotify and YouTube address.
+     2. The podcast's own public feed, read in the visitor's browser (it allows that), for lessons published
+        since. So a new lesson shows on the page the week it comes out, with nobody touching the site; it gains
+        its "Watch" button at the next release, when the data file is collected again.
+     A lesson's chapter and part are read from its title, the way the podcast writes them:
+     "Tanya Ch. 12 (3): Name", "Tanya Ch. 6 (3) - 7 (1): Name", "Tanya Review Ch. 1-4",
+     "Tanya - Author's Introduction (1): Name", "... (Ch. 1-8)". Anything else is listed as it is. */
+  function tanyaLessons() {
+    var box = q(".cc-tanya-lessons");
+    if (!box || box.getAttribute("data-cc-done") || !window.fetch || !window.ccBase) { return; }
+    box.setAttribute("data-cc-done", "1");
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var ICON = {
+      listen: '<svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M9 6v12M14 9v6M19 4v16"/></svg>',
+      watch: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'
+    };
+    function plain(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+    function parse(title) {
+      var t = String(title || "").replace(/^\s*(the\s+)?tanya\b\s*[-–:|]?\s*/i, "").trim(), m;
+      if ((m = /^ch\.?\s*(\d+)\s*(?:\((\d+)\))?(?:\s*[-–]\s*(?:ch\.?\s*)?(\d+)\s*(?:\((\d+)\))?)?\s*:\s*(.+)$/i.exec(t))) {
+        return { kind: "c", ch: +m[1], part: m[2] ? +m[2] : 0, into: m[3] ? +m[3] : 0, name: m[5] };
+      }
+      if ((m = /^review\s+ch\.?\s*(\d+)\s*[-–]\s*(\d+)\s*(?::\s*(.+))?$/i.exec(t))) { return { kind: "r", from: +m[1], to: +m[2], name: m[3] || "Review" }; }
+      if ((m = /^(.*?)\s*\(ch\.?\s*(\d+)\s*[-–]\s*(\d+)\)\s*$/i.exec(t))) { return { kind: "r", from: +m[2], to: +m[3], name: m[1].replace(/\s*\|\s*part\s*\d+\s*:\s*/i, ": ") }; }
+      if ((m = /^author.s introduction\s*(?:\((\d+)\))?\s*:\s*(.+)$/i.exec(t))) { return { kind: "i", label: "Author’s introduction" + (m[1] ? ", part " + m[1] : ""), name: m[2] }; }
+      return { kind: "x", name: t || String(title || "") };
+    }
+    function lesson(row) {   // [number, date, title, minutes, Spotify id or address, YouTube id]
+      var listen = row[4] ? (/^https?:/.test(row[4]) ? row[4] : "https://open.spotify.com/episode/" + row[4]) : "";
+      return { n: row[0], date: row[1] || "", raw: row[2] || "", min: row[3] || 0, listen: listen, watch: row[5] ? "https://www.youtube.com/watch?v=" + row[5] : "", p: parse(row[2]) };
+    }
+    function monthYear(dt) { var m = /^(\d{4})-(\d\d)/.exec(dt || ""); return m ? MON[+m[2] - 1] + " " + m[1] : ""; }
+    function meta(l) { return [monthYear(l.date), l.min ? l.min + " min" : ""].filter(Boolean).join(" · "); }
+    function partLabel(l) {
+      var p = l.p;
+      if (p.kind === "c") { return [p.part ? "Part " + p.part : "", p.into ? "into chapter " + p.into : ""].filter(Boolean).join(", "); }
+      if (p.kind === "r") { return "Chapters " + p.from + "–" + p.to; }
+      if (p.kind === "i") { return p.label || "Introduction"; }
+      return "Special lesson";
+    }
+    function whereLabel(l) {
+      var p = l.p;
+      if (p.kind === "c") { return "Chapter " + p.ch + (p.part ? ", part " + p.part : ""); }
+      if (p.kind === "r") { return "Review of chapters " + p.from + "–" + p.to; }
+      return partLabel(l);
+    }
+    function goLinks(l) {
+      return h("div", { "class": "cc-tl__links" }, [["listen", "Listen", l.listen], ["watch", "Watch", l.watch]].map(function (x) {
+        if (!x[2]) { return null; }
+        var a = h("a", { "class": "cc-tl__go", href: x[2], target: "_blank", rel: "noopener", "aria-label": x[1] + ": " + l.p.name });
+        a.innerHTML = ICON[x[0]]; a.appendChild(h("span", { text: x[1] }));
+        return a;
+      }));
+    }
+
+    function draw(data, extra) {
+      var list = (data.lessons || []).concat(data.other || []).concat(extra || []).map(lesson)
+        .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.n || 0) - (b.n || 0); });
+      if (!list.length) { return; }
+      // groups in the order taught: the introduction, each chapter, a review where one was given
+      var groups = [], cur = null, begun = false, chapters = {};
+      list.forEach(function (l) {
+        var k = l.p.kind;
+        if (k === "x") { k = l.p.kind = begun ? "s" : "i"; }
+        if (k === "c") { begun = true; chapters[l.p.ch] = 1; }
+        var key = k === "c" ? "c" + l.p.ch : k;
+        if (!cur || cur.key !== key) { cur = { key: key, kind: k, ch: l.p.ch || 0, rows: [] }; groups.push(cur); }
+        cur.rows.push(l);
+      });
+      var nCh = Object.keys(chapters).length, first = list[0], last = list[list.length - 1], show = data.show || {};
+      function card(cls, kicker, l, note) {
+        return h("div", { "class": "cc-tl__card " + cls }, [
+          h("p", { "class": "cc-tl__k", text: kicker }),
+          h("p", { "class": "cc-tl__t cc-head", text: l.p.name }),
+          h("p", { "class": "cc-tl__m", text: note }),
+          goLinks(l)
+        ]);
+      }
+      var count = h("p", { "class": "cc-tl__count", "aria-live": "polite" });
+      var input = h("input", { type: "search", "class": "cc-tl__input", id: "cc-tl-q", placeholder: "A word or a chapter number", autocomplete: "off" });
+      var none = h("p", { "class": "cc-tl__none", text: "No lesson matches. Try another word, or a chapter number." });
+      none.hidden = true;
+      var rows = [];
+      var body = h("div", { "class": "cc-tl__list" }, groups.map(function (g) {
+        var word = g.kind === "c" ? "Chapter" : g.kind === "r" ? "Review" : g.kind === "i" ? "Start here" : "Special";
+        var sec = h("section", { "class": "cc-tl__group cc-tl__group--" + g.kind, id: g.kind === "c" ? "tanya-ch-" + g.ch : null }, [
+          h("h3", { "class": "cc-tl__head" }, [h("span", { "class": "cc-tl__word", text: word }), g.kind === "c" ? h("span", { "class": "cc-tl__num cc-head", text: String(g.ch) }) : null]),
+          h("ol", { "class": "cc-tl__rows" }, g.rows.map(function (l) {
+            var pl = partLabel(l), li = h("li", { "class": "cc-tl__row" }, [
+              h("div", { "class": "cc-tl__text" }, [
+                pl ? h("span", { "class": "cc-tl__part", text: pl }) : null,
+                h("p", { "class": "cc-tl__name cc-head", text: l.p.name }),
+                meta(l) ? h("span", { "class": "cc-tl__meta", text: meta(l) }) : null
+              ]),
+              goLinks(l)
+            ]);
+            rows.push({ li: li, l: l, text: (l.p.name + " " + pl + " " + word).toLowerCase() });
+            return li;
+          }))
+        ]);
+        return sec;
+      }));
+      function total() { return list.length + " lessons · " + nCh + " chapters so far"; }
+      function filter() {
+        var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+        rows.forEach(function (r) {
+          var p = r.l.p, hit = words.every(function (w) {
+            w = w.replace(/^ch\.?$|^chapter$/, "");
+            if (!w) { return true; }
+            if (/^\d+$/.test(w)) { return p.ch === +w || p.into === +w || (p.kind === "r" && p.from <= +w && +w <= p.to); }
+            return r.text.indexOf(w) >= 0;
+          });
+          r.li.hidden = !hit;
+          if (hit) { shown++; }
+        });
+        qa(".cc-tl__group", body).forEach(function (sec) { sec.hidden = !qa(".cc-tl__row", sec).some(function (li) { return !li.hidden; }); });
+        none.hidden = shown > 0;
+        count.textContent = words.length ? shown + (shown === 1 ? " lesson matches" : " lessons match") : total();
+      }
+      input.addEventListener("input", filter);
+      var follow = [["Spotify", show.spotify], ["Apple Podcasts", show.apple], ["YouTube", show.youtube]].filter(function (x) { return x[1]; });
+      var wrap = q(".cc-wrap", box) || box;
+      wrap.textContent = "";
+      [
+        h("p", { "class": "cc-eyebrow", text: "Every lesson" }),
+        h("h2", { "class": "cc-h2 cc-head", text: "Chapter by chapter" }),
+        h("p", { "class": "cc-lede", text: "Each lesson is about an hour, and each stands on its own. Start at the beginning, pick up with the latest, or go straight to the chapter you are learning." }),
+        h("div", { "class": "cc-tl__top" }, [
+          card("cc-tl__card--first", "Start here", first, ["Lesson 1", first.min ? first.min + " min" : ""].filter(Boolean).join(" · ")),
+          card("cc-tl__card--latest", "Latest lesson", last, [whereLabel(last), meta(last)].filter(Boolean).join(" · "))
+        ]),
+        h("div", { "class": "cc-tl__tools" }, [
+          h("div", { "class": "cc-tl__search" }, [h("label", { "class": "cc-tl__label", "for": "cc-tl-q", text: "Find a lesson" }), input]),
+          count
+        ]),
+        none,
+        body,
+        follow.length ? h("p", { "class": "cc-tl__follow" }, [h("span", { text: "Follow the podcast: " })].concat(follow.map(function (x) {
+          return h("a", { "class": "cc-link", href: x[1], target: "_blank", rel: "noopener", text: x[0] });
+        }))) : null
+      ].forEach(function (n) { if (n) { wrap.appendChild(n); } });
+      filter();
+      smartQuotes(wrap);
+      addClass(box, "cc-tl--ready");
+      var part = /^#tanya-ch-\d+$/.test(location.hash) ? d.getElementById(location.hash.slice(1)) : null;
+      if (part) { part.scrollIntoView(); }
+    }
+
+    fetch(window.ccBase + "tanya-lessons.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      if (!data || !(data.lessons || []).length) { return; }
+      draw(data, []);
+      // lessons published since the data file was collected, from the podcast's own feed (kept six hours)
+      if (!data.feed || !window.DOMParser) { return; }
+      var known = {}, lastDate = "";
+      (data.lessons || []).concat(data.other || []).forEach(function (row) { known[plain(row[2])] = 1; if (row[1] > lastDate) { lastDate = row[1]; } });
+      var KEY = "cc-tanya-new-v1", saved = null;
+      try { saved = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+      if (saved && saved.last === lastDate && Date.now() - saved.t < 6 * 3600 * 1000) { if (saved.rows.length) { draw(data, saved.rows); } return; }
+      fetch(data.feed).then(function (r) { return r.ok ? r.text() : ""; }).then(function (xml) {
+        if (!xml) { return; }
+        var doc = new DOMParser().parseFromString(xml, "application/xml"), fresh = [];
+        qa("item", doc).forEach(function (it) {
+          function tx(tag) { var n = it.getElementsByTagName(tag)[0]; return n ? (n.textContent || "").trim() : ""; }
+          var when = new Date(tx("pubDate")), title = tx("title");
+          if (!title || isNaN(when.getTime())) { return; }
+          var ymd = when.toISOString().slice(0, 10);
+          if (ymd <= lastDate || known[plain(title)]) { return; }
+          var dur = tx("itunes:duration"), bits = dur.split(":").map(Number), secs = bits.length === 3 ? bits[0] * 3600 + bits[1] * 60 + bits[2] : bits.length === 2 ? bits[0] * 60 + bits[1] : +dur || 0;
+          var link = tx("link");
+          fresh.push([null, ymd, title, secs ? Math.round(secs / 60) : 0, /^https:\/\//.test(link) ? link : "", ""]);
+        });
+        try { localStorage.setItem(KEY, JSON.stringify({ t: Date.now(), last: lastDate, rows: fresh })); } catch (e) {}
+        if (fresh.length) { draw(data, fresh); }
+      }).catch(function () {});
+    }).catch(function () {});
+  }
+
   /* ---------- Campaign page (ChabadOne fundraising template): jump buttons in the title area ---------- */
   // "Our Donors" is added between the template's two buttons and slides down to the donor list; "About Campaign"
   // slides down to the letter on the page instead of opening the same letter in a popup (Levi, Dec 16, 2026).
@@ -2448,7 +2631,7 @@
 
   /* ---------- Run ---------- */
   onReady(function () {
-    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, courseStrips, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
+    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, courseStrips, tanyaLessons, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
       try { fn(); } catch (e) {
         if (window.console) { console.error("[cc-theme]", fn.name, e); }
         if (fn === homeShell) { addClass(html, "cc-shell-failed"); }

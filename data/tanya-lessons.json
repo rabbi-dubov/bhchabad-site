@@ -1,0 +1,1742 @@
+{
+  "_about": "Every episode of the podcast \"Tanya: The Kabbalah of You | with Rabbi Levi Dubov\", oldest first, collected 2026-12-27 from the public RSS feed https://anchor.fm/s/798def68/podcast/rss (title, date, length, episode link, description) and the public YouTube playlist PLbHO_Q5DmD_Nzll2M8I_NDRrq-OIRqAOB (video ids, matched by chapter/part and title). \"n\" is the show's own class number (the #N in each episode description); \"chapter\" comes from the title only, with \"chapters\" listing every chapter a lesson covers and \"kind\" = introduction | chapter | review; \"date\" is the feed's publish date (UTC), not the day the class was taught; \"spotify\" is where the feed's own episode link redirects; \"summary\" is the episode description without its header line and contact line, cut to 200 characters. Incomplete: lessons from #37 on have no summary because the feed gives none, and the one special episode (a conversation, not a numbered class) is under \"other\".",
+  "show": {
+    "title": "Tanya: The Kabbalah of You | with Rabbi Levi Dubov",
+    "spotify": "https://open.spotify.com/show/6YoFpK5kK4l4735AvqZWmO",
+    "apple": "https://podcasts.apple.com/us/podcast/tanya-the-kabbalah-of-you-with-rabbi-levi-dubov/id1600754756",
+    "rss": "https://anchor.fm/s/798def68/podcast/rss",
+    "youtubePlaylist": "https://www.youtube.com/playlist?list=PLbHO_Q5DmD_Nzll2M8I_NDRrq-OIRqAOB"
+  },
+  "lessons": [
+    {
+      "n": 1,
+      "date": "2021-12-16",
+      "title": "What is the Tanya?",
+      "part": "Introduction",
+      "chapter": null,
+      "chapterLabel": "Introduction to the Tanya",
+      "kind": "introduction",
+      "chapters": [],
+      "minutes": 71,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/What-is-the-Tanya-e1bqcvd",
+      "spotify": "https://open.spotify.com/episode/0pS6JFA7fvr9JfnhSDXXXi",
+      "youtube": "https://www.youtube.com/watch?v=xt4eEDFAtqc",
+      "summary": "This class explores the historical roots of the Tanya. The condition of the Jewish community in the European heartland in the second half of the seventeenth century, the founding of the Chassidic…"
+    },
+    {
+      "n": 2,
+      "date": "2021-12-24",
+      "title": "Tanya - Author's Introduction (1): Can the Tanya talk to me?",
+      "part": "Introduction",
+      "chapter": null,
+      "chapterLabel": "Author's Introduction, part 1",
+      "kind": "introduction",
+      "chapters": [],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya---Authors-Introduction-1-Can-the-Tanya-talk-to-me-e1c38dc",
+      "spotify": "https://open.spotify.com/episode/5Y8oLDIcZU2YIERFZXezYc",
+      "youtube": "https://www.youtube.com/watch?v=zquADHMPpHk",
+      "summary": "In his introduction to the Tanya, the Alter Rebbe addresses the concerns of his community in response to the publishing of Tanya: can a book truly replace personal guidance and mentorship by a…"
+    },
+    {
+      "n": 3,
+      "date": "2021-12-30",
+      "title": "Tanya - Author's Introduction (2): Why this book is different",
+      "part": "Introduction",
+      "chapter": null,
+      "chapterLabel": "Author's Introduction, part 2",
+      "kind": "introduction",
+      "chapters": [],
+      "minutes": 60,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya---Authors-Introduction-2-Why-this-book-is-different-e1ca731",
+      "spotify": "https://open.spotify.com/episode/5ELhqYg50R71txQwp1mKE3",
+      "youtube": "https://www.youtube.com/watch?v=6dXPNSecyD8",
+      "summary": "In response to concerns from his community, the Alter Rebbe boldly illustrates that the Tanya is no ordinary book: the Alter Rebbe intimately knew his followers and wrote the book with each of them…"
+    },
+    {
+      "n": 4,
+      "date": "2022-01-07",
+      "title": "Tanya Ch. 1 (1): What am I expected to be?",
+      "part": "Likutei Amarim",
+      "chapter": 1,
+      "chapterLabel": "Chapter 1, part 1",
+      "kind": "chapter",
+      "chapters": [
+        1
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--1-1-What-am-I-expected-to-be-e1ckn9e",
+      "spotify": "https://open.spotify.com/episode/4aa2DfnLUrF9mDgvvjEyre",
+      "youtube": "https://www.youtube.com/watch?v=J0szQKYmqfQ",
+      "summary": "We begin our journey through Tanya with a fundamental question: Who am I? What am I meant to become? What does G-d expect from me? An enigmatic citation from the Talmud leads us into an exploration…"
+    },
+    {
+      "n": 5,
+      "date": "2022-01-17",
+      "title": "Tanya Ch. 1 (2): The journey begins deeper",
+      "part": "Likutei Amarim",
+      "chapter": 1,
+      "chapterLabel": "Chapter 1, part 2",
+      "kind": "chapter",
+      "chapters": [
+        1
+      ],
+      "minutes": 45,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--1-2-The-journey-begins-deeper-e1d1s3j",
+      "spotify": "https://open.spotify.com/episode/1y9Cy4nHYPplCFuFWaEiit",
+      "youtube": "https://www.youtube.com/watch?v=N2KozIRkY00",
+      "summary": "The Alter Rebbe begins to resolve the mystery of our purpose, but leaves more questions than answers. The conclusion of this opening exploration is that we must shift from searching on the…"
+    },
+    {
+      "n": 6,
+      "date": "2022-01-20",
+      "title": "Tanya Ch. 1 (3): The Animal Soul",
+      "part": "Likutei Amarim",
+      "chapter": 1,
+      "chapterLabel": "Chapter 1, part 3",
+      "kind": "chapter",
+      "chapters": [
+        1
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--1-3-The-Animal-Soul-e1d78n8",
+      "spotify": "https://open.spotify.com/episode/2dKIGBauCuxiwWULGG3oma",
+      "youtube": "https://www.youtube.com/watch?v=U7K_L_yX3gY",
+      "summary": "The Alter Rebbe introduces us to the doctrine of the Two Souls. We don't have one identity, we have two, distinct and completely independent souls, each with their own identities, drives, and…"
+    },
+    {
+      "n": 7,
+      "date": "2022-01-28",
+      "title": "Tanya Ch. 2 (1): The piece of G-d in you",
+      "part": "Likutei Amarim",
+      "chapter": 2,
+      "chapterLabel": "Chapter 2, part 1",
+      "kind": "chapter",
+      "chapters": [
+        2
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--2-1-The-piece-of-G-d-in-you-e1djm0o",
+      "spotify": "https://open.spotify.com/episode/4ksyu1Mf1Za0qWmyzleTGZ",
+      "youtube": "https://www.youtube.com/watch?v=RU0sdz8l6UQ",
+      "summary": "Chapter 2 of Tanya introduces us to our second soul: The Divine Soul, a literal piece of G-d. This soul is the core identity of the Jew and is present in every single Jew. Because of this soul, the…"
+    },
+    {
+      "n": 8,
+      "date": "2022-03-24",
+      "title": "Tanya Ch. 2 (2): The Evolution of Souls",
+      "part": "Likutei Amarim",
+      "chapter": 2,
+      "chapterLabel": "Chapter 2, part 2",
+      "kind": "chapter",
+      "chapters": [
+        2
+      ],
+      "minutes": 72,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--2-2-The-Evolution-of-Souls-e1g6s17",
+      "spotify": "https://open.spotify.com/episode/5QttLuXnAybiqEkr5H7WK3",
+      "youtube": "https://www.youtube.com/watch?v=jN9IlMYwHVE",
+      "summary": "Through a careful analysis of the father-child metaphor and applying it to the G-d-soul relationship, we uncover profound depth in the nature of our souls: All Jews are one organism; each soul a…"
+    },
+    {
+      "n": 9,
+      "date": "2022-03-31",
+      "title": "Tanya Ch. 2 (3): What is a Rebbe?",
+      "part": "Likutei Amarim",
+      "chapter": 2,
+      "chapterLabel": "Chapter 2, part 3",
+      "kind": "chapter",
+      "chapters": [
+        2
+      ],
+      "minutes": 70,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--2-3-What-is-a-Rebbe-e1ghm2m",
+      "spotify": "https://open.spotify.com/episode/5JPFzwFKAvgcTlbpGw4q8A",
+      "youtube": "https://www.youtube.com/watch?v=PNVICI19bKQ",
+      "summary": "Seeing the collective of Jewish souls as many parts of a single \"body\" allows us to understand the role of a Rebbe and leader of the Jewish people. The soul of the Rebbe is compared to the \"head\" of…"
+    },
+    {
+      "n": 10,
+      "date": "2022-04-07",
+      "title": "Tanya Ch. 3 (1): Anatomy of your Soul",
+      "part": "Likutei Amarim",
+      "chapter": 3,
+      "chapterLabel": "Chapter 3, part 1",
+      "kind": "chapter",
+      "chapters": [
+        3
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--3-1-Anatomy-of-your-Soul-e1gslgf",
+      "spotify": "https://open.spotify.com/episode/0LaFDTJJVF4ijcVlmpfFo2",
+      "youtube": "https://www.youtube.com/watch?v=P6KTVfJRHuY",
+      "summary": "After being introduced to the Divine Soul, the Tanya introduces us to the inner anatomy of the soul. Our exploration begins with the concept of the Sefiros, the 10 divine energies G-d employed in…"
+    },
+    {
+      "n": 11,
+      "date": "2022-05-01",
+      "title": "Tanya Ch. 3 (2): The Mechanics of Intellect and Emotion",
+      "part": "Likutei Amarim",
+      "chapter": 3,
+      "chapterLabel": "Chapter 3, part 2",
+      "kind": "chapter",
+      "chapters": [
+        3
+      ],
+      "minutes": 62,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--3-2-The-Mechanics-of-Intellect-and-Emotion-e1hrapf",
+      "spotify": "https://open.spotify.com/episode/7xpWlytlyORziji21hDRYK",
+      "youtube": "https://www.youtube.com/watch?v=eQFMXNjg6ek",
+      "summary": "The Tanya establishes an important principle: all emotions are the \"children\" of the intellect. The soul uses the intellectual soul powers to create and shape its emotional world. Specifically, the…"
+    },
+    {
+      "n": 12,
+      "date": "2022-05-08",
+      "title": "Tanya Ch. 4 (1): Garments of the Soul",
+      "part": "Likutei Amarim",
+      "chapter": 4,
+      "chapterLabel": "Chapter 4, part 1",
+      "kind": "chapter",
+      "chapters": [
+        4
+      ],
+      "minutes": 56,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--4-1-Garments-of-the-Soul-e1i8kqq",
+      "spotify": "https://open.spotify.com/episode/2ThEiltwOr2sZNoB4sWvgK",
+      "youtube": "https://www.youtube.com/watch?v=b9NYuUghc6Y",
+      "summary": "Essential to every living being is the need to express themself. And so the Divine Soul possesses three mediums of expression, termed \"Garments\": thought, speech, and action. Just as garments…"
+    },
+    {
+      "n": 13,
+      "date": "2022-05-17",
+      "title": "Tanya Ch. 4 (2): Why a Jew Needs Judaism",
+      "part": "Likutei Amarim",
+      "chapter": 4,
+      "chapterLabel": "Chapter 4, part 2",
+      "kind": "chapter",
+      "chapters": [
+        4
+      ],
+      "minutes": 67,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--4-2-Why-a-Jew-Needs-Judaism-e1ie33r",
+      "spotify": "https://open.spotify.com/episode/62jSewqbowHP4dq40TpJEo",
+      "youtube": "https://www.youtube.com/watch?v=YilISatbkYc",
+      "summary": "What is more important, to be a Jew at heart or a Jew in action? If the rituals of Judaism are merely expressions of the soul, then are they really that important? If we already possess a holy…"
+    },
+    {
+      "n": 14,
+      "date": "2022-09-21",
+      "title": "Tanya Review Ch. 1-4",
+      "part": "Likutei Amarim",
+      "chapter": null,
+      "chapterLabel": "Review of chapters 1-4",
+      "kind": "review",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "minutes": 54,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Review-Ch--1-4-e1o5l7q",
+      "spotify": "https://open.spotify.com/episode/0TXidZJlw3J9YZW0fCR4cj",
+      "youtube": "https://www.youtube.com/watch?v=Cbgl-AO1mu4",
+      "summary": "This class gives an overview of the first four chapters of Tanya. We discuss the concept of the two souls, the Animal Soul and the G-dly Soul (ch. 1-2); the internal structure of the G-dly Soul (ch…"
+    },
+    {
+      "n": 15,
+      "date": "2022-10-25",
+      "title": "Tanya Ch. 4 (3): The Power of a Mitzvah",
+      "part": "Likutei Amarim",
+      "chapter": 4,
+      "chapterLabel": "Chapter 4, part 3",
+      "kind": "chapter",
+      "chapters": [
+        4
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--4-3-The-Power-of-a-Mitzvah-e1po05d",
+      "spotify": "https://open.spotify.com/episode/7APF7sh6DXrNqH2HXtHF3V",
+      "youtube": "https://www.youtube.com/watch?v=F-OZxO80ge0",
+      "summary": "This class explores further the power of a Mitzvah - The intimate bond it offers the soul to have with G-d."
+    },
+    {
+      "n": 16,
+      "date": "2022-10-26",
+      "title": "Tanya Ch. 5: What Torah Study Does to You",
+      "part": "Likutei Amarim",
+      "chapter": 5,
+      "chapterLabel": "Chapter 5",
+      "kind": "chapter",
+      "chapters": [
+        5
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--5-What-Torah-Study-Does-to-You-e1po68p",
+      "spotify": "https://open.spotify.com/episode/0K8QZ2cfKIeE9BSTHOkk48",
+      "youtube": "https://www.youtube.com/watch?v=ORxJew2tr0E",
+      "summary": "We don't study Torah simply to gain practical direction, knowledge, or inspiration. Rather, G-d invested His very essence into Torah. When we learn it, we allow G-d's will and wisdom to enter within…"
+    },
+    {
+      "n": 17,
+      "date": "2022-11-13",
+      "title": "Tanya Ch. 6 (1): Inside the Animal Soul",
+      "part": "Likutei Amarim",
+      "chapter": 6,
+      "chapterLabel": "Chapter 6, part 1",
+      "kind": "chapter",
+      "chapters": [
+        6
+      ],
+      "minutes": 52,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--6-1-Inside-the-Animal-Soul-e1qkc8p",
+      "spotify": "https://open.spotify.com/episode/2o0gTJ6sU9qmlloQ6jP5ov",
+      "youtube": "https://www.youtube.com/watch?v=wQbrSBxdJO8",
+      "summary": "After exploring the identity and structure of the G-dly Soul, the Tanya now turns to its counterpart - the Animal Soul. The Animal Soul is the mirror image and inverse of the G-dly Soul. Its…"
+    },
+    {
+      "n": 18,
+      "date": "2022-11-19",
+      "title": "Tanya Ch. 6 (2): The Holy and the Non-Holy",
+      "part": "Likutei Amarim",
+      "chapter": 6,
+      "chapterLabel": "Chapter 6, part 2",
+      "kind": "chapter",
+      "chapters": [
+        6
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--6-2-The-Holy-and-the-Non-Holy-e1r02nf",
+      "spotify": "https://open.spotify.com/episode/7yPt0nB2TgZmSEQsUhWeWP",
+      "youtube": "https://www.youtube.com/watch?v=2-Xc8feGEj4",
+      "summary": "Our exploration of the holy G-dly Soul and the non-holy Animal Soul leads us to a larger question: What is holy and sacred, and what is non-holy? What does holiness even mean? In this class, we…"
+    },
+    {
+      "n": 19,
+      "date": "2022-12-04",
+      "title": "Tanya Ch. 6 (3) - 7 (1): How to Make Your Life Holy",
+      "part": "Likutei Amarim",
+      "chapter": 6,
+      "chapterLabel": "Chapter 6, part 3 and Chapter 7, part 1",
+      "kind": "chapter",
+      "chapters": [
+        6,
+        7
+      ],
+      "minutes": 70,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--6-3---7-1-How-to-Make-Your-Life-Holy-e1ro3di",
+      "spotify": "https://open.spotify.com/episode/7EFCaLjBfGWl0UO9XaZoFP",
+      "youtube": "https://www.youtube.com/watch?v=y_etLwWmosI",
+      "summary": "What does Judaism think about your physical life? Is it a distraction, even a necessary evil, in the face of the ideal spiritual lifestyle? The opposite: most of the resources we interact with are…"
+    },
+    {
+      "n": 20,
+      "date": "2022-12-11",
+      "title": "Tanya Ch. 7 (2): The Kabbalah of the Permitted and Forbidden",
+      "part": "Likutei Amarim",
+      "chapter": 7,
+      "chapterLabel": "Chapter 7, part 2",
+      "kind": "chapter",
+      "chapters": [
+        7
+      ],
+      "minutes": 67,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--7-2-The-Kabbalah-of-the-Permitted-and-Forbidden-e1s38gj",
+      "spotify": "https://open.spotify.com/episode/7BcOJu1OO9IjltS6wTqmK5",
+      "youtube": "https://www.youtube.com/watch?v=ZO530OzcPEE",
+      "summary": "This class continues the previous theme, discussing our interactions with Kelipah. While Kelipas Nogah is \"untied\" and therefore able to be elevated to holiness, anything that is of the three impure…"
+    },
+    {
+      "n": 21,
+      "date": "2022-12-28",
+      "title": "Tanya Ch. 8: Wear-and-Tear to the Soul",
+      "part": "Likutei Amarim",
+      "chapter": 8,
+      "chapterLabel": "Chapter 8",
+      "kind": "chapter",
+      "chapters": [
+        8
+      ],
+      "minutes": 64,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--8-Wear-and-Tear-to-the-Soul-e1sqi6c",
+      "spotify": "https://open.spotify.com/episode/6grzCg0A5eiWAMyBDVeesU",
+      "youtube": "https://www.youtube.com/watch?v=du4tupKgCKo",
+      "summary": "Previously, the Alter Rebbe described how the soul can effect change in Kelipah; Kelipas Nogah can, at times, be elevated to holiness or downgraded to the severe level of Kelipah, all based on our…"
+    },
+    {
+      "n": 22,
+      "date": "2023-01-18",
+      "title": "Tanya Ch. 9 (1): Where are Your Two Souls?",
+      "part": "Likutei Amarim",
+      "chapter": 9,
+      "chapterLabel": "Chapter 9, part 1",
+      "kind": "chapter",
+      "chapters": [
+        9
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--9-1-Where-are-Your-Two-Souls-e1tln7g",
+      "spotify": "https://open.spotify.com/episode/0AjJwJ6B5jVBq3QWo4Nu1H",
+      "youtube": "https://www.youtube.com/watch?v=gtFg-0HSjdg",
+      "summary": "After being introduced to our two souls in the previous chapters, the Tanya now explores how these two souls live and interact within us. We will learn how the Animal Soul, being emotionally…"
+    },
+    {
+      "n": 23,
+      "date": "2023-01-24",
+      "title": "Tanya Ch. 9 (2): The Battle of the Souls",
+      "part": "Likutei Amarim",
+      "chapter": 9,
+      "chapterLabel": "Chapter 9, part 2",
+      "kind": "chapter",
+      "chapters": [
+        9
+      ],
+      "minutes": 62,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--9-2-The-Battle-of-the-Souls-e1tv2is",
+      "spotify": "https://open.spotify.com/episode/34iIlpZyv0Utl9VGHNuRQr",
+      "youtube": "https://www.youtube.com/watch?v=7RdF72MVsAw",
+      "summary": "In this class, we are introduced to one of the fundamental cornerstones of Tanya: the battle of the souls. Each soul wants complete dominion over the entire human experience and has no room or…"
+    },
+    {
+      "n": 24,
+      "date": "2023-02-01",
+      "title": "Tanya Ch. 10 (1): Victory of the Tzadik",
+      "part": "Likutei Amarim",
+      "chapter": 10,
+      "chapterLabel": "Chapter 10, part 1",
+      "kind": "chapter",
+      "chapters": [
+        10
+      ],
+      "minutes": 63,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--10-1-Victory-of-the-Tzadik-e1uaahl",
+      "spotify": "https://open.spotify.com/episode/0GH0EIEUi1IrjUEOfmKsrL",
+      "youtube": "https://www.youtube.com/watch?v=tiUYHeQ1jbY",
+      "summary": "The war within rages between the two souls, each vying for total dominance over the body. There are five main divisions, each representing a different \"front line\" of the conflict. This chapter…"
+    },
+    {
+      "n": 25,
+      "date": "2023-02-17",
+      "title": "Tanya Ch. 10 (2): Lifestyle of a Tzadik",
+      "part": "Likutei Amarim",
+      "chapter": 10,
+      "chapterLabel": "Chapter 10, part 2",
+      "kind": "chapter",
+      "chapters": [
+        10
+      ],
+      "minutes": 54,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--10-2-Lifestyle-of-a-Tzadik-e1v4f6a",
+      "spotify": "https://open.spotify.com/episode/0D02Q0LIp7r87gEpj9JKkP",
+      "youtube": "https://www.youtube.com/watch?v=H1p7DrKkwjY",
+      "summary": "How common are tzadikim? What is the spiritual lifestyle of a tzadik like? In this class, we highlight two characteristics of a tzadik's life that we can learn from and use to advance our own…"
+    },
+    {
+      "n": 26,
+      "date": "2023-02-24",
+      "title": "Tanya Ch. 11: The Rasha - A Soul Losing Control",
+      "part": "Likutei Amarim",
+      "chapter": 11,
+      "chapterLabel": "Chapter 11",
+      "kind": "chapter",
+      "chapters": [
+        11
+      ],
+      "minutes": 62,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--11-The-Rasha---A-Soul-Losing-Control-e1vf63g",
+      "spotify": "https://open.spotify.com/episode/3iK1M8kOQyw8yx6wjnJcU7",
+      "youtube": "https://www.youtube.com/watch?v=8X1EfzSWn-M",
+      "summary": "One option for the battle between the Divine Soul and the Animal is the \"rasha.\" Rather than referring to a wicked person, the rasha in Tanya describes a state where the Animal Soul gains control…"
+    },
+    {
+      "n": 27,
+      "date": "2023-03-05",
+      "title": "Tanya Ch. 12 (1): Introduction to the Beinoni",
+      "part": "Likutei Amarim",
+      "chapter": 12,
+      "chapterLabel": "Chapter 12, part 1",
+      "kind": "chapter",
+      "chapters": [
+        12
+      ],
+      "minutes": 55,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--12-1-Introduction-to-the-Beinoni-e1vsqv0",
+      "spotify": "https://open.spotify.com/episode/0fOJTJ6UXkPZX1Zzqdyfcv",
+      "youtube": "https://www.youtube.com/watch?v=P1QfF1NFW-0",
+      "summary": "After eleven chapters of setting the stage, the Tanya has paved the way for us to dive into the world of the Beinoni. This class will provide a general overview of the Beinoni's character. Living in…"
+    },
+    {
+      "n": 28,
+      "date": "2023-03-15",
+      "title": "Tanya Ch. 12 (2): Daily Soul Workout",
+      "part": "Likutei Amarim",
+      "chapter": 12,
+      "chapterLabel": "Chapter 12, part 2",
+      "kind": "chapter",
+      "chapters": [
+        12
+      ],
+      "minutes": 52,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--12-2-Daily-Soul-Workout-e20elli",
+      "spotify": "https://open.spotify.com/episode/5UdtNbChdj3vfpL0c6revF",
+      "youtube": "https://www.youtube.com/watch?v=sKaSH5vE1kk",
+      "summary": "How does one become a Beinoni? How do we find the inner strength to live a life of strength, never lapsing to the weaknesses of the Animal Soul? As we begin our journey to unlock the secrets of the…"
+    },
+    {
+      "n": 29,
+      "date": "2023-03-26",
+      "title": "Tanya Ch. 12 (3): The Power Within You to Succeed",
+      "part": "Likutei Amarim",
+      "chapter": 12,
+      "chapterLabel": "Chapter 12, part 3",
+      "kind": "chapter",
+      "chapters": [
+        12
+      ],
+      "minutes": 63,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--12-3-The-Power-Within-You-to-Succeed-e2163n4",
+      "spotify": "https://open.spotify.com/episode/7HA6wuGigBU3rBX36iewkT",
+      "youtube": "https://www.youtube.com/watch?v=S1jyApwzgto",
+      "summary": "Does achieving the self-mastery of the Beinoni feel impossible? In this episode, we explore the Tanya's teachings on two secret powers that you can capitalize on to heavily stack the deck in your…"
+    },
+    {
+      "n": 30,
+      "date": "2023-05-02",
+      "title": "Tanya Ch. 12 (4): The Self-Mastery of the Beinoni",
+      "part": "Likutei Amarim",
+      "chapter": 12,
+      "chapterLabel": "Chapter 12, part 4",
+      "kind": "chapter",
+      "chapters": [
+        12
+      ],
+      "minutes": 63,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--12-4-The-Self-Mastery-of-the-Beinoni-e22foor",
+      "spotify": "https://open.spotify.com/episode/0AnVnBuiegxJ1I0x2SaV7n",
+      "youtube": "https://www.youtube.com/watch?v=Q104IcKEomk",
+      "summary": "This class further explores the Beinoni's self-mastery despite constantly battling their Animal Soul, and How the Beinoni is fundamentally different from a Tzadik. This class also discusses the…"
+    },
+    {
+      "n": 31,
+      "date": "2023-05-08",
+      "title": "Tanya Ch. 13 (1): Know your Weakness",
+      "part": "Likutei Amarim",
+      "chapter": 13,
+      "chapterLabel": "Chapter 13, part 1",
+      "kind": "chapter",
+      "chapters": [
+        13
+      ],
+      "minutes": 64,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--13-1-Know-your-Weakness-e23n136",
+      "spotify": "https://open.spotify.com/episode/0S8x7Tc8OhSVG9CnDw5wSs",
+      "youtube": "https://www.youtube.com/watch?v=v2kuRxzmEXM",
+      "summary": "Despite the successes of the beinoni in absolute self-mastery, the beinoni must be aware of his vulnerability: He still possesses an Animal Soul that has yet to be compromised and is only growing…"
+    },
+    {
+      "n": 32,
+      "date": "2023-05-09",
+      "title": "Tanya Ch. 13 (2): The Limits of even the Greatest Beinoni",
+      "part": "Likutei Amarim",
+      "chapter": 13,
+      "chapterLabel": "Chapter 13, part 2",
+      "kind": "chapter",
+      "chapters": [
+        13
+      ],
+      "minutes": 46,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--13-2-The-Limits-of-even-the-Greatest-Beinoni-e23pcq6",
+      "spotify": "https://open.spotify.com/episode/3BmjgIotQfRWAI2Zk47a7U",
+      "youtube": "https://www.youtube.com/watch?v=x9c6gA4r6D4",
+      "summary": "The beinoni's journey is defined by the ongoing inner battle between two opposing souls. Even at the pinnacle of the beinoni's possibility, the Animal Soul lurks beneath the surface. With this, the…"
+    },
+    {
+      "n": 33,
+      "date": "2023-05-14",
+      "title": "Tanya Ch. 13 (3): Is the Beinoni a Fraud?",
+      "part": "Likutei Amarim",
+      "chapter": 13,
+      "chapterLabel": "Chapter 13, part 3",
+      "kind": "chapter",
+      "chapters": [
+        13
+      ],
+      "minutes": 56,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--13-3-Is-the-Beinoni-a-Fraud-e241ohq",
+      "spotify": "https://open.spotify.com/episode/0q4Yufe1x8WyjSR1QykYK5",
+      "youtube": "https://www.youtube.com/watch?v=dks3BYQPCfg",
+      "summary": "In this fascinating class, we dive into a burning question: Is a beinoni's relationship with God authentic if they must recreate it every day? Are they truly living a spiritual life or just…"
+    },
+    {
+      "n": 34,
+      "date": "2023-05-16",
+      "title": "Tanya Ch. 14 (1): The First Step on the Beinoni Journey",
+      "part": "Likutei Amarim",
+      "chapter": 14,
+      "chapterLabel": "Chapter 14, part 1",
+      "kind": "chapter",
+      "chapters": [
+        14
+      ],
+      "minutes": 57,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--14-1-The-First-Step-on-the-Beinoni-Journey-e245fal",
+      "spotify": "https://open.spotify.com/episode/4uNIPHwhGLoykFq1dffFcY",
+      "youtube": "https://www.youtube.com/watch?v=eOUx7wJBCiA",
+      "summary": "In this inspiring chapter, the Tanya transitions from understanding the \"what\" to embracing the \"how\" of becoming a beinoni. Though initially overwhelming, the journey to being a beinoni is…"
+    },
+    {
+      "n": 35,
+      "date": "2023-06-01",
+      "title": "Tanya Ch. 14 (2): Cultivating Emotional Alignment",
+      "part": "Likutei Amarim",
+      "chapter": 14,
+      "chapterLabel": "Chapter 14, part 2",
+      "kind": "chapter",
+      "chapters": [
+        14
+      ],
+      "minutes": 49,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--14-2-Cultivating-Emotional-Alignment-e24sdkf",
+      "spotify": "https://open.spotify.com/episode/1JoA56oSVNQ6bWZqt6cyJy",
+      "youtube": "https://www.youtube.com/watch?v=PU2B0SzqkNs",
+      "summary": "In a world where the perfection of a Tzadik is unattainable, we shift our focus to the attainable goal of becoming a Beinoni—a person of moral integrity. While complete emotional alignment is out of…"
+    },
+    {
+      "n": 36,
+      "date": "2023-06-11",
+      "title": "Tanya Ch. 15: Are You Stagnant or Vibrant?",
+      "part": "Likutei Amarim",
+      "chapter": 15,
+      "chapterLabel": "Chapter 15",
+      "kind": "chapter",
+      "chapters": [
+        15
+      ],
+      "minutes": 65,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--15-Are-You-Stagnant-or-Vibrant-e25jf3o",
+      "spotify": "https://open.spotify.com/episode/6KoFWreUSwbe9bJ91EY5wj",
+      "youtube": "https://www.youtube.com/watch?v=JYTE1Q8K1o8",
+      "summary": "In this powerful chapter, we learn of the attitude a beinoni must have in his spiritual journey: to continuously grow, and constantly go beyond their nature and habit. A successful beinoni is not…"
+    },
+    {
+      "n": 37,
+      "date": "2023-07-12",
+      "title": "Tanya Ch. 16 (1): From Knowledge to Action - Unleashing Emotional Motivation",
+      "part": "Likutei Amarim",
+      "chapter": 16,
+      "chapterLabel": "Chapter 16, part 1",
+      "kind": "chapter",
+      "chapters": [
+        16
+      ],
+      "minutes": 57,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--16-1-From-Knowledge-to-Action---Unleashing-Emotional-Motivation-e26o28m",
+      "spotify": "https://open.spotify.com/episode/7qMf58H1PT1gd1YGUWUCiK",
+      "youtube": "https://www.youtube.com/watch?v=SCrkTmJujik",
+      "summary": ""
+    },
+    {
+      "n": 38,
+      "date": "2023-08-04",
+      "title": "Tanya Ch. 16 (2): From the Heart - How Much Emotion does your Judaism Need?",
+      "part": "Likutei Amarim",
+      "chapter": 16,
+      "chapterLabel": "Chapter 16, part 2",
+      "kind": "chapter",
+      "chapters": [
+        16
+      ],
+      "minutes": 48,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--16-2-From-the-Heart---How-Much-Emotion-does-your-Judaism-Need-e26pst3",
+      "spotify": "https://open.spotify.com/episode/2iXlTnLLbjNpCH7SISQPhl",
+      "youtube": "https://www.youtube.com/watch?v=FJjA6t624Ok",
+      "summary": ""
+    },
+    {
+      "n": 39,
+      "date": "2023-08-09",
+      "title": "Tanya Ch. 17: To be a Beinoni is Practical - Practical Steps for Conscious Living",
+      "part": "Likutei Amarim",
+      "chapter": 17,
+      "chapterLabel": "Chapter 17",
+      "kind": "chapter",
+      "chapters": [
+        17
+      ],
+      "minutes": 63,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--17-To-be-a-Beinoni-is-Practical---Practical-Steps-for-Conscious-Living-e27sqbk",
+      "spotify": "https://open.spotify.com/episode/1eHAwd6KwOtMjDq3bP1Agq",
+      "youtube": "https://www.youtube.com/watch?v=KDw_bRllJGo",
+      "summary": ""
+    },
+    {
+      "n": 40,
+      "date": "2023-08-22",
+      "title": "Tanya - A Panoramic Journey | Part 1: Your Spiritual Anatomy (Ch. 1-8)",
+      "part": "Likutei Amarim",
+      "chapter": null,
+      "chapterLabel": "A Panoramic Journey, part 1 (chapters 1-8)",
+      "kind": "review",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "minutes": 73,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya---A-Panoramic-Journey--Part-1-Your-Spiritual-Anatomy-Ch--1-8-e28al2t",
+      "spotify": "https://open.spotify.com/episode/0WZuMJmrFZqySbYYjZhQtn",
+      "youtube": "https://www.youtube.com/watch?v=IR8ZNq_amfU",
+      "summary": ""
+    },
+    {
+      "n": 41,
+      "date": "2023-08-23",
+      "title": "Tanya - A Panoramic Journey | Part 2: Navigating the Battle of the Souls (Ch. 9-17)",
+      "part": "Likutei Amarim",
+      "chapter": null,
+      "chapterLabel": "A Panoramic Journey, part 2 (chapters 9-17)",
+      "kind": "review",
+      "chapters": [
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17
+      ],
+      "minutes": 57,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya---A-Panoramic-Journey--Part-2-Navigating-the-Battle-of-the-Souls-Ch--9-17-e28db1o",
+      "spotify": "https://open.spotify.com/episode/3dyipmsomRx4aNPBiVSWp8",
+      "youtube": "https://www.youtube.com/watch?v=XjcKqicjnP8",
+      "summary": ""
+    },
+    {
+      "n": 42,
+      "date": "2023-09-04",
+      "title": "Tanya Ch. 18 (1): The Holy Soul you Inherited",
+      "part": "Likutei Amarim",
+      "chapter": 18,
+      "chapterLabel": "Chapter 18, part 1",
+      "kind": "chapter",
+      "chapters": [
+        18
+      ],
+      "minutes": 64,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--18-1-The-Holy-Soul-you-Inherited-e28t67e",
+      "spotify": "https://open.spotify.com/episode/59Epr7PFxhUhuG6Wz27RJh",
+      "youtube": "https://www.youtube.com/watch?v=vGS-UoBaWsU",
+      "summary": ""
+    },
+    {
+      "n": 43,
+      "date": "2023-09-05",
+      "title": "Tanya Ch. 18 (2): The Power of the Bond you have with G-d",
+      "part": "Likutei Amarim",
+      "chapter": 18,
+      "chapterLabel": "Chapter 18, part 2",
+      "kind": "chapter",
+      "chapters": [
+        18
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--18-2-The-Power-of-the-Bond-you-have-with-G-d-e28tiug",
+      "spotify": "https://open.spotify.com/episode/1eo9g0Km4A1ApjyX6fGLkM",
+      "youtube": "https://www.youtube.com/watch?v=IgI_rsScT4Y",
+      "summary": ""
+    },
+    {
+      "n": 44,
+      "date": "2023-10-29",
+      "title": "Tanya Ch. 19 (1): Defining the Hidden Love",
+      "part": "Likutei Amarim",
+      "chapter": 19,
+      "chapterLabel": "Chapter 19, part 1",
+      "kind": "chapter",
+      "chapters": [
+        19
+      ],
+      "minutes": 60,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--19-1-Defining-the-Hidden-Love-e2b7257",
+      "spotify": "https://open.spotify.com/episode/5vmh0OdHWOKUf4SlEiUk6m",
+      "youtube": "https://www.youtube.com/watch?v=zrLLFr02XkI",
+      "summary": ""
+    },
+    {
+      "n": 45,
+      "date": "2023-11-07",
+      "title": "Tanya Ch. 19 (2): When the Hidden Love Emerges",
+      "part": "Likutei Amarim",
+      "chapter": 19,
+      "chapterLabel": "Chapter 19, part 2",
+      "kind": "chapter",
+      "chapters": [
+        19
+      ],
+      "minutes": 26,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--19-2-When-the-Hidden-Love-Emerges-e2bj95j",
+      "spotify": "https://open.spotify.com/episode/5167763MgVzXBxsXAIfQxT",
+      "youtube": "https://www.youtube.com/watch?v=hk3rgoa7mqQ",
+      "summary": ""
+    },
+    {
+      "n": 46,
+      "date": "2023-11-17",
+      "title": "Tanya Ch. 20: The Oneness of G-d",
+      "part": "Likutei Amarim",
+      "chapter": 20,
+      "chapterLabel": "Chapter 20",
+      "kind": "chapter",
+      "chapters": [
+        20
+      ],
+      "minutes": 66,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--20-The-Oneness-of-G-d-e2c2arf",
+      "spotify": "https://open.spotify.com/episode/6O5Uhwo2rF9s4BtnTcHnMb",
+      "youtube": "https://www.youtube.com/watch?v=dH5OayVDG-Y",
+      "summary": ""
+    },
+    {
+      "n": 47,
+      "date": "2023-11-23",
+      "title": "Tanya Ch. 21: The Onlyness of G-d",
+      "part": "Likutei Amarim",
+      "chapter": 21,
+      "chapterLabel": "Chapter 21",
+      "kind": "chapter",
+      "chapters": [
+        21
+      ],
+      "minutes": 54,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--21-The-Onlyness-of-G-d-e2campi",
+      "spotify": "https://open.spotify.com/episode/3ucfp7sqxa1M1DZcYFIDFh",
+      "youtube": "https://www.youtube.com/watch?v=jfaJso6k0rM",
+      "summary": ""
+    },
+    {
+      "n": 48,
+      "date": "2023-12-08",
+      "title": "Tanya Ch. 22: Living in the Illusion of Separateness",
+      "part": "Likutei Amarim",
+      "chapter": 22,
+      "chapterLabel": "Chapter 22",
+      "kind": "chapter",
+      "chapters": [
+        22
+      ],
+      "minutes": 66,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--22-Living-in-the-Illusion-of-Separateness-e2cvnag",
+      "spotify": "https://open.spotify.com/episode/12PZY6hxU9uwKijizO5cDd",
+      "youtube": "https://www.youtube.com/watch?v=GGmFBHEZxsw",
+      "summary": ""
+    },
+    {
+      "n": 49,
+      "date": "2023-12-13",
+      "title": "Tanya Ch. 23 (1): Finding the Oneness in Mitzvos",
+      "part": "Likutei Amarim",
+      "chapter": 23,
+      "chapterLabel": "Chapter 23, part 1",
+      "kind": "chapter",
+      "chapters": [
+        23
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--23-1-Finding-the-Oneness-in-Mitzvos-e2d6q6k",
+      "spotify": "https://open.spotify.com/episode/6bn8B3RjCzdJNaIJzBbYC0",
+      "youtube": "https://www.youtube.com/watch?v=IC1Os5sfgok",
+      "summary": ""
+    },
+    {
+      "n": 50,
+      "date": "2023-12-24",
+      "title": "Tanya Ch. 23 (2): Finding the Oneness in Torah",
+      "part": "Likutei Amarim",
+      "chapter": 23,
+      "chapterLabel": "Chapter 23, part 2",
+      "kind": "chapter",
+      "chapters": [
+        23
+      ],
+      "minutes": 55,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--23-2-Finding-the-Oneness-in-Torah-e2dkmg5",
+      "spotify": "https://open.spotify.com/episode/7MoLPDb2ted2OcvdmRA0OD",
+      "youtube": "https://www.youtube.com/watch?v=gDLZccLoHyY",
+      "summary": ""
+    },
+    {
+      "n": 51,
+      "date": "2023-12-31",
+      "title": "Tanya Ch. 24 (1): Idolatry Today",
+      "part": "Likutei Amarim",
+      "chapter": 24,
+      "chapterLabel": "Chapter 24, part 1",
+      "kind": "chapter",
+      "chapters": [
+        24
+      ],
+      "minutes": 55,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--24-1-Idolatry-Today-e2drl0p",
+      "spotify": "https://open.spotify.com/episode/1Yojy9p5aJVOUbamE24AJv",
+      "youtube": "https://www.youtube.com/watch?v=rOQ-jayGJL8",
+      "summary": ""
+    },
+    {
+      "n": 52,
+      "date": "2024-01-12",
+      "title": "Tanya Ch. 24 (2): The Delusional Spirit",
+      "part": "Likutei Amarim",
+      "chapter": 24,
+      "chapterLabel": "Chapter 24, part 2",
+      "kind": "chapter",
+      "chapters": [
+        24
+      ],
+      "minutes": 57,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--24-2-The-Delusional-Spirit-e2eb6k4",
+      "spotify": "https://open.spotify.com/episode/5yPIXXnX2y9krNrIDLWt6S",
+      "youtube": "https://www.youtube.com/watch?v=gBIlKnphQxM",
+      "summary": ""
+    },
+    {
+      "n": 53,
+      "date": "2024-01-21",
+      "title": "Tanya Ch. 24 (3): All Mitzvos are Equal",
+      "part": "Likutei Amarim",
+      "chapter": 24,
+      "chapterLabel": "Chapter 24, part 3",
+      "kind": "chapter",
+      "chapters": [
+        24
+      ],
+      "minutes": 62,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--24-3-All-Mitzvos-are-Equal-e2eo5vu",
+      "spotify": "https://open.spotify.com/episode/24MOOtMS8JWgCNOGR7CVoO",
+      "youtube": "https://www.youtube.com/watch?v=F4eOxve4SZU",
+      "summary": ""
+    },
+    {
+      "n": 54,
+      "date": "2024-02-06",
+      "title": "Tanya Ch. 25 (1): Living your Authentic Truth",
+      "part": "Likutei Amarim",
+      "chapter": 25,
+      "chapterLabel": "Chapter 25, part 1",
+      "kind": "chapter",
+      "chapters": [
+        25
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--25-1-Living-your-Authentic-Truth-e2ferc8",
+      "spotify": "https://open.spotify.com/episode/36PjKXh00C4j523SgVpUnT",
+      "youtube": "https://www.youtube.com/watch?v=l2sArousi2k",
+      "summary": ""
+    },
+    {
+      "n": 55,
+      "date": "2024-02-09",
+      "title": "Tanya Ch. 25 (2): Living with your Self-Sacrifice",
+      "part": "Likutei Amarim",
+      "chapter": 25,
+      "chapterLabel": "Chapter 25, part 2",
+      "kind": "chapter",
+      "chapters": [
+        25
+      ],
+      "minutes": 55,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--25-2-Living-with-your-Self-Sacrifice-e2ff10k",
+      "spotify": "https://open.spotify.com/episode/07wvo1Ap5A0XyZNNbr1v7V",
+      "youtube": "https://www.youtube.com/watch?v=9a0YQuZNzEI",
+      "summary": ""
+    },
+    {
+      "n": 56,
+      "date": "2024-02-13",
+      "title": "Tanya Ch. 26 (1): Joy is Serious Business",
+      "part": "Likutei Amarim",
+      "chapter": 26,
+      "chapterLabel": "Chapter 26, part 1",
+      "kind": "chapter",
+      "chapters": [
+        26
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--26-1-Joy-is-Serious-Business-e2fo0uv",
+      "spotify": "https://open.spotify.com/episode/0BdEZR0OvxEU6kAkNoKZJw",
+      "youtube": "https://www.youtube.com/watch?v=TufnHEOQG8s",
+      "summary": ""
+    },
+    {
+      "n": 57,
+      "date": "2024-02-20",
+      "title": "Tanya Ch. 26 (2): Facing Pain, Suffering, and Stress",
+      "part": "Likutei Amarim",
+      "chapter": 26,
+      "chapterLabel": "Chapter 26, part 2",
+      "kind": "chapter",
+      "chapters": [
+        26
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--26-2-Facing-Pain--Suffering--and-Stress-e2g0ua5",
+      "spotify": "https://open.spotify.com/episode/5J3AnRJOGpZAyIGTDlK0MN",
+      "youtube": "https://www.youtube.com/watch?v=xzBs95UamZU",
+      "summary": ""
+    },
+    {
+      "n": 58,
+      "date": "2024-02-27",
+      "title": "Tanya Ch. 26 (3): Navigating Guilt, Regret, and Remorse",
+      "part": "Likutei Amarim",
+      "chapter": 26,
+      "chapterLabel": "Chapter 26, part 3",
+      "kind": "chapter",
+      "chapters": [
+        26
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--26-3-Navigating-Guilt--Regret--and-Remorse-e2gapk1",
+      "spotify": "https://open.spotify.com/episode/5JPJt9tyLkYNcvTXAZ5aIk",
+      "youtube": "https://www.youtube.com/watch?v=3ONyjnzS-qA",
+      "summary": ""
+    },
+    {
+      "n": 59,
+      "date": "2024-03-12",
+      "title": "Tanya Ch. 27 (1): Embracing your Perfectly Imperfect Self",
+      "part": "Likutei Amarim",
+      "chapter": 27,
+      "chapterLabel": "Chapter 27, part 1",
+      "kind": "chapter",
+      "chapters": [
+        27
+      ],
+      "minutes": 58,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--27-1-Embracing-your-Perfectly-Imperfect-Self-e2gvc35",
+      "spotify": "https://open.spotify.com/episode/7o3cue1V1gMcLhvXf9LiuQ",
+      "youtube": "https://www.youtube.com/watch?v=AsSAwqHfF-g",
+      "summary": ""
+    },
+    {
+      "n": 60,
+      "date": "2024-03-19",
+      "title": "Tanya Ch. 27 (2): The Power of Inner Suppression",
+      "part": "Likutei Amarim",
+      "chapter": 27,
+      "chapterLabel": "Chapter 27, part 2",
+      "kind": "chapter",
+      "chapters": [
+        27
+      ],
+      "minutes": 56,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--27-2-The-Power-of-Inner-Suppression-e2h9j81",
+      "spotify": "https://open.spotify.com/episode/1vOUIxV1BRyPSkxEObGTBS",
+      "youtube": "https://www.youtube.com/watch?v=coqI79vtsDw",
+      "summary": ""
+    },
+    {
+      "n": 61,
+      "date": "2024-05-06",
+      "title": "Tanya Ch. 28: Am I a Spiritual Fraud?",
+      "part": "Likutei Amarim",
+      "chapter": 28,
+      "chapterLabel": "Chapter 28",
+      "kind": "chapter",
+      "chapters": [
+        28
+      ],
+      "minutes": 52,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--28-Am-I-a-Spiritual-Fraud-e2jarar",
+      "spotify": "https://open.spotify.com/episode/3OfOswwTDD54DAtA6H8ozN",
+      "youtube": "https://www.youtube.com/watch?v=dNIvYNVbQzU",
+      "summary": ""
+    },
+    {
+      "n": 62,
+      "date": "2024-05-10",
+      "title": "Tanya Ch. 29 (1): How to Cure Spiritual Apathy",
+      "part": "Likutei Amarim",
+      "chapter": 29,
+      "chapterLabel": "Chapter 29, part 1",
+      "kind": "chapter",
+      "chapters": [
+        29
+      ],
+      "minutes": 60,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--29-1-How-to-Cure-Spiritual-Apathy-e2jgmmp",
+      "spotify": "https://open.spotify.com/episode/1RkQ3uKLRKMMh61dQgtiCC",
+      "youtube": "https://www.youtube.com/watch?v=HsuIJg7naP4",
+      "summary": ""
+    },
+    {
+      "n": 63,
+      "date": "2024-05-16",
+      "title": "Tanya Ch. 29 (2): Ego Crushing for Spiritual Healing",
+      "part": "Likutei Amarim",
+      "chapter": 29,
+      "chapterLabel": "Chapter 29, part 2",
+      "kind": "chapter",
+      "chapters": [
+        29
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--29-2-Ego-Crushing-for-Spiritual-Healing-e2jnffl",
+      "spotify": "https://open.spotify.com/episode/4FZlPwXLnVwSOjiXYsgCqY",
+      "youtube": "https://www.youtube.com/watch?v=hxZH_UAO26Q",
+      "summary": ""
+    },
+    {
+      "n": 64,
+      "date": "2024-06-09",
+      "title": "Tanya Ch. 29 (3): Disarming the Animal Soul's Deception",
+      "part": "Likutei Amarim",
+      "chapter": 29,
+      "chapterLabel": "Chapter 29, part 3",
+      "kind": "chapter",
+      "chapters": [
+        29
+      ],
+      "minutes": 58,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--29-3-Disarming-the-Animal-Souls-Deception-e2kmcpk",
+      "spotify": "https://open.spotify.com/episode/2XH0vFoFZIXHiXQb0zrecy",
+      "youtube": "https://www.youtube.com/watch?v=-m3U7i9TlB0",
+      "summary": ""
+    },
+    {
+      "n": 65,
+      "date": "2024-06-25",
+      "title": "Tanya Ch. 30 (1): Don't Judge the Other",
+      "part": "Likutei Amarim",
+      "chapter": 30,
+      "chapterLabel": "Chapter 30, part 1",
+      "kind": "chapter",
+      "chapters": [
+        30
+      ],
+      "minutes": 54,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--30-1-Dont-Judge-the-Other-e2kubvj",
+      "spotify": "https://open.spotify.com/episode/6xTgEgkV6jkSST8jNokXGM",
+      "youtube": "https://www.youtube.com/watch?v=HLYCQ4CHrbs",
+      "summary": ""
+    },
+    {
+      "n": 66,
+      "date": "2024-08-11",
+      "title": "Tanya Ch. 30 (2): What Makes You Better?",
+      "part": "Likutei Amarim",
+      "chapter": 30,
+      "chapterLabel": "Chapter 30, part 2",
+      "kind": "chapter",
+      "chapters": [
+        30
+      ],
+      "minutes": 68,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--30-2-What-Makes-You-Better-e2n208q",
+      "spotify": "https://open.spotify.com/episode/61p3thVHQmS3z0AJGrmj2R",
+      "youtube": "https://www.youtube.com/watch?v=pa7J_bqpZfU",
+      "summary": ""
+    },
+    {
+      "n": 67,
+      "date": "2024-08-13",
+      "title": "Tanya Ch. 31 (1): Is Sadness Ever Effective?",
+      "part": "Likutei Amarim",
+      "chapter": 31,
+      "chapterLabel": "Chapter 31, part 1",
+      "kind": "chapter",
+      "chapters": [
+        31
+      ],
+      "minutes": 51,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--31-1-Is-Sadness-Ever-Effective-e2n2pbk",
+      "spotify": "https://open.spotify.com/episode/7aNwNGAfEZKi4NPiQBiEEE",
+      "youtube": "https://www.youtube.com/watch?v=-0wFkgfg734",
+      "summary": ""
+    },
+    {
+      "n": 68,
+      "date": "2024-08-19",
+      "title": "Tanya Ch. 31 (2): Experience the Joy of Your Soul's Freedom",
+      "part": "Likutei Amarim",
+      "chapter": 31,
+      "chapterLabel": "Chapter 31, part 2",
+      "kind": "chapter",
+      "chapters": [
+        31
+      ],
+      "minutes": 47,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--31-2-Experience-the-Joy-of-Your-Souls-Freedom-e2nb5ep",
+      "spotify": "https://open.spotify.com/episode/47r1RrDLf9Vdy6y3DwkfAn",
+      "youtube": "https://www.youtube.com/watch?v=8WFGqPo-N9E",
+      "summary": ""
+    },
+    {
+      "n": 69,
+      "date": "2024-09-04",
+      "title": "Tanya Ch. 31 (3): Escape Your Own Egypt",
+      "part": "Likutei Amarim",
+      "chapter": 31,
+      "chapterLabel": "Chapter 31, part 3",
+      "kind": "chapter",
+      "chapters": [
+        31
+      ],
+      "minutes": 54,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--31-3-Escape-Your-Own-Egypt-e2nvmnv",
+      "spotify": "https://open.spotify.com/episode/1Gi9a0AcgeJDqqQz4GXq5V",
+      "youtube": "https://www.youtube.com/watch?v=wJrbevua5y8",
+      "summary": ""
+    },
+    {
+      "n": 70,
+      "date": "2024-09-15",
+      "title": "Tanya Ch. 32 (1): The Secret to Loving Your Fellow Jew",
+      "part": "Likutei Amarim",
+      "chapter": 32,
+      "chapterLabel": "Chapter 32, part 1",
+      "kind": "chapter",
+      "chapters": [
+        32
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--32-1-The-Secret-to-Loving-Your-Fellow-Jew-e2oe6t8",
+      "spotify": "https://open.spotify.com/episode/2tLNIprDTSFE6BUwjhRdwL",
+      "youtube": "https://www.youtube.com/watch?v=sAIlOH8_bgM",
+      "summary": ""
+    },
+    {
+      "n": 71,
+      "date": "2024-11-03",
+      "title": "Tanya Ch. 32 (2): Does the Love Have Any Limits?",
+      "part": "Likutei Amarim",
+      "chapter": 32,
+      "chapterLabel": "Chapter 32, part 2",
+      "kind": "chapter",
+      "chapters": [
+        32
+      ],
+      "minutes": 70,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--32-2-Does-the-Love-Have-Any-Limits-e2qfshq",
+      "spotify": "https://open.spotify.com/episode/4kBxqsvO6qi3N358JLishn",
+      "youtube": "https://www.youtube.com/watch?v=k_33Sb04UUc",
+      "summary": ""
+    },
+    {
+      "n": 72,
+      "date": "2024-11-10",
+      "title": "Tanya Ch. 33 (1): Exposing Your Soul's Faith",
+      "part": "Likutei Amarim",
+      "chapter": 33,
+      "chapterLabel": "Chapter 33, part 1",
+      "kind": "chapter",
+      "chapters": [
+        33
+      ],
+      "minutes": 60,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--33-1-Exposing-Your-Souls-Faith-e2qp978",
+      "spotify": "https://open.spotify.com/episode/0j0HI1yKPN4CQvcPtinLyS",
+      "youtube": "https://www.youtube.com/watch?v=pRGSQvzeIVg",
+      "summary": ""
+    },
+    {
+      "n": 73,
+      "date": "2024-11-14",
+      "title": "Tanya Ch. 33 (2): The Joy of Faith",
+      "part": "Likutei Amarim",
+      "chapter": 33,
+      "chapterLabel": "Chapter 33, part 2",
+      "kind": "chapter",
+      "chapters": [
+        33
+      ],
+      "minutes": 61,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--33-2-The-Joy-of-Faith-e2qpn7f",
+      "spotify": "https://open.spotify.com/episode/4O8Lk2P4fQRj0MZKkmfLyY",
+      "youtube": "https://www.youtube.com/watch?v=64hapC37RuU",
+      "summary": ""
+    },
+    {
+      "n": 74,
+      "date": "2024-11-21",
+      "title": "Tanya Ch. 33 (3): Rejoice in G-d's Joy",
+      "part": "Likutei Amarim",
+      "chapter": 33,
+      "chapterLabel": "Chapter 33, part 3",
+      "kind": "chapter",
+      "chapters": [
+        33
+      ],
+      "minutes": 47,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--33-3-Rejoice-in-G-ds-Joy-e2r0mq2",
+      "spotify": "https://open.spotify.com/episode/3GBtKoLEjHnLFDtAK8HnUh",
+      "youtube": "https://www.youtube.com/watch?v=IXmBgcTpJ54",
+      "summary": ""
+    },
+    {
+      "n": 75,
+      "date": "2024-12-10",
+      "title": "Tanya Ch. 34 (1): Bring G-d into your Life through Torah",
+      "part": "Likutei Amarim",
+      "chapter": 34,
+      "chapterLabel": "Chapter 34, part 1",
+      "kind": "chapter",
+      "chapters": [
+        34
+      ],
+      "minutes": 48,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--34-1-Bring-G-d-into-your-Life-through-Torah-e2s5aam",
+      "spotify": "https://open.spotify.com/episode/7pgZ4fDlCMArplZKVmd7k0",
+      "youtube": "https://www.youtube.com/watch?v=KIC9tcJiu2w",
+      "summary": ""
+    },
+    {
+      "n": 76,
+      "date": "2024-12-15",
+      "title": "Tanya Ch. 34 (2): Bring G-d into your Life through Charity",
+      "part": "Likutei Amarim",
+      "chapter": 34,
+      "chapterLabel": "Chapter 34, part 2",
+      "kind": "chapter",
+      "chapters": [
+        34
+      ],
+      "minutes": 52,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--34-2-Bring-G-d-into-your-Life-through-Charity-e2s5n5q",
+      "spotify": "https://open.spotify.com/episode/3V6Y84sevpWuTHeh4uv3g4",
+      "youtube": "https://www.youtube.com/watch?v=p4XN4ktT-4E",
+      "summary": ""
+    },
+    {
+      "n": 77,
+      "date": "2025-01-03",
+      "title": "Tanya Ch. 35 (1): Why is Judaism all about Action?",
+      "part": "Likutei Amarim",
+      "chapter": 35,
+      "chapterLabel": "Chapter 35, part 1",
+      "kind": "chapter",
+      "chapters": [
+        35
+      ],
+      "minutes": 49,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--35-1-Why-is-Judaism-all-about-Action-e2t0mej",
+      "spotify": "https://open.spotify.com/episode/5sXmkiPigrbm5rPKiCIXLM",
+      "youtube": "https://www.youtube.com/watch?v=zgoyIWtKIsY",
+      "summary": ""
+    },
+    {
+      "n": 78,
+      "date": "2025-01-05",
+      "title": "Tanya Ch. 35 (2): Finding G-d in the Raw",
+      "part": "Likutei Amarim",
+      "chapter": 35,
+      "chapterLabel": "Chapter 35, part 2",
+      "kind": "chapter",
+      "chapters": [
+        35
+      ],
+      "minutes": 52,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--35-2-Finding-G-d-in-the-Raw-e2t2p2t",
+      "spotify": "https://open.spotify.com/episode/4vWSjxzhhRxlt3iQWRZgMU",
+      "youtube": "https://www.youtube.com/watch?v=meKGOxm-nKU",
+      "summary": ""
+    },
+    {
+      "n": 79,
+      "date": "2025-01-12",
+      "title": "Tanya Ch. 35 (3): Bringing G-d into your Physical Life",
+      "part": "Likutei Amarim",
+      "chapter": 35,
+      "chapterLabel": "Chapter 35, part 3",
+      "kind": "chapter",
+      "chapters": [
+        35
+      ],
+      "minutes": 58,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--35-3-Bringing-G-d-into-your-Physical-Life-e2td0du",
+      "spotify": "https://open.spotify.com/episode/5Wiq4SZk092IjzKTBzdFgv",
+      "youtube": "https://www.youtube.com/watch?v=Lw0KZQPWu_I",
+      "summary": ""
+    },
+    {
+      "n": 80,
+      "date": "2025-01-19",
+      "title": "Tanya Ch. 36 (1): Bringing G-d into this Lowest World",
+      "part": "Likutei Amarim",
+      "chapter": 36,
+      "chapterLabel": "Chapter 36, part 1",
+      "kind": "chapter",
+      "chapters": [
+        36
+      ],
+      "minutes": 50,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--36-1-Bringing-G-d-into-this-Lowest-World-e2tm595",
+      "spotify": "https://open.spotify.com/episode/2piuK9AaTcdAYe4kBhsWbM",
+      "youtube": "https://www.youtube.com/watch?v=2-hWFLpJ5to",
+      "summary": ""
+    },
+    {
+      "n": 81,
+      "date": "2025-02-18",
+      "title": "Tanya Ch. 36 (2): Moshiach – The Ultimate Purpose Unveiled",
+      "part": "Likutei Amarim",
+      "chapter": 36,
+      "chapterLabel": "Chapter 36, part 2",
+      "kind": "chapter",
+      "chapters": [
+        36
+      ],
+      "minutes": 47,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--36-2-Moshiach--The-Ultimate-Purpose-Unveiled-e2v241r",
+      "spotify": "https://open.spotify.com/episode/5HxEoXHnaVj5vCU84AOd0D",
+      "youtube": "https://www.youtube.com/watch?v=fMqfMSPHZQI",
+      "summary": ""
+    },
+    {
+      "n": 82,
+      "date": "2025-02-25",
+      "title": "Tanya Ch. 37 (1): The Purpose Happens with Action",
+      "part": "Likutei Amarim",
+      "chapter": 37,
+      "chapterLabel": "Chapter 37, part 1",
+      "kind": "chapter",
+      "chapters": [
+        37
+      ],
+      "minutes": 64,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--37-1-The-Purpose-Happens-with-Action-e2vaff8",
+      "spotify": "https://open.spotify.com/episode/12lYyW9e6xnLDT5s3fzT5G",
+      "youtube": "https://www.youtube.com/watch?v=ZP04vEERu5s",
+      "summary": ""
+    },
+    {
+      "n": 83,
+      "date": "2025-02-27",
+      "title": "Tanya Ch. 37 (2): The Elevation of Everything",
+      "part": "Likutei Amarim",
+      "chapter": 37,
+      "chapterLabel": "Chapter 37, part 2",
+      "kind": "chapter",
+      "chapters": [
+        37
+      ],
+      "minutes": 50,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--37-2-The-Elevation-of-Everything-e2vck2g",
+      "spotify": "https://open.spotify.com/episode/6lJ6Skc8KobUU3VxJv2OOS",
+      "youtube": "https://www.youtube.com/watch?v=Odkv94y-5GQ",
+      "summary": ""
+    },
+    {
+      "n": 84,
+      "date": "2025-03-09",
+      "title": "Tanya Ch. 37 (3): Your Personal Mission to the World",
+      "part": "Likutei Amarim",
+      "chapter": 37,
+      "chapterLabel": "Chapter 37, part 3",
+      "kind": "chapter",
+      "chapters": [
+        37
+      ],
+      "minutes": 49,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--37-3-Your-Personal-Mission-to-the-World-e2vrv9f",
+      "spotify": "https://open.spotify.com/episode/3B1gxozdKO2jZUcE1MOjYr",
+      "youtube": "https://www.youtube.com/watch?v=UieY2FORyOc",
+      "summary": ""
+    },
+    {
+      "n": 85,
+      "date": "2025-03-16",
+      "title": "Tanya Ch. 37 (4): Take Your Money Seriously",
+      "part": "Likutei Amarim",
+      "chapter": 37,
+      "chapterLabel": "Chapter 37, part 4",
+      "kind": "chapter",
+      "chapters": [
+        37
+      ],
+      "minutes": 43,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--37-4-Take-Your-Money-Seriously-e301a5k",
+      "spotify": "https://open.spotify.com/episode/3XeQX7s4rrMMatnmzUQ9lr",
+      "youtube": "https://www.youtube.com/watch?v=_bWBzknmUsw",
+      "summary": ""
+    },
+    {
+      "n": 86,
+      "date": "2025-03-23",
+      "title": "Tanya Ch. 37 (5): Your Deepest Connection—Learning Torah",
+      "part": "Likutei Amarim",
+      "chapter": 37,
+      "chapterLabel": "Chapter 37, part 5",
+      "kind": "chapter",
+      "chapters": [
+        37
+      ],
+      "minutes": 35,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--37-5-Your-Deepest-ConnectionLearning-Torah-e30i5gq",
+      "spotify": "https://open.spotify.com/episode/7iCO0E1kFUvrnTkD0fvDQr",
+      "youtube": "https://www.youtube.com/watch?v=JZjP3CA6Ipw",
+      "summary": ""
+    },
+    {
+      "n": 87,
+      "date": "2025-05-20",
+      "title": "Tanya Ch. 38 (1): Infuse Your Judaism with Energy",
+      "part": "Likutei Amarim",
+      "chapter": 38,
+      "chapterLabel": "Chapter 38, part 1",
+      "kind": "chapter",
+      "chapters": [
+        38
+      ],
+      "minutes": 59,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--38-1-Infuse-Your-Judaism-with-Energy-e333rbp",
+      "spotify": "https://open.spotify.com/episode/4dGBEjYHB0lqMQrE6AMpQI",
+      "youtube": "https://www.youtube.com/watch?v=GRAQqcfnmbk",
+      "summary": ""
+    },
+    {
+      "n": 88,
+      "date": "2025-05-27",
+      "title": "Tanya Ch. 38 (2): The Power of Kavanah",
+      "part": "Likutei Amarim",
+      "chapter": 38,
+      "chapterLabel": "Chapter 38, part 2",
+      "kind": "chapter",
+      "chapters": [
+        38
+      ],
+      "minutes": 49,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--38-2-The-Power-of-Kavanah-e33dgp9",
+      "spotify": "https://open.spotify.com/episode/0Wz1BdedZVsUTYzRYdFYIv",
+      "youtube": "https://www.youtube.com/watch?v=AgyPhld4W9w",
+      "summary": ""
+    },
+    {
+      "n": 89,
+      "date": "2025-07-28",
+      "title": "Tanya Ch. 38 (3): Infuse Your Mitzvah with Life",
+      "part": "Likutei Amarim",
+      "chapter": 38,
+      "chapterLabel": "Chapter 38, part 3",
+      "kind": "chapter",
+      "chapters": [
+        38
+      ],
+      "minutes": 69,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--38-3-Infuse-Your-Mitzvah-with-Life-e364tm5",
+      "spotify": "https://open.spotify.com/episode/5spULHAMCVqy2jfA7EntYd",
+      "youtube": "https://www.youtube.com/watch?v=UX8SgkYNgyc",
+      "summary": ""
+    },
+    {
+      "n": 90,
+      "date": "2025-07-31",
+      "title": "Tanya Ch. 39 (1): How Do You Experience G-d?",
+      "part": "Likutei Amarim",
+      "chapter": 39,
+      "chapterLabel": "Chapter 39, part 1",
+      "kind": "chapter",
+      "chapters": [
+        39
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--39-1-How-Do-You-Experience-G-d-e364u5i",
+      "spotify": "https://open.spotify.com/episode/7EfMu4auZkNha83DiByqE5",
+      "youtube": "https://www.youtube.com/watch?v=mgVSLzGvdHw",
+      "summary": ""
+    },
+    {
+      "n": 91,
+      "date": "2025-08-06",
+      "title": "Tanya Ch. 39 (2): Two Ways to Experience Your Mitzvah",
+      "part": "Likutei Amarim",
+      "chapter": 39,
+      "chapterLabel": "Chapter 39, part 2",
+      "kind": "chapter",
+      "chapters": [
+        39
+      ],
+      "minutes": 56,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--39-2-Two-Ways-to-Experience-Your-Mitzvah-e365j48",
+      "spotify": "https://open.spotify.com/episode/07FzBgg5ZfyJo3E4A15O7f",
+      "youtube": "https://www.youtube.com/watch?v=OGgoHsFDpRQ",
+      "summary": ""
+    },
+    {
+      "n": 92,
+      "date": "2025-08-13",
+      "title": "Tanya Ch. 39 (3): The Greatest Way to Experience G-d",
+      "part": "Likutei Amarim",
+      "chapter": 39,
+      "chapterLabel": "Chapter 39, part 3",
+      "kind": "chapter",
+      "chapters": [
+        39
+      ],
+      "minutes": 45,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--39-3-The-Greatest-Way-to-Experience-G-d-e3666fc",
+      "spotify": "https://open.spotify.com/episode/7KJJ6Qi0ppY7Qh0uiokNW8",
+      "youtube": "https://www.youtube.com/watch?v=bKgy3OZjM0A",
+      "summary": ""
+    },
+    {
+      "n": 93,
+      "date": "2026-03-11",
+      "title": "Tanya Ch. 39 (4): When a Mitzvah has No Emotion",
+      "part": "Likutei Amarim",
+      "chapter": 39,
+      "chapterLabel": "Chapter 39, part 4",
+      "kind": "chapter",
+      "chapters": [
+        39
+      ],
+      "minutes": 43,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--39-4-When-a-Mitzvah-has-No-Emotion-e3669qc",
+      "spotify": "https://open.spotify.com/episode/3JSw0qCQKlidfTIge8jden",
+      "youtube": "https://www.youtube.com/watch?v=lOL1b2U-xi0",
+      "summary": ""
+    },
+    {
+      "n": 94,
+      "date": "2026-03-22",
+      "title": "Tanya Ch. 40 (1): When Your Judaism Won't Soar Upward",
+      "part": "Likutei Amarim",
+      "chapter": 40,
+      "chapterLabel": "Chapter 40, part 1",
+      "kind": "chapter",
+      "chapters": [
+        40
+      ],
+      "minutes": 53,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--40-1-When-Your-Judaism-Wont-Soar-Upward-e3g8se6",
+      "spotify": "https://open.spotify.com/episode/4652BjZRAkyzSO3SCmZwxd",
+      "youtube": "https://www.youtube.com/watch?v=E5XPdMHNR5k",
+      "summary": ""
+    },
+    {
+      "n": 95,
+      "date": "2026-10-15",
+      "title": "Tanya Ch. 40 (2): Give Your Mitzvah Space to Shine",
+      "part": "Likutei Amarim",
+      "chapter": 40,
+      "chapterLabel": "Chapter 40, part 2",
+      "kind": "chapter",
+      "chapters": [
+        40
+      ],
+      "minutes": 49,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--40-2-Give-Your-Mitzvah-Space-to-Shine-e3qhaj0",
+      "spotify": "https://open.spotify.com/episode/1W2qaNKsFCX1O8ETrI8fjD",
+      "youtube": "https://www.youtube.com/watch?v=vk2K0AwtGMM",
+      "summary": ""
+    },
+    {
+      "n": 96,
+      "date": "2026-10-21",
+      "title": "Tanya Ch. 40 (3): Give Your Love Somewhere To Go",
+      "part": "Likutei Amarim",
+      "chapter": 40,
+      "chapterLabel": "Chapter 40, part 3",
+      "kind": "chapter",
+      "chapters": [
+        40
+      ],
+      "minutes": 65,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--40-3-Give-Your-Love-Somewhere-To-Go-e3qhsom",
+      "spotify": "https://open.spotify.com/episode/50AogYvj71FlozOCeXG04n",
+      "youtube": "https://www.youtube.com/watch?v=jZ9XLGBBM-g",
+      "summary": ""
+    },
+    {
+      "n": 97,
+      "date": "2026-10-28",
+      "title": "Tanya Ch. 41 (1): If G-d Loves Me, Why Should I Fear Him?",
+      "part": "Likutei Amarim",
+      "chapter": 41,
+      "chapterLabel": "Chapter 41, part 1",
+      "kind": "chapter",
+      "chapters": [
+        41
+      ],
+      "minutes": 83,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--41-1-If-G-d-Loves-Me--Why-Should-I-Fear-Him-e3qj1c7",
+      "spotify": "https://open.spotify.com/episode/6DUvFlaLvuKcevci7d3rWk",
+      "youtube": "https://www.youtube.com/watch?v=MWiU_P3QbuU",
+      "summary": ""
+    },
+    {
+      "n": 98,
+      "date": "2026-11-04",
+      "title": "Tanya Ch. 41 (2): G-d Is Counting on You - A Mitzvah Meditation",
+      "part": "Likutei Amarim",
+      "chapter": 41,
+      "chapterLabel": "Chapter 41, part 2",
+      "kind": "chapter",
+      "chapters": [
+        41
+      ],
+      "minutes": 57,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--41-2-G-d-Is-Counting-on-You---A-Mitzvah-Meditation-e3qui2d",
+      "spotify": "https://open.spotify.com/episode/6GQdgtScSDfJLfwEZjaAZi",
+      "youtube": "https://www.youtube.com/watch?v=MkSfomKYY2c",
+      "summary": ""
+    },
+    {
+      "n": 99,
+      "date": "2026-11-11",
+      "title": "Tanya Ch. 41 (3): Love Isn’t Enough. You Need Commitment.",
+      "part": "Likutei Amarim",
+      "chapter": 41,
+      "chapterLabel": "Chapter 41, part 3",
+      "kind": "chapter",
+      "chapters": [
+        41
+      ],
+      "minutes": 56,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--41-3-Love-Isnt-Enough--You-Need-Commitment-e3qv3va",
+      "spotify": "https://open.spotify.com/episode/2BzKj2gYVs4TsRlWPVcCxe",
+      "youtube": "https://www.youtube.com/watch?v=o7NPq8JXjzw",
+      "summary": ""
+    },
+    {
+      "n": 100,
+      "date": "2026-11-22",
+      "title": "Tanya Ch. 41 (4): Commitment isn't Enough. You Need Selfless Love.",
+      "part": "Likutei Amarim",
+      "chapter": 41,
+      "chapterLabel": "Chapter 41, part 4",
+      "kind": "chapter",
+      "chapters": [
+        41
+      ],
+      "minutes": 70,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/Tanya-Ch--41-4-Commitment-isnt-Enough--You-Need-Selfless-Love-e3r78g0",
+      "spotify": "https://open.spotify.com/episode/0z4qrquZ2bArBvdMXe72px",
+      "youtube": "https://www.youtube.com/watch?v=j2gwrhtX37c",
+      "summary": ""
+    }
+  ],
+  "other": [
+    {
+      "n": null,
+      "date": "2026-03-16",
+      "title": "The Tanya: A Conversation with Tzvi Freeman",
+      "part": "",
+      "chapter": null,
+      "chapterLabel": "Special episode",
+      "kind": "special",
+      "chapters": [],
+      "minutes": 61,
+      "audio": "https://podcasters.spotify.com/pod/show/rabbilevidubov/episodes/The-Tanya-A-Conversation-with-Tzvi-Freeman-e3g8s9r",
+      "spotify": "https://open.spotify.com/episode/3LGJDWAoxxmndacmnVpLxw",
+      "youtube": "https://www.youtube.com/watch?v=oeeMKNhe-pc",
+      "summary": "Join me for this special edition of the Tanya class. We are joined by Tzvi Freeman, senior editor at chabad.org and my senior co-editor on the forthcoming Tanya project, a new English edition of the…"
+    }
+  ]
+}

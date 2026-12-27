@@ -1,8 +1,8 @@
 {
-  "version": "20261227.1946",
+  "version": "20261227.1951",
   "sources": {
-    "src/theme.js": "e4dd049ef0762f69",
-    "src/theme.css": "b518e016ce2c097d",
+    "src/theme.js": "74c99a20f0eb82f4",
+    "src/theme.css": "52525840d5156807",
     "src/course-pages.json": "de7884767481ef6f"
   }
 }

@@ -58,6 +58,18 @@ if (mode === 'test') {
   const courses = JSON.parse(fs.readFileSync(path.join(root, 'src/course-pages.json'), 'utf8'));
   delete courses._about;
   fs.writeFileSync(path.join(dir, 'course-pages.json'), JSON.stringify(courses) + '\n');
+  // Tanya lessons (theme.js tanyaLessons): data/tanya-lessons.json packed to one short row per lesson:
+  // [number, date, title, minutes, Spotify episode id, YouTube video id]. Lessons published after the file was
+  // collected are read from the podcast's own feed in the visitor's browser, so this needs no weekly update.
+  const tanyaSrc = path.join(root, 'data/tanya-lessons.json');
+  if (fs.existsSync(tanyaSrc)) {
+    const t = JSON.parse(fs.readFileSync(tanyaSrc, 'utf8'));
+    const id = (u, re) => { const m = re.exec(u || ''); return m ? m[1] : ''; };
+    const row = l => [l.n, l.date, l.title, l.minutes || 0, id(l.spotify, /episode\/([A-Za-z0-9]+)/), id(l.youtube, /[?&]v=([\w-]{6,})/)];
+    const packed = { show: { spotify: t.show.spotify, apple: t.show.apple, youtube: t.show.youtubePlaylist }, feed: t.show.rss, lessons: t.lessons.map(row), other: (t.other || []).map(row) };
+    for (const r of packed.lessons.concat(packed.other)) { if (!r[2] || !/^\d{4}-\d{2}-\d{2}$/.test(r[1])) { throw new Error('data/tanya-lessons.json: a lesson without a title or date: ' + JSON.stringify(r)); } }
+    fs.writeFileSync(path.join(dir, 'tanya-lessons.json'), JSON.stringify(packed) + '\n');
+  }
   // fingerprints of the sources this build was made from, so tools/check.mjs can tell a stale build
   fs.writeFileSync(path.join(dir, 'BUILD.json'), JSON.stringify({ version: ver, sources: sourcePrints(root) }, null, 2) + '\n');
   console.log('test/ version', ver);
@@ -65,8 +77,8 @@ if (mode === 'test') {
   // the pre-release check must pass before anything is copied to live/ (node tools/check.mjs shows the list)
   try { execFileSync(process.execPath, [path.join(root, 'tools/check.mjs')], { cwd: root, stdio: 'inherit' }); }
   catch (e) { console.error('\nNot promoted: fix the problems above, build again, then promote.'); process.exit(1); }
-  for (const f of ['theme.min.css', 'theme.min.js', 'VERSION', 'course-pages.json', 'BUILD.json']) {
-    fs.copyFileSync(path.join(root, 'test', f), path.join(root, 'live', f));
+  for (const f of ['theme.min.css', 'theme.min.js', 'VERSION', 'course-pages.json', 'BUILD.json', 'tanya-lessons.json']) {
+    if (fs.existsSync(path.join(root, 'test', f))) { fs.copyFileSync(path.join(root, 'test', f), path.join(root, 'live', f)); }
   }
   console.log('live/ now =', fs.readFileSync(path.join(root, 'live/VERSION'), 'utf8').trim());
 } else {
