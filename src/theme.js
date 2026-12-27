@@ -2461,7 +2461,7 @@
     }
     function lesson(row) {   // [number, date, title, minutes, Spotify id or address, YouTube id]
       var listen = row[4] ? (/^https?:/.test(row[4]) ? row[4] : "https://open.spotify.com/episode/" + row[4]) : "";
-      return { n: row[0], date: row[1] || "", raw: row[2] || "", min: row[3] || 0, listen: listen, watch: row[5] ? "https://www.youtube.com/watch?v=" + row[5] : "", p: parse(row[2]) };
+      return { n: row[0], date: row[1] || "", raw: row[2] || "", min: row[3] || 0, listen: listen, watch: row[5] ? "https://www.youtube.com/watch?v=" + row[5] : "", yt: /^[\w-]{6,}$/.test(row[5] || "") ? row[5] : "", p: parse(row[2]) };
     }
     function monthYear(dt) { var m = /^(\d{4})-(\d\d)/.exec(dt || ""); return m ? MON[+m[2] - 1] + " " + m[1] : ""; }
     function meta(l) { return [monthYear(l.date), l.min ? l.min + " min" : ""].filter(Boolean).join(" · "); }
@@ -2499,7 +2499,7 @@
       function runsOn(l) {
         if (!l.p.into || l.p.into === l.p.ch || chapters[l.p.into]) { return; }
         cur = { key: "c" + l.p.into, kind: "c", ch: l.p.into, rows: [] }; groups.push(cur); chapters[l.p.into] = cur;
-        cur.rows.push({ n: l.n, date: l.date, raw: l.raw, min: l.min, listen: l.listen, watch: l.watch, also: true,
+        cur.rows.push({ n: l.n, date: l.date, raw: l.raw, min: l.min, listen: l.listen, watch: l.watch, yt: l.yt, also: true,
           p: { kind: "c", ch: l.p.into, part: l.p.intoPart, from: l.p.ch, name: l.p.name } });
       }
       list.forEach(function (l) {
@@ -2516,11 +2516,38 @@
         if (k === "c") { runsOn(l); }
       });
       var nCh = groups.filter(function (g) { return g.kind === "c"; }).length, first = list[0], last = list[list.length - 1], show = data.show || {};
+      // A lesson's picture is its own YouTube cover (each carries the lesson's name in the podcast's design).
+      // Behind it sits a plain maroon panel with the chapter number, which shows when a lesson has no video yet
+      // or the picture cannot be loaded.
+      function thumb(l, mark) {
+        var t = h("span", { "class": "cc-tl__thumb" }, [mark ? h("span", { "class": "cc-tl__thumb-n cc-head", "aria-hidden": "true", text: mark }) : null]);
+        if (l.yt) {
+          var im = h("img", { src: "https://i.ytimg.com/vi/" + l.yt + "/mqdefault.jpg", alt: "", loading: "lazy", width: "320", height: "180" });
+          im.addEventListener("error", function () { if (im.parentNode) { im.parentNode.removeChild(im); } });
+          t.appendChild(im);
+        }
+        return t;
+      }
       function card(cls, kicker, l, note) {
         return h("div", { "class": "cc-tl__card " + cls }, [
-          h("p", { "class": "cc-tl__k", text: kicker }),
-          h("p", { "class": "cc-tl__t cc-head", text: l.p.name }),
-          h("p", { "class": "cc-tl__m", text: note }),
+          thumb(l, ""),
+          h("div", { "class": "cc-tl__card-words" }, [
+            h("p", { "class": "cc-tl__k", text: kicker }),
+            h("p", { "class": "cc-tl__t cc-head", text: l.p.name }),
+            h("p", { "class": "cc-tl__m", text: note }),
+            goLinks(l)
+          ])
+        ]);
+      }
+      function groupWord(g) { return g.kind === "c" ? "Chapter" : g.kind === "r" ? "Review" : g.kind === "i" ? "Start here" : "Special"; }
+      function groupName(g) { return g.kind === "c" ? "Chapter " + g.ch : g.kind === "r" ? "Review" : g.kind === "i" ? "Introduction" : "Special lesson"; }
+      function rowNode(l) {
+        var pl = partLabel(l);
+        return h("li", { "class": "cc-tl__row" }, [
+          h("div", { "class": "cc-tl__text" }, [
+            h("p", { "class": "cc-tl__over" }, [pl ? h("span", { "class": "cc-tl__part", text: pl }) : null, meta(l) ? h("span", { "class": "cc-tl__meta", text: meta(l) }) : null]),
+            h("p", { "class": "cc-tl__name cc-head", text: l.p.name })
+          ]),
           goLinks(l)
         ]);
       }
@@ -2528,27 +2555,74 @@
       var input = h("input", { type: "search", "class": "cc-tl__input", id: "cc-tl-q", placeholder: "A word or a chapter number", autocomplete: "off" });
       var none = h("p", { "class": "cc-tl__none", text: "No lesson matches. Try another word, or a chapter number." });
       none.hidden = true;
+
+      // View 1, the one a visitor meets: a tile per chapter (its first lesson's picture, the chapter number,
+      // how many lessons). A tile opens that chapter's lessons in a pop-up, like a course on Past courses.
+      // (Levi, Dec 27, on the first version, a plain list of 101 rows: "a bit monotonous looking. Any way to
+      // make it look nicer, instead of just a list?")
+      var stale = d.getElementById("cc-tl-dialog");
+      if (stale && stale.parentNode) { stale.parentNode.removeChild(stale); }
+      var dlgBody = h("div", { "class": "cc-dialog__body" }), dlgX = h("button", { type: "button", "class": "cc-dialog__x", "aria-label": "Close", text: "×" });
+      var dlg = h("dialog", { "class": "cc-dialog cc-tl__dlg", id: "cc-tl-dialog" }, [dlgX, dlgBody]);
+      d.body.appendChild(dlg);
+      var canDlg = typeof dlg.showModal === "function";
+      dlgX.addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("click", function (ev) {   // a click on the dimmed backdrop closes it
+        if (ev.target !== dlg) { return; }
+        var r = dlg.getBoundingClientRect();
+        if (ev.clientX < r.left || ev.clientX > r.right || ev.clientY < r.top || ev.clientY > r.bottom) { dlg.close(); }
+      });
+      function lessonsWord(n) { return n === 1 ? "1 lesson" : n + " lessons"; }
+      function openGroup(g) {
+        dlgBody.textContent = "";
+        dlg.setAttribute("aria-label", groupName(g));
+        var cover = thumb(g.rows[0], g.kind === "c" ? String(g.ch) : "");
+        cover.className += " cc-tl__dlg-cover";
+        dlgBody.appendChild(cover);
+        dlgBody.appendChild(h("p", { "class": "cc-eyebrow", text: lessonsWord(g.rows.length) }));
+        dlgBody.appendChild(h("h2", { "class": "cc-h2 cc-head", text: groupName(g) }));
+        dlgBody.appendChild(h("ol", { "class": "cc-tl__rows" }, g.rows.map(rowNode)));
+        smartQuotes(dlgBody);
+        dlg.showModal();
+      }
+      var tiles = h("div", { "class": "cc-tl__tiles" }, groups.map(function (g) {
+        var lead = g.rows[0], n = g.rows.length;
+        var name = lead.p.kind === "r" && n === 1 ? whereLabel(lead) : lead.p.name;
+        var t = h("a", { "class": "cc-tl__tile cc-tl__tile--" + g.kind, href: g.kind === "c" ? "#tanya-ch-" + g.ch : "#", role: "button" }, [
+          h("span", { "class": "cc-tl__tile-pic" }, [
+            thumb(lead, g.kind === "c" ? String(g.ch) : ""),
+            g.kind === "c" ? h("span", { "class": "cc-tl__badge", text: String(g.ch) }) : null,
+            n > 1 ? h("span", { "class": "cc-tl__chip", text: lessonsWord(n) }) : null
+          ]),
+          h("span", { "class": "cc-tl__tile-k", text: groupName(g) + (n === 1 && lead.min ? " · " + lead.min + " min" : "") }),
+          h("span", { "class": "cc-tl__tile-t cc-head", text: name }),
+          n > 1 ? h("span", { "class": "cc-tl__tile-more", text: "and " + (n - 1) + " more" }) : null
+        ]);
+        t.addEventListener("click", function (ev) {
+          ev.preventDefault();
+          if (canDlg) { openGroup(g); } else { setView("list"); var sec = g.kind === "c" ? d.getElementById("tanya-ch-" + g.ch) : null; if (sec) { sec.scrollIntoView(); } }
+        });
+        t.addEventListener("keydown", function (ev) { if (ev.key === " " || ev.key === "Spacebar") { ev.preventDefault(); t.click(); } });
+        return t;
+      }));
+
+      // View 2: every lesson in one list, under its chapter. A search always answers in this view.
       var rows = [];
       var body = h("div", { "class": "cc-tl__list" }, groups.map(function (g) {
-        var word = g.kind === "c" ? "Chapter" : g.kind === "r" ? "Review" : g.kind === "i" ? "Start here" : "Special";
-        var sec = h("section", { "class": "cc-tl__group cc-tl__group--" + g.kind, id: g.kind === "c" ? "tanya-ch-" + g.ch : null }, [
+        var word = groupWord(g);
+        return h("section", { "class": "cc-tl__group cc-tl__group--" + g.kind, id: g.kind === "c" ? "tanya-ch-" + g.ch : null }, [
           h("h3", { "class": "cc-tl__head" }, [h("span", { "class": "cc-tl__word", text: word }), g.kind === "c" ? d.createTextNode(" ") : null, g.kind === "c" ? h("span", { "class": "cc-tl__num cc-head", text: String(g.ch) }) : null]),
           h("ol", { "class": "cc-tl__rows" }, g.rows.map(function (l) {
-            var pl = partLabel(l), li = h("li", { "class": "cc-tl__row" }, [
-              h("div", { "class": "cc-tl__text" }, [
-                h("p", { "class": "cc-tl__over" }, [pl ? h("span", { "class": "cc-tl__part", text: pl }) : null, meta(l) ? h("span", { "class": "cc-tl__meta", text: meta(l) }) : null]),
-                h("p", { "class": "cc-tl__name cc-head", text: l.p.name })
-              ]),
-              goLinks(l)
-            ]);
-            rows.push({ li: li, l: l, text: straight(l.p.name + " " + pl + " " + word) });
+            var li = rowNode(l);
+            rows.push({ li: li, l: l, text: straight(l.p.name + " " + partLabel(l) + " " + word) });
             return li;
           }))
         ]);
-        return sec;
       }));
       var jump = h("nav", { "class": "cc-tl__jump", "aria-label": "Jump to a chapter" }, [h("span", { "class": "cc-tl__jump-k", text: "Jump to chapter" })].concat(
         groups.filter(function (g) { return g.kind === "c"; }).map(function (g) { return h("a", { href: "#tanya-ch-" + g.ch, text: String(g.ch), "aria-label": "Chapter " + g.ch }); })));
+      var view = box.getAttribute("data-cc-view") === "list" ? "list" : "tiles";
+      var sw = h("button", { type: "button", "class": "cc-tl__switch" });
       function total() { return list.length + " lessons · " + nCh + " chapters so far"; }
       function filter() {
         var words = straight(input.value).split(/\s+/).filter(Boolean), shown = 0;
@@ -2563,10 +2637,17 @@
           if (hit && !r.l.also) { shown++; }
         });
         qa(".cc-tl__group", body).forEach(function (sec) { sec.hidden = !qa(".cc-tl__row", sec).some(function (li) { return !li.hidden; }); });
+        var searching = words.length > 0, listOn = searching || view === "list";
+        tiles.hidden = listOn; body.hidden = !listOn;
         none.hidden = shown > 0;
-        jump.hidden = words.length > 0;
-        count.textContent = words.length ? shown + (shown === 1 ? " lesson matches" : " lessons match") : total();
+        jump.hidden = !listOn || searching;
+        sw.hidden = searching;
+        sw.textContent = view === "list" ? "Show the chapters as pictures" : "Show every lesson in one list";
+        sw.setAttribute("aria-pressed", view === "list" ? "true" : "false");
+        count.textContent = searching ? shown + (shown === 1 ? " lesson matches" : " lessons match") : total();
       }
+      function setView(v) { view = v; box.setAttribute("data-cc-view", v); filter(); }
+      sw.addEventListener("click", function () { setView(view === "list" ? "tiles" : "list"); });
       input.addEventListener("input", filter);
       var follow = [["Spotify", show.spotify], ["Apple Podcasts", show.apple], ["YouTube", show.youtube]].filter(function (x) { return x[1]; });
       var wrap = q(".cc-wrap", box) || box;
@@ -2583,8 +2664,9 @@
         ]),
         h("div", { "class": "cc-tl__tools" }, [
           h("div", { "class": "cc-tl__search" }, [h("label", { "class": "cc-tl__label", "for": "cc-tl-q", text: "Find a lesson" }), input]),
-          count
+          h("div", { "class": "cc-tl__side" }, [count, sw])
         ]),
+        tiles,
         jump,
         none,
         body,
@@ -2592,12 +2674,14 @@
           return h("a", { "class": "cc-link", href: x[1], target: "_blank", rel: "noopener", text: x[0] });
         }))) : null
       ].forEach(function (n) { if (n) { wrap.appendChild(n); } });
+      // a link straight to a chapter ("...#tanya-ch-12") opens the list at that chapter
+      var part = /^#tanya-ch-\d+$/.test(location.hash) ? location.hash.slice(1) : "";
+      if (part && d.getElementById(part)) { view = "list"; box.setAttribute("data-cc-view", "list"); }
       filter();
       if (hadFocus) { try { input.focus(); } catch (e) {} }
       smartQuotes(wrap);
       addClass(box, "cc-tl--ready");
-      var part = /^#tanya-ch-\d+$/.test(location.hash) ? d.getElementById(location.hash.slice(1)) : null;
-      if (part) { part.scrollIntoView(); }
+      if (part && d.getElementById(part)) { d.getElementById(part).scrollIntoView(); }
     }
 
     fetch(window.ccBase + "tanya-lessons.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {

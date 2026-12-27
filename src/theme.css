@@ -2848,3 +2848,60 @@ html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media > img { widt
 @media (max-width: 760px) {
   html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media > img { max-width: 200px; }
 }
+
+/* ---------- 32b. TANYA LESSONS AS PICTURE TILES (Levi, Dec 27, 2026, on the plain list: "a bit monotonous looking.
+   Any way to make it look nicer, instead of just a list?") ----------
+   The page now opens on a tile per chapter: the first lesson's own YouTube cover, the chapter number in a white
+   disc, how many lessons. A tile opens that chapter's lessons in the site's pop-up. The two cards on top carry
+   their lesson's cover too. The full list (section 32) is the second view and the view a search answers in.
+   A lesson without a video, or a cover that fails to load, shows a maroon panel with the chapter number. */
+html body.cco_body .cc-tl__thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--cc-radius-sm); background: var(--cc-ink); }
+html body.cco_body .cc-tl__thumb img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+html body.cco_body .cc-tl__thumb-n { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 72px; font-weight: 400; line-height: 1; color: var(--cc-accent-on-dark); }
+/* the two cards on top: cover beside the words on computers, above them on phones */
+html body.cco_body .cc-tl__card { flex-direction: row; align-items: center; gap: 28px; padding: 24px; }
+html body.cco_body .cc-tl__card > .cc-tl__thumb { flex: 0 0 44%; align-self: center; box-shadow: var(--cc-shadow); }
+html body.cco_body .cc-tl__card-words { display: flex; flex: 1 1 0; flex-direction: column; align-items: flex-start; min-width: 0; }
+html body.cco_body .cc-tl__card--latest > .cc-tl__thumb { box-shadow: 0 10px 30px rgba(0, 0, 0, .35); }
+/* tools: the count and the view switch at the right */
+html body.cco_body .cc-tl__side { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px 20px; margin: 0 0 6px; }
+html body.cco_body .cc-tl__side .cc-tl__count { margin: 0; }
+html body.cco_body .cc-tl__switch { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--cc-line); border-radius: 999px; background: var(--cc-white); font-family: var(--cc-font-body) !important; font-size: 14px; font-weight: 700; line-height: 1; color: var(--cc-primary); cursor: pointer; }
+html body.cco_body .cc-tl__switch:hover { border-color: var(--cc-primary); background: var(--cc-tint); }
+html body.cco_body .cc-tl__switch[hidden], html body.cco_body .cc-tl__tiles[hidden], html body.cco_body .cc-tl__list[hidden] { display: none !important; }
+/* the tiles */
+html body.cco_body .cc-tl__tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 36px 24px; margin: 12px 0 8px; padding-top: 28px; border-top: 1px solid var(--cc-line); }
+html body.cco_body .cc-tl__tile { display: flex; flex-direction: column; min-width: 0; color: var(--cc-text) !important; text-decoration: none !important; cursor: pointer; }
+html body.cco_body .cc-tl__tile-pic { position: relative; display: block; border-radius: var(--cc-radius-sm); box-shadow: var(--cc-shadow); transition: transform .2s ease, box-shadow .2s ease; }
+html body.cco_body .cc-tl__tile:hover .cc-tl__tile-pic, html body.cco_body .cc-tl__tile:focus-visible .cc-tl__tile-pic { transform: translateY(-4px); box-shadow: var(--cc-shadow-lg); }
+html body.cco_body .cc-tl__badge { position: absolute; top: 10px; left: 10px; display: flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 999px; background: var(--cc-white); font-size: 15px; font-weight: 700; line-height: 1; color: var(--cc-ink); box-shadow: 0 2px 8px rgba(47, 6, 25, .3); }
+html body.cco_body .cc-tl__chip { position: absolute; right: 10px; bottom: 10px; padding: 5px 11px; border-radius: 999px; background: rgba(47, 6, 25, .86); font-size: 12px; font-weight: 700; line-height: 1.2; color: var(--cc-white); }
+html body.cco_body .cc-tl__tile-k { display: block; margin: 14px 0 4px; font-size: 12px; font-weight: 700; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase; color: var(--cc-accent-text); }
+html body.cco_body .cc-tl__tile-t { display: block; font-size: 23px !important; font-weight: 400; line-height: 1.14; letter-spacing: -0.005em; color: var(--cc-ink); text-wrap: balance; }
+html body.cco_body .cc-tl__tile:hover .cc-tl__tile-t { color: var(--cc-primary); }
+html body.cco_body .cc-tl__tile-more { display: block; margin-top: 5px; font-size: 14px; color: var(--cc-muted); }
+/* the pop-up: the chapter's cover across the top, then its lessons */
+html body.cco_body .cc-dialog.cc-tl__dlg { width: min(720px, calc(100vw - 32px)); }
+html body.cco_body .cc-tl__dlg-cover { margin: -40px -36px 24px; border-radius: 0; }
+html body.cco_body .cc-tl__dlg .cc-h2 { margin-bottom: 20px; }
+html body.cco_body .cc-tl__dlg .cc-tl__rows { border-top: 1px solid var(--cc-line); padding-top: 16px !important; }
+html body.cco_body .cc-tl__dlg .cc-dialog__x { z-index: 2; box-shadow: 0 2px 8px rgba(47, 6, 25, .3); }
+@media (prefers-reduced-motion: reduce) {
+  html body.cco_body .cc-tl__tile-pic { transition: none; }
+  html body.cco_body .cc-tl__tile:hover .cc-tl__tile-pic, html body.cco_body .cc-tl__tile:focus-visible .cc-tl__tile-pic { transform: none; }
+}
+@media (max-width: 900px) {
+  html body.cco_body .cc-tl__card { flex-direction: column; align-items: stretch; gap: 18px; padding: 18px 18px 22px; }
+  html body.cco_body .cc-tl__card > .cc-tl__thumb { flex: 0 0 auto; }
+}
+@media (max-width: 760px) {
+  html body.cco_body .cc-tl__side { justify-content: space-between; }
+  html body.cco_body .cc-tl__switch { min-height: 44px; }
+  html body.cco_body .cc-tl__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 14px; padding-top: 22px; }
+  html body.cco_body .cc-tl__tile-t { font-size: 18px !important; }
+  html body.cco_body .cc-tl__tile-k { margin-top: 10px; font-size: 11px; letter-spacing: .1em; }
+  html body.cco_body .cc-tl__badge { top: 7px; left: 7px; min-width: 30px; height: 30px; font-size: 13px; }
+  html body.cco_body .cc-tl__chip { right: 7px; bottom: 7px; padding: 4px 8px; font-size: 11px; }
+  html body.cco_body .cc-tl__thumb-n { font-size: 48px; }
+  html body.cco_body .cc-tl__dlg-cover { margin: -40px -36px 20px; }
+}
