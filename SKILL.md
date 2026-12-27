@@ -8,30 +8,48 @@ description: Build, restyle and maintain the BH Chabad ChabadOne site (lightbhch
 Everything learned while building the Chabad Jewish Center of Bloomfield Hills site on ChabadOne Sites 6.
 Follow it before touching the site. It improves itself: see "Self-updating" at the end.
 
+*Sections 0, 1, 2, 4, 5, 7, 8 and 9 were brought up to date on Dec 27, 2026 (they still described the first
+weeks: another palette, another folder layout, a retired build). Section 3's platform facts and section 6 were
+already current. Where this file and PLAYBOOK.md disagree, the newer PLAYBOOK entry wins.*
+
 ## 0. Start of every session (do this first)
-1. Read the living playbook in the Claude project: `claude/04-chabadone-playbook.md`.
-   It holds lessons newer than this skill. If it contradicts this file, the playbook wins (it is newer).
-2. Read the project source of truth: `theme/theme.css`, `theme/theme.js`, `theme/build.py`, `theme/mkpatch.py`, `theme/README.md`.
-   The local git repo in the container may be gone; rebuild it from these docs (`src/theme.css`, `src/theme.js`, `build.py`, `tools/mkpatch.py`), `git init`, and commit once as the "live" baseline.
-3. Confirm with a read-only check which version is live: the header box starts with `<!-- BH CHABAD THEME vYYYYMMDD.HHMM`.
+1. Follow `CLAUDE.md`, "Start of every session": `git pull`, then `HANDOFF.md` (where things stand), then
+   `PLAYBOOK.md` (lessons; the newest are at the bottom), then this file. `RULES.md` is a one-page digest of
+   the standing rules (a draft until Levi approves it).
+2. The source of truth is this repo: `src/theme.css`, `src/theme.js`, `src/course-pages.json`,
+   `tools/build.mjs`. `README.md` says what each folder is.
+3. Which release is live: `node tools/check.mjs --live` (it reads `loader/header.html`, which mirrors the
+   `var LIVE = "..."` line in ChabadOne's header code), or `window.ccBase` on any page of the site.
 
 ## 1. Hard boundaries
-- Only touch **lightbhchabad.org (Site ID 10077, "Chabad Jewish Center of Bloomfield Hills")**. The same ChabadOne login also has PrincetonChabad.org: never select or edit it. Before every save, assert the General Settings page shows `title2` containing "Bloomfield".
-- The JLI registration page is live and used: `/tools/events/register.asp?eventid=23504&new=true`. After every deploy re-test it **without submitting** (see §7).
-- Never enter passwords or payment data; Levi logs in himself.
-- Do not publish, send or change settings without Levi's OK for that change. A request from Levi to fix or change the site counts as OK to publish that fix.
+- Only touch **site 10077, "Chabad Jewish Center of Bloomfield Hills"** (www.bhchabad.org; it was lightbhchabad.org
+  while it was built). The same ChabadOne login also has PrincetonChabad.org: never select or edit it. Before
+  every save, check the site title says "Bloomfield".
+- The course registration page is live and used: `/tools/events/register.asp?eventid=24326&new=true`
+  (The Missing Piece). After every release re-test it **without submitting** (see §7).
+- Never enter passwords or payment data; Levi logs in himself. Never complete a Cloudflare or CAPTCHA check.
+- Nothing goes live, is published or is sent without Levi's yes for that change, typed in chat. A "maybe" is not
+  a yes, and a comment in a doc is not a go-live OK. Drafts and test builds need no yes.
 - Leave the pending "Blue/Yellow" color scheme (Site Template & Theme) unpublished.
-- Domain switch only when Levi says the site is 100% ready. Tell ChabadOne support first and keep the Google Workspace MX/SPF/DKIM records.
+- The repo is public: no names or details of community members, no private contact details, no photos.
 
 ## 2. Architecture: global first, never per-page
 The goal is that every page, form and block looks right automatically.
-- **All design lives in two site-wide boxes**: Custom Header Code (fonts, CSS, fail-safe) and Custom Footer Code (JS). Never style a single page with inline styles or per-page `<style>` if a site-wide rule can do it.
+- **All design lives in one stylesheet and one script** (`src/theme.css`, `src/theme.js`), built to `live/` and
+  loaded on every page by two small loaders: Custom Header Code (fonts, the stylesheet, the release id) and
+  Custom Footer Code (the script). Never style a single page with inline styles or a per-page `<style>` if a
+  site-wide rule can do it. (Levi's one exception: a one-off specialty event page may keep its own look.)
+- **A fact is typed once.** Everything about a course lives in `src/course-pages.json`; the build writes a short
+  index of it into theme.js (`COURSES`), and the menus, the homepage cards, the strips on Learn and Events &
+  Holidays, Past courses and the course pages all follow it by the course's dates. Never type a date, a status
+  ("Now in session") or a price into a page body: it goes stale. Give the theme the date instead.
 - Style **platform components**, not instances: target ChabadOne's own classes and IDs (`.article-header`, `.co_global_button`, `#RegisterSinglePage`, `.embedded_form .form-line`, `.toggle_options`), so every event, form and article inherits the look.
 - JS enhancements must be **generic and data-driven**. Examples:
   - Package categories pre-select their size by reading "for up to N reservations", with a fallback for "couple" = 2.
   - Per-person notes are hidden only when a general Comments box exists.
   - The homepage is built by reading the live widgets.
-  - Never hard-code an event ID, form field ID or page ID.
+  - Never hard-code an event ID, form field ID or page ID in a function. The few page numbers the theme must
+    know sit together in the `CC` block at the top of theme.js, and course pages come from the course list.
 - Page content uses **reusable content classes** (§5), not custom CSS.
 - One set of design tokens (§4). Change a token, the whole site follows.
 - If something needs a one-off, first ask whether it should become a component.
@@ -76,35 +94,58 @@ The goal is that every page, form and block looks right automatically.
 - Our own CSS `display: block !important` beats inline `style.display = none`. To hide from JS use `style.setProperty("display", "none", "important")`.
 - The Preview popup does not show pending header code. Test by injecting into the live page.
 - The disclaimer modal's Ok handler attaches only on a real mouseup, so scripted clicks don't save. Use the form flags in §6.
-- The container's network proxy blocks chabad.org, wixstatic and Google Fonts. All site work goes through the built-in browser pane (tab `seed` = lightbhchabad.org, tab `tab-1` = chabadone.org admin). Screenshots fail when the pane is hidden or covered; use JS measurements, or ask Levi to bring Claude to the front (Ctrl/Cmd+Shift+B).
-- Cowork cannot attach GitHub repos yet. Code is hosted in the ChabadOne boxes; the repo `rabbi-dubov/bhchabad-site` is reserved for later.
+- Browsing: ChabadOne's admin and anything that needs Levi's sign-in go through the Claude extension in his Edge.
+  Public pages of www.bhchabad.org also open in the app's built-in browser pane, about one page per 20 to 30
+  seconds; faster than that, Cloudflare shows a human check (then stop for 10 minutes; never retry in a loop).
+  Screenshots in the pane come out right after `resize_window` sets an explicit size.
+- Campaign (fundraising) pages print the header code but not the footer code, and keep their own saved copy of
+  the header: after a header-code publish press the campaign's Clear Cache. A campaign's look lives in its own
+  style box (`campaign/`), not in theme.css.
 
-## 4. Design system (option 4, "warm modern serif", chosen by Levi)
-- **Fonts:** headings DM Serif Display, weight 400 only. It has no bold, so never set 600–800 on it. Body Instrument Sans, 400–700.
-- Labels and eyebrows: uppercase 12–13px, weight 700, letter-spacing .14em.
-- **Palette (midnight + sand):**
-  - ink `#14243B`
-  - navy `#1C3557`
-  - navy-2 `#2A4A75`
-  - sand `#C9A36A`
-  - sand-2 `#B48C50`
-  - sand-text `#86642F`
-  - sand-soft `#F3EBDD`
-  - cream `#FAF8F4`
-  - text `#1F2733`
-  - muted `#5B6472`
-  - line `#E6E1D8`
-- **Shape:** `--cc-radius` 8px, `--cc-radius-sm` 6px, buttons 6px (`--cc-pill`). Crisp, not pill-shaped.
-- **Layout:** max width 1200px, gutter 32px (20px on mobile), section rhythm 96px (64px on mobile).
-- **Tone:** clean and modern like chabadoftribeca.com, warm community messaging like chabadconejo.com.
-- **Header:** sticky white, logo plus a two-line title, Donate as a sand button. On 1025–1240px the menu labels may wrap to two lines, but the title never wraps.
-- **Footer:** ink background with columns Explore (auto from the nav), Get involved, Visit. Footer link text comes from the nav; `<br>` inside a label is treated as a space.
+## 4. Design system (the look launched Nov 27, 2026; the tokens are at the top of theme.css, section 1)
+- **Fonts:** headings Instrument Serif (weight 400 only, with a true italic used for one word of a title; never
+  set it bold), text Instrument Sans 400 to 700. Every heading rule needs `var(--cc-font-head) !important`
+  because the platform forces its own font (§3).
+- Labels and eyebrows: uppercase 12 to 13px, weight 700, letter-spacing .14 to .18em, in copper.
+- **Palette (maroon, orange, cream):**
+  - ink `#4E0A29` (dark maroon: headings, dark bands) and ink-deep `#2F0619` (footer)
+  - primary `#7E1735` (maroon: buttons, links), hover `#651129`
+  - accent `#F27730` (orange: Donate and small accents only), hover `#DB6420`
+  - accent-text `#9C4A1E` (copper text on light), accent-on-dark `#F4B48A` (apricot text on maroon)
+  - cream `#F7F2ED`, white, tint `#F6EBEE`, accent-soft `#FBEDE3`
+  - text `#2A2325`, muted `#655A5C`, line `#E7DED7`, field border `#8F8287`
+  - A course page takes a few colors from its own course art (`colors` in the course list).
+  - Anything about the Chabad.org Tanya Project wears that project's light blue, royal blue `#005598` and navy
+    `#1B2A4A`, with the site's own fonts (never the project's).
+- **Shape:** `--cc-radius` 24px, `--cc-radius-sm` 14px, buttons are pills (`--cc-pill` 999px).
+- **Layout:** max width 1200px, gutter 32px (20px on phones), section rhythm 96px (64px on phones).
+- **Tone (Levi's words):** "clean and modern"; "tight and packed" and "cluttered" are what to avoid. Photos show
+  people. A section uses the page width.
+- **Header:** sticky, the emblem and the name typed in the site's fonts (never the lettered logo), the menu,
+  Contact, and Donate as an orange pill. On phones a drawer.
+- **Footer:** deep maroon with columns built from the menu.
+- The look from before Nov 27 is still in the code (`?look=now` shows it in one browser): keep new rules working
+  in both, or prefix them `html.cc-v2` when they belong to the new look only.
 
 ## 5. Components and content classes
 - **Buttons:** `cc-btn`, with `cc-btn--sand`, `cc-btn--ghost` and `cc-btn--light`. Native `.co_global_button .button` is styled the same.
 - **Layout:** `cc-wrap`, `cc-section`, `cc-section--cream`, `cc-section--ink`, `cc-grid`, `cc-grid--2`, `cc-grid--4`, `cc-split`, `cc-card`, `cc-media`.
 - **Text:** `cc-eyebrow`, `cc-h2`, `cc-lede`, `cc-link`, `cc-chip`.
-- **Page content:** `cc-info` with `__label`/`__value`, `cc-lessons` (ol), `cc-faq` (details/summary), `cc-cta`.
+- **Page content:** `cc-info` with `__label`/`__value`, `cc-lessons` (ol), `cc-faq` (details/summary), `cc-cta`,
+  `cc-callout`, `cc-quotes` (blockquotes whose last line starts with a dash become a rotating quote), `cc-strip`
+  (a moving row of photos), `cc-ev` cards, `cc-stats`, `cc-quick--pills`.
+- **A page of ours = one `<div class="cc-landing">`** made of these blocks, opening with a `cc-hero` (cream top,
+  words left, picture right). `pages/` holds the bodies; the live Learn, Tanya and Contact pages are the models.
+- **Blocks the theme fills by itself** (put the empty block in the page; nothing else to maintain):
+  - `<div class="cc-courses-auto"></div>` (or `cc-courses-auto cc-kind-jli`): one strip per course that has not
+    finished, from the course list. Typed course strips (`cc-nowbar`) are replaced the same way.
+  - A typed `cc-nowbar` strip about anything else steps aside after the full date it states (or after its
+    `data-until="YYYY-MM-DD"`); a line that says "from", "starts" or "by" before the date keeps it.
+  - `<div class="cc-tanya-lessons"><div class="cc-wrap">fallback line</div></div>`: every Tanya lesson by chapter,
+    from `tanya-lessons.json` plus the podcast's live feed.
+  - `cc-library` (Past courses): filter chips, a pop-up per course, and each card's status from the course's dates.
+- **Course pages** are not typed at all: `coursePageNext` draws each from its entry in the course list, with one
+  template. The guide "Course pages: what goes where" (link in HANDOFF.md) says which fact shows where.
 - **Homepage shell (JS reads the live widgets; edit content in Site Control › Home Page):**
 
   | Widget | Shell section |
@@ -181,39 +222,48 @@ The ids are in HANDOFF.md under "Release log". One browser only: add `?look=now`
   `registrationCourse` in theme.js: it tests a probe element's style before building its header).
 - Never count a release as done before step 7.
 
-## 7. Test checklist (every deploy)
-- **Desktop:** the pane at its own width, plus a 1100–1280px emulation.
-- **Phone:** `resize_window` 360×800. This also switches to an Android user agent, so ChabadOne serves phone markup. Reload after resizing.
-- Check numbers, not only screenshots:
-  - `document.documentElement.scrollWidth === innerWidth` (no sideways scroll).
-  - Every visible field width ≥ 85% of the card.
-  - Fonts are computed as DM Serif Display / Instrument Sans.
-- **Registration (event 23504), never submit:**
-  1. Clear `Event_23504_StoredProgress`.
-  2. Pick Couple; quantity should be 2. Continue, then confirm 2 rows and a total of $215.
-  3. Add a Standard registration.
-  4. Confirm all sections are visible, per-person notes are hidden, Comments is visible, and the Make Reservation button is visible.
-  5. Clean up: remove the rows and clear the storage key.
-- **Homepage:** shell ready 5/5 loads on desktop and on phone.
+## 7. Test checklist (every release)
+- **First, the file check:** `node tools/check.mjs` (promote runs it and refuses on a PROBLEM). Add a check there
+  whenever a mistake reaches the live site that a file check could have caught.
+- **Look at the build as a first-time visitor, from its commit address** (PLAYBOOK, Nov 27): set
+  `localStorage cc-mode` to `off`, load the page, then add the stylesheet and run the script from
+  `https://cdn.jsdelivr.net/gh/rabbi-dubov/bhchabad-site@<full commit id>/test/` with `window.ccBase` set to that
+  address, `window.ccV = ""` and the classes `cc-on cc-v2` on the root. Put `cc-mode` back to `live` afterwards.
+  `?cc=test` reads `@main/test/`, which can lag.
+- **Computer:** 1280 wide. **Phone:** `resize_window` preset "mobile" (375 wide; it also switches to a phone
+  user agent, so ChabadOne serves its phone markup: reload after resizing).
+- Check numbers, not only pictures:
+  - `document.documentElement.scrollWidth === innerWidth`, and no visible element whose right edge is past the screen.
+  - Fonts compute as Instrument Serif / Instrument Sans (a font census of the page's text).
+  - No console errors from our script.
+- **A page that depends on a date:** replace `Date` in the page before running the build (a class extending Date
+  whose no-argument constructor and `now()` add a fixed offset) and look at the days that matter: before the
+  first class, during, the day after the last.
+- **Registration (event 24326), never submit:** the course band (name, short line, fee), Standard $125 and Couple
+  $215, Continue. To go a step further: clear `Event_24326_StoredProgress`, pick Couple (2 people), Continue,
+  see both people's fields and the total, then remove the rows and clear the key again.
+- **Homepage:** the shell builds (`cc-shell-ready`, not `cc-shell-failed`), the event cards, four quotes.
+- **After the release:** the live homepage, one course page and registration 24326 as a visitor, at computer
+  and phone size (`window.ccBase` holds the new id).
 
 ## 8. Project files and status
-- Project docs:
-  - `claude/01-chabadone-research-and-plan.md` (research and plan)
-  - `claude/02-chabadone-official-rules-notes.md` (official Help Center rules with article IDs)
-  - `claude/03-wix-site-inventory.md` (pages to migrate)
-  - `claude/04-chabadone-playbook.md` (living lessons log)
-  - `theme/*` (source of truth)
-- **Design canvas:** "BH Chabad Homepage Mockups", https://claude.ai/artifact/N9kumKsreUDYNh7Tg4Hzy2.
-- **Roadmap:**
-  1. Finish the global design: homepage Layout 1 (needs Levi's OK), Conejo-style messaging.
-  2. Promote the registration form styling into site-wide form styles (contact, feedback, Form Builder).
-  3. Build pages from the Wix inventory using the content classes.
-  4. SEO: site description, alt text, per-program pages.
-  5. Domain switch with ChabadOne support.
-  6. Optionally move the code to GitHub.
+- **This repo** (public): `README.md` lists every folder. Notes: `CLAUDE.md` (rules for every session),
+  `HANDOFF.md` (where things stand, open tasks, links to the private docs and previews, the release log),
+  `PLAYBOOK.md` (lessons, newest at the bottom), `RULES.md` (digest, draft), this file.
+- **Private, outside the repo** (the `Shlichus\Website` folder on Levi's OneDrive): `site-photos` (photos),
+  `preview-build` and `page-drafts` (older preview builders and drafts that hold names), `_claude-previews`
+  (audit reports and pictures for Levi).
+- **Plans and previews** are private claude.ai docs and pages; their links are in HANDOFF.md under "Links" and
+  in the newest "Where things stand" entries. A private preview of a block exactly as the site draws it: inline
+  `test/theme.min.css` and `test/theme.min.js` in a page, add `cc-on cc-v2` to the root and `cco_body` to the
+  body by script, set `window.ccBase = "./"`, and publish the data file beside the page (PLAYBOOK, Dec 27).
+- **What is built and what is not** changes every session: read HANDOFF.md's "Open tasks", never this file.
 
 ## 9. Self-updating (required)
-The skill file can only change when Levi saves a proposal, so learning works in two layers:
-1. **During work:** whenever you discover a new platform fact, gotcha, decision, design rule or working procedure, append it right away to `claude/04-chabadone-playbook.md` in the project (date, what, why, how to handle). Also record Levi's decisions and preferences there.
-2. **At the end of any session that added playbook entries:** merge them into this SKILL.md (put each in the right section, rewrite outdated lines, keep it tight). Then call `propose_skills` with kind `improvement`, target `chabadone-site-builder`, and the complete updated file. Tell Levi in one line that an updated skill is ready to save. After he saves it, mark the merged entries in the playbook as "merged into skill".
-3. Never let the skill and the code disagree: if you change a token, procedure or class name, update §4–§6 in the same session.
+1. **During work:** whenever you discover a new platform fact, gotcha, decision, design rule or working
+   procedure, add it to `PLAYBOOK.md` at once (date, what, why, how to handle). Record Levi's decisions and
+   preferences there too, in his words.
+2. **At the end of a session** that changed how the site is built, released or checked: bring the matching
+   section of this file up to date in the same commit, and keep it tight.
+3. Never let this file and the code disagree: if you change a token, a procedure, a class name or a tool,
+   update §4 to §7 in the same session.
