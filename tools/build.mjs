@@ -25,11 +25,46 @@ function buildCss() {
   return css;
 }
 
+// The course list (src/course-pages.json) is the one place a course's facts are typed. theme.js needs a few of
+// them the moment it runs (which page is which course, its name in the menu, its dates), so a short index is
+// written into the script here, at the marker /*@@COURSES*/{}/*@@*/. A course with a missing or wrong fact
+// stops the build: better here than a page that quietly shows the wrong thing.
+function courseIndex() {
+  const { courses } = JSON.parse(fs.readFileSync(path.join(root, 'src/course-pages.json'), 'utf8'));
+  const day = /^\d{4}-\d{2}-\d{2}$/, index = {}, seen = {};
+  for (const [slug, c] of Object.entries(courses)) {
+    const bad = m => { throw new Error(`course-pages.json, "${slug}": ${m}`); };
+    if (!/^[a-z0-9-]+$/.test(slug)) { bad('the name may hold only small letters, digits and dashes'); }
+    if (!/^\d{5,}$/.test(c.page || '')) { bad('"page" must be the ChabadOne page number'); }
+    if (seen[c.page]) { bad(`page ${c.page} already belongs to "${seen[c.page]}"`); }
+    seen[c.page] = slug;
+    if (!c.title) { bad('"title" is missing'); }
+    if (!c.kind) { bad('"kind" is missing (jli, rcs ...)'); }
+    if (!day.test(c.starts || '') || !day.test(c.ends || '')) { bad('"starts" and "ends" must be dates like 2027-01-20'); }
+    if (c.ends < c.starts) { bad('"ends" is before "starts"'); }
+    if (!['open', 'closed'].includes(c.state)) { bad('"state" must be "open" or "closed"'); }
+    const ev = /eventid=(\d+)/.exec(c.register || '');
+    const event = ev ? ev[1] : (c.event ? String(c.event) : '');
+    if (c.state === 'open' && !ev) { bad('an open course needs its "register" link (…register.asp?eventid=NUMBER)'); }
+    if (c.em && !c.title.includes(c.em)) { bad(`"em" (${c.em}) is not a word of the title`); }
+    index[slug] = { page: c.page, event, title: c.title, match: c.match || '', menu: c.menu || '', kind: c.kind, season: c.season || '', starts: c.starts, ends: c.ends, state: c.state };
+  }
+  return index;
+}
+
 function buildJs() {
-  const out = path.join(root, 'test', '.theme.tmp.js');
-  execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['--yes', 'terser@5', 'src/theme.js', '-c', '-m', '-o', out], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
+  const out = path.join(root, 'test', '.theme.tmp.js'), tmpSrc = path.join(root, 'test', '.theme.src.tmp.js');
+  const MARK = '/*@@COURSES*/{}/*@@*/';
+  const src = fs.readFileSync(path.join(root, 'src/theme.js'), 'utf8');
+  if (src.split(MARK).length !== 2) { throw new Error('theme.js must hold the course marker ' + MARK + ' exactly once'); }
+  fs.mkdirSync(path.join(root, 'test'), { recursive: true });
+  fs.writeFileSync(tmpSrc, src.replace(MARK, () => JSON.stringify(courseIndex())));
+  try {
+    execFileSync(process.platform === 'win32' ? 'npx.cmd' : 'npx', ['--yes', 'terser@5', 'test/.theme.src.tmp.js', '-c', '-m', '-o', out], { cwd: root, stdio: 'inherit', shell: process.platform === 'win32' });
+  } finally { fs.unlinkSync(tmpSrc); }
   const js = fs.readFileSync(out, 'utf8').trim();
   fs.unlinkSync(out);
+  if (!js.includes('"starts"') && !js.includes('starts:')) { throw new Error('the course index did not reach the built script'); }
   if (js.includes(']]>') || js.toLowerCase().includes('</script')) { throw new Error('JS must not contain ]]> or </script'); }
   return js;
 }

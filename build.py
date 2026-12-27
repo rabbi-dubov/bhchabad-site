@@ -27,6 +27,10 @@ def build_css():
 
 
 def build_js():
+    # Dec 27, 2026: the script is now built by tools/build.mjs only. It writes the course list
+    # (src/course-pages.json) into theme.js and checks every course's facts; this file does not,
+    # and a script built here would know no course at all.
+    sys.exit('build.py no longer builds the script. Use:  node tools/build.mjs test   (then promote)')
     with tempfile.TemporaryDirectory() as t:
         out = pathlib.Path(t)/'theme.min.js'
         subprocess.run(['npx', '--yes', 'terser@5', 'src/theme.js', '-c', '-m', '-o', str(out)], cwd=root, check=True)

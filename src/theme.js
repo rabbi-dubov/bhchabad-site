@@ -91,16 +91,11 @@
     // Menu (Nov 16 review). On phones a row with sub-pages opens its list when tapped; the row's own page
     // becomes the list's first line, named here (else "<Label> overview"). Hidden on computers.
     menuOverview: { "About": "About us", "Learn": "Learn overview" },
-    // Sub-page names in the menus, by page number (the page's own title stays as it is). PROPOSAL in test
-    // only, Nov 16: Levi agreed the Learn list was confusing; wording waits for his OK.
-    menuLabels: {
-      "7593397": "JLI course: Kabbalah",
-      "7620415": "JLI course: The Missing Piece",
-      "7645563": "JLI course: Kabbalah",            // the ordinary pages that replace the two JLI mini-sites
-      "7645556": "JLI course: The Missing Piece",
-      "7593500": "Women’s learning: NEXT GENesis"
-    },
-    // Sub-pages left out of the menus, by page number (Torah Deep Dive is not running; proposal, as above)
+    // Sub-page names in the menus, by page number (the page's own title stays as it is). Course pages get
+    // theirs from the course list ("menu" in src/course-pages.json, see COURSES below); other pages go here.
+    menuLabels: {},
+    // Sub-pages left out of the menus, by page number (Torah Deep Dive is not running). A course whose last
+    // class has passed is added by itself (COURSES below).
     menuHide: ["7593547"],
     // Testimonials live on an ordinary ChabadOne page. Each one = a Quote (blockquote) whose last line
     // starts with a dash: "— Name, context". The homepage reads them; no quotes = no section.
@@ -109,10 +104,11 @@
     // moved = the old JLI mini-site pages (no site header) -> the ordinary pages made Nov 27 to replace them
     // (Levi: "Move all of them over to the new template"); host = the page that shows a course by "?course=<name>".
     courseNext: {
-      pages: { "7645556": "missing-piece", "7645563": "kabbalah", "7593500": "genesis" },
+      // pages (page number -> course) and list (the courses offered on the "page not found" page: every
+      // course that has not finished, soonest first) are filled from the course list (COURSES below)
+      pages: {},
       moved: { "7620415": "7645556", "7593397": "7645563" },
-      // the course pages offered on the "page not found" page, in this order (page number, name)
-      list: [["7645556", "The Missing Piece"], ["7645563", "Kabbalah and the Hidden Architecture of You"], ["7593500", "NEXT GENesis"]],
+      list: [],
       host: "/7581757"
     },
     // Homepage photos live on an ordinary ChabadOne page: pictures under a heading containing "Welcome"
@@ -178,24 +174,26 @@
       eventsAll: "All events",   // was "Full calendar": the page it opens is a list of events, not a calendar (Levi, Nov 26)
       // Course page for a registration event (event id -> page). Its card's "Learn more" opens the page and
       // "Register" the registration (Levi, Nov 17). Events not listed keep their own link.
-      eventPages: { "24326": "/7645556", "23504": "/7645563", "23481": "/7593500" },
-      // The same courses by name, for slides and cards whose link has no event number (e.g. /jli-register)
-      eventNames: { "24326": "Missing Piece", "23504": "Kabbalah", "23481": "NEXT GENesis" },
+      // Courses are filled in from the course list (COURSES below); an event that is not a course goes here.
+      eventPages: {},
+      // The same courses by name, for slides and cards whose link has no event number (e.g. /jli-register).
+      // Filled from the course list ("match", else the course's title).
+      eventNames: {},
       // Calendar items to show even when the homepage feed (next 5 calendar items only) hasn't reached them yet.
       // date = YYYY-MM-DD; each drops off by itself after its date, and isn't doubled once the feed lists it.
       // image = the card's photo (paste the picture's address); without it, the first picture on the item's page. register = optional
-      // "Register" button ("<page>#rsvp" scrolls to the RSVP form on that page).
-      extraEvents: [
-        { title: "Shain Park Menorah Lighting", date: "2026-12-05", time: "6:30 pm", href: "/7358669", register: "/7358669#rsvp", first: true,
-          image: "https://w2.chabad.org/media/images/1396/Mdjq13962289.jpg" }
-      ],
+      // "Register" button ("<page>#rsvp" scrolls to the RSVP form on that page). first = it leads the row. Example (Chanukah 2026):
+      //   { title: "Shain Park Menorah Lighting", date: "2026-12-05", time: "6:30 pm", href: "/7358669", register: "/7358669#rsvp", first: true,
+      //     image: "https://w2.chabad.org/media/images/1396/Mdjq13962289.jpg" }
+      extraEvents: [],
       // Fixed date line on a card instead of the feed's date, for series (the first word match wins; Levi, Nov 20)
       whenText: [
         { match: /genesis/i, text: "Monthly on Tuesdays" }
       ],
       // Events whose registration has closed (event id): their cards and slides keep "Learn more" but drop "Register"
-      // (Levi, Nov 22: the Kabbalah course has closed registration)
-      closedEvents: ["23504"],
+      // (Levi, Nov 22: the Kabbalah course has closed registration). A course is added by itself when the course
+      // list says "state": "closed" or its last class has passed (COURSES below); other events go here.
+      closedEvents: [],
       // Event-name prefixes turned into a readable label on the course card
       prefixes: { "JLI": "JLI course", "RCS": "Rosh Chodesh Society" },
       // Category tag on each event card: the first rule whose words match the event's name, label or text
@@ -226,6 +224,51 @@
       subscribeList: ["New classes and courses, before they fill up", "Holiday celebrations and Shabbat times", "Easy to unsubscribe anytime"]
     }
   };
+
+  /* ---------- The course list, one source (src/course-pages.json) ----------
+     Levi, Nov 27: "so that we aren't reinventing at each course"; Nov 30: "is there some way to make that
+     automatic"; Dec 27, on moving a finished course to Past courses: "please somehow do this automatically".
+     tools/build.mjs writes a short index of the course list into the line below (slug -> page, event, title,
+     match, menu, kind, season, starts, ends, state), so this script knows every course the moment it runs,
+     without waiting for a download. Everything that used to be typed here per course is worked out from it:
+     the page of each course, its name in the menus, its homepage card, whether registration has closed.
+     By its dates alone a course goes from "Now enrolling" to "Now in session" to a past course: after its last
+     class it leaves the Learn menu, the strips on the Learn and Events pages and the "page not found" list,
+     and shows on the Past courses page without a status (see courseStrips).
+     A new course = one entry in src/course-pages.json. Nothing in this file is edited for it. */
+  var COURSES = /*@@COURSES*/{}/*@@*/;
+  function todayYmd() { var t = new Date(); return t.getFullYear() + "-" + ("0" + (t.getMonth() + 1)).slice(-2) + "-" + ("0" + t.getDate()).slice(-2); }
+  (function () {
+    var today = todayYmd(), home = CC.home, cn = CC.courseNext, live = [];
+    Object.keys(COURSES).forEach(function (slug) {
+      var c = COURSES[slug];
+      c.slug = slug;
+      c.over = !!c.ends && today > c.ends;          // the last class has passed
+      c.begun = !!c.starts && today >= c.starts;    // the first class has been held
+      c.closed = c.over || c.state === "closed";    // no more registration
+      if (!c.page) { return; }
+      cn.pages[c.page] = slug;
+      if (c.menu) { CC.menuLabels[c.page] = c.menu; }
+      if (c.over) { CC.menuHide.push(c.page); } else { live.push(c); }
+      if (c.event) {
+        home.eventPages[c.event] = "/" + c.page;
+        home.eventNames[c.event] = c.match || c.title;
+        if (c.closed) { home.closedEvents.push(c.event); }
+      }
+    });
+    live.sort(function (a, b) { return (a.starts || "") < (b.starts || "") ? -1 : (a.starts || "") > (b.starts || "") ? 1 : 0; });
+    cn.list = live.map(function (c) { return [c.page, c.title]; });
+  })();
+  // The course of a kind ("jli", "rcs") that a visitor can go to now: the one in session, else the next to start
+  function currentCourse(kind, notSlug) {
+    var best = null;
+    Object.keys(COURSES).forEach(function (k) {
+      var c = COURSES[k];
+      if (k === notSlug || c.over || !c.page || (kind && c.kind !== kind)) { return; }
+      if (!best || (c.starts || "") < (best.starts || "")) { best = c; }
+    });
+    return best;
+  }
 
   /* ---------- Helpers ---------- */
   function q(s, c) { return (c || d).querySelector(s); }
@@ -1465,7 +1508,8 @@
       if (!cards.length) { return; }
       function filter(tag) {
         chips.forEach(function (a) { a.setAttribute("aria-pressed", (a.getAttribute("href") || "") === "#" + tag ? "true" : "false"); });
-        cards.forEach(function (c) { c.hidden = !(tag === "all" || (" " + c.className + " ").indexOf(" cc-tag-" + tag + " ") >= 0); });
+        // the cards are read afresh each time: courseStrips can add a course's card after this ran
+        qa(".cc-course", lib).forEach(function (c) { c.hidden = !(tag === "all" || (" " + c.className + " ").indexOf(" cc-tag-" + tag + " ") >= 0); });
       }
       chips.forEach(function (a) {
         a.setAttribute("role", "button");
@@ -1904,6 +1948,8 @@
     var out = {};
     Object.keys(c).forEach(function (k) { out[k] = c[k]; });
     out.state = "closed";
+    // a finished course says so in the small line above its name: "Past course · Fall 2026" (Levi, Dec 27)
+    if (over) { out.eyebrow = "Past course" + (c.season ? " · " + c.season : ""); }
     var running = !!next && next.starts <= today;   // the next course has already begun and still takes people
     out.bar = (over ? "This course has finished" : "Registration has closed") + (shortDay && !running ? " \u00b7 next course starts " + shortDay : "");
     out.price = ""; out.priceShort = null;
@@ -2219,6 +2265,150 @@
     }).catch(done);
   }
 
+  /* ---------- Courses on the other pages follow the course list (Levi, Nov 27 and Dec 27) ----------
+     The Learn page and the Events & Holidays page carry "strips" (.cc-nowbar: picture, small label, name, line,
+     button). They were typed into the page, so they went stale: on Dec 27 the Learn page still said "Now in
+     session" for a course that ended on Dec 2, and Events & Holidays still led with the Dec 5 menorah lighting.
+     Now, on any page built from our blocks (.cc-landing):
+     1. Course strips are drawn from the course list. Every typed strip about a course gives way to one strip
+        per course of the same kind that has not finished, soonest first, laid out as the course guide says for
+        the Learn page: a label ("Now enrolling" before the first class, "Now in session" after it), kind and
+        season, the name, the hook, the short line, and one button to the course page. A finished course has no
+        strip. A new course gets its strip from its entry in the list; no page is edited.
+        A page can also hold an empty <div class="cc-courses-auto"></div> where the strips should go
+        (class "cc-courses-auto cc-kind-jli" for one kind only).
+     2. A strip about anything else that states a full date ("December 5, 2026") steps aside once that date
+        has passed (the last date, when it states several).
+     3. A button that leads to a finished course's page without naming the course ("This season's course")
+        leads to the current course of the same kind instead.
+     4. Past courses page (.cc-library): the status after a card's season ("Fall 2026 · Now in session") is
+        written from the dates, and a course that has begun but has no card yet gets one at the top of the list.
+        So a course shows there from its first class, and as a plain past course after its last. */
+  function courseStrips() {
+    var root = q(".cc-landing");
+    if (!root || / cc-cp /.test(" " + root.className + " ") || courseSlug()) { return; }   // not on a course's own page
+    var today = todayYmd(), slugs = Object.keys(COURSES), cfg = CC.courseNext || {};
+    function pageNo(href) {
+      var m = /(?:^|\/\/[^\/]+)\/(\d{5,})\/?(?:[?#]|$)/.exec(href || "") || /\/aid\/(\d{5,})\//.exec(href || "");
+      return m ? ((cfg.moved || {})[m[1]] || m[1]) : "";
+    }
+    function courseOfHref(href) {
+      var id = pageNo(href), ev = /eventid[=\/](\d+)/i.exec(href || ""), hit = null;
+      slugs.forEach(function (k) { var c = COURSES[k]; if ((id && c.page === id) || (ev && c.event === ev[1])) { hit = c; } });
+      return hit;
+    }
+    function courseOfName(name) {
+      var k = evKey(name), hit = null;
+      if (!k) { return null; }
+      slugs.forEach(function (s) { var c = COURSES[s], n = evKey(c.title); if (n && (k === n || k.indexOf(n) >= 0)) { hit = c; } });
+      return hit;
+    }
+    function away(n) { n.hidden = true; n.setAttribute("aria-hidden", "true"); n.style.setProperty("display", "none", "important"); }
+    function label(c) { return c.begun ? "Now in session" : (c.closed ? "Coming up" : "Now enrolling"); }
+
+    // 1 and 2: the strips
+    var MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    function lastDate(text) {
+      var re = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b/gi, m, best = "";
+      while ((m = re.exec(text))) {
+        var v = m[3] + "-" + ("0" + (MON.indexOf(m[1].toLowerCase()) + 1)).slice(-2) + "-" + ("0" + m[2]).slice(-2);
+        if (v > best) { best = v; }
+      }
+      return best;
+    }
+    var typed = [], kinds = {}, anyKind = false, spots = qa(".cc-courses-auto", root);
+    qa(".cc-nowbar", root).forEach(function (bar) {
+      var c = null;
+      qa("a[href]", bar).forEach(function (a) { c = c || courseOfHref(a.getAttribute("href")); });
+      c = c || courseOfName(txt(q(".cc-nowbar__title", bar)));
+      if (c) {
+        typed.push(bar); if (c.kind) { kinds[c.kind] = 1; }
+        if (c.over) { away(bar); }      // at once, before the list arrives: a finished course never shows as current
+        return;
+      }
+      var when = lastDate(txt(q(".cc-nowbar__meta", bar) || bar));
+      if (when && when < today) { away(bar); }
+    });
+    spots.forEach(function (s) {
+      var m = /(?:^|\s)cc-kind-([a-z0-9]+)(?:\s|$)/.exec(s.className);
+      if (m) { kinds[m[1]] = 1; } else { anyKind = true; }
+    });
+    var lib = q(".cc-library", root);
+
+    // 3: a button to a finished course that does not name it
+    qa("a[href]", root).forEach(function (a) {
+      if (a.closest && a.closest(".cc-nowbar, .cc-library, .cc-cp")) { return; }
+      var c = courseOfHref(a.getAttribute("href"));
+      if (!c || !c.over || evKey(txt(a)).indexOf(evKey(c.match || c.title)) >= 0) { return; }
+      var now = currentCourse(c.kind, c.slug);
+      if (now) { a.setAttribute("href", "/" + now.page); }
+    });
+
+    // 4, first half: the status on the cards that are already there
+    var have = {};
+    if (lib) {
+      qa(".cc-course", lib).forEach(function (card) {
+        var c = courseOfName(txt(q(".cc-course__title", card))), when = q(".cc-course__when", card);
+        if (c) { have[c.slug] = 1; }
+        if (!when) { return; }
+        var base = txt(when).replace(/\s*·\s*(now in session|coming up|now enrolling)\s*$/i, "");
+        when.textContent = base + (c && !c.over ? " · " + label(c) : "");
+      });
+    }
+
+    var wantStrips = typed.length || spots.length;
+    var wantCards = lib && slugs.some(function (k) { return COURSES[k].begun && !have[k]; });
+    if ((!wantStrips && !wantCards) || !window.fetch || !window.ccBase) { return; }
+    fetch(window.ccBase + "course-pages.json" + (window.ccV || "")).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
+      var all = (data && data.courses) || null;
+      if (!all) { return; }
+      var live = slugs.filter(function (k) { return all[k] && !COURSES[k].over && COURSES[k].page; })
+        .sort(function (a, b) { return (COURSES[a].starts || "") < (COURSES[b].starts || "") ? -1 : 1; });
+      function strip(k) {
+        var c = all[k], x = COURSES[k], art = c.stripArt || [], pics = [];
+        if (art[0] && art[1]) {
+          pics = [h("img", { "class": "cc-show-wide", src: art[0], alt: "Course art for " + c.title }), h("img", { "class": "cc-show-phone", src: art[1], alt: "Course art for " + c.title })];
+        } else if (art[0] || c.art) { pics = [h("img", { src: art[0] || c.art, alt: "Course art for " + c.title })]; }
+        return h("div", { "class": "cc-nowbar cc-nowbar--auto", id: "course-" + k }, [h("div", { "class": "cc-wrap" }, [h("div", { "class": "cc-nowbar__card" }, [
+          pics.length ? h("div", { "class": "cc-nowbar__art" }, pics) : null,
+          h("div", null, [
+            h("p", { "class": "cc-nowbar__kicker", text: label(x) + (c.eyebrow ? " · " + c.eyebrow : "") }),
+            h("h2", { "class": "cc-nowbar__title cc-head", text: c.title }),
+            c.lead ? h("p", { "class": "cc-nowbar__blurb", text: c.lead }) : null,
+            c.bar ? h("p", { "class": "cc-nowbar__meta", text: c.bar }) : null,
+            h("p", null, [h("a", { "class": "cc-btn cc-btn--accent", href: "/" + x.page, text: "Learn more" })])
+          ])
+        ])])]);
+      }
+      if (wantStrips) {
+        var at = spots[0] || typed[0], made = [];
+        live.forEach(function (k) {
+          if (!anyKind && !kinds[COURSES[k].kind]) { return; }
+          var s = strip(k); at.parentNode.insertBefore(s, at); made.push(s);
+        });
+        typed.forEach(away);
+        made.forEach(function (s) { smartQuotes(s); });
+      }
+      if (wantCards) {
+        var list = q(".cc-courses", lib) || lib, first = q(".cc-course", list);
+        slugs.filter(function (k) { return all[k] && COURSES[k].begun && !have[k]; })
+          .sort(function (a, b) { return (COURSES[a].starts || "") > (COURSES[b].starts || "") ? -1 : 1; })
+          .forEach(function (k) {
+            var c = all[k], x = COURSES[k], href = x.page ? "/" + x.page : "";
+            var card = h("div", { "class": "cc-course cc-course--cover cc-course--auto" + (c.topic ? " cc-tag-" + c.topic : ""), id: "c-" + k }, [
+              c.art ? h("div", { "class": "cc-course__cover" }, [h("img", { src: c.art, alt: "", loading: "lazy" })]) : null,
+              h("p", { "class": "cc-course__when", text: (c.season || "") + (x.over ? "" : (c.season ? " · " : "") + label(x)) }),
+              h("h3", { "class": "cc-course__title cc-head" }, [href ? h("a", { href: href, text: c.title }) : d.createTextNode(c.title)]),
+              c.lead ? h("p", { "class": "cc-course__desc", text: c.lead }) : null,
+              href ? h("div", { "class": "cc-course__foot" }, [h("a", { href: href }, [h("span", { text: "See the course" })])]) : null
+            ]);
+            list.insertBefore(card, first);
+            smartQuotes(card);
+          });
+      }
+    }).catch(function () {});
+  }
+
   /* ---------- Campaign page (ChabadOne fundraising template): jump buttons in the title area ---------- */
   // "Our Donors" is added between the template's two buttons and slides down to the donor list; "About Campaign"
   // slides down to the letter on the page instead of opening the same letter in a popup (Levi, Dec 16, 2026).
@@ -2255,7 +2445,7 @@
 
   /* ---------- Run ---------- */
   onReady(function () {
-    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
+    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, courseStrips, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
       try { fn(); } catch (e) {
         if (window.console) { console.error("[cc-theme]", fn.name, e); }
         if (fn === homeShell) { addClass(html, "cc-shell-failed"); }

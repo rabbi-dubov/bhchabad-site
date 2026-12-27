@@ -1,9 +1,16 @@
 {
-  "_about": "One entry per course page of the new look (theme.js coursePageNext draws every course from this file with one template). Built into test/ and live/ as course-pages.json by tools/build.mjs. Pictures are addresses only: JLI's own public files or pictures already on ChabadOne; no picture files live in this repo. A \"Can I get CE credits?\" answer goes in a course's faq only when that course really offers them (Levi, Nov 27). Dates (Levi, Nov 30): every course has \"kind\" (jli, rcs...), \"starts\" and \"ends\" (YYYY-MM-DD, first and last class). theme.js (courseTimeline) writes the status of a closed or finished course from them: its bar, its Status fact, its \"Next course\" button and the words that replace {next} in closing.text all point to the open course of the same kind that starts soonest. So a new course is added with its own facts only; no older course is edited. \"state\": \"closed\" still marks registration as closed before the last class.",
+  "_about": "One entry per course page of the new look (theme.js coursePageNext draws every course from this file with one template). Built into test/ and live/ as course-pages.json by tools/build.mjs. Pictures are addresses only: JLI's own public files or pictures already on ChabadOne; no picture files live in this repo. A \"Can I get CE credits?\" answer goes in a course's faq only when that course really offers them (Levi, Nov 27). Dates (Levi, Nov 30): every course has \"kind\" (jli, rcs...), \"starts\" and \"ends\" (YYYY-MM-DD, first and last class). theme.js (courseTimeline) writes the status of a closed or finished course from them: its bar, its Status fact, its \"Next course\" button and the words that replace {next} in closing.text all point to the open course of the same kind that starts soonest. So a new course is added with its own facts only; no older course is edited. \"state\": \"closed\" still marks registration as closed before the last class. List facts (Dec 27): \"season\" (\"Winter 2027\"), \"menu\" (the page's name in the Learn menu), \"match\" (the short name by which ChabadOne's event titles are recognised), \"event\" (the event number, only when there is no \"register\" link to read it from) and \"stripArt\" (wide and phone picture for the strip on the Learn page; without it the course art). tools/build.mjs writes a short index of these into theme.js, so the menus, the homepage cards, the Learn and Events strips, the Past courses page and the page-not-found page all follow this one list: a finished course leaves the menu and the strips and shows as a past course by itself.",
   "courses": {
     "missing-piece": {
       "page": "7645556",
       "state": "open",
+      "season": "Winter 2027",
+      "menu": "JLI course: The Missing Piece",
+      "match": "Missing Piece",
+      "stripArt": [
+        "https://w2.chabad.org/media/images/1395/PcKv13955219.jpg",
+        "https://w2.chabad.org/media/images/1395/mYrJ13955019.jpg"
+      ],
       "register": "/tools/events/register.asp?eventid=24326",
       "regDate": "Six Wednesdays, Jan 20 to Feb 24, 2027 · 11:00 am or 7:00 pm",
       "colors": {
@@ -157,6 +164,14 @@
     "kabbalah": {
       "page": "7645563",
       "state": "closed",
+      "event": "23504",
+      "season": "Fall 2026",
+      "menu": "JLI course: Kabbalah",
+      "match": "Kabbalah",
+      "stripArt": [
+        "https://w2.chabad.org/media/images/1393/EBUO13937468.jpg",
+        "https://w2.chabad.org/media/images/1393/iYqz13937469.jpg"
+      ],
       "colors": {
         "bg": "#DDD8CC",
         "ink": "#2F2A1F",
@@ -271,6 +286,9 @@
     "genesis": {
       "page": "7593500",
       "state": "open",
+      "season": "2026–27",
+      "menu": "Women’s learning: NEXT GENesis",
+      "match": "NEXT GENesis",
       "register": "/tools/events/register.asp?eventid=23481",
       "colors": {
         "bg": "#ECE8E4",
