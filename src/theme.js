@@ -2585,9 +2585,11 @@
         dlg.setAttribute("aria-label", groupName(g));
         var cover = thumb(g.rows[0], g.kind === "c" ? String(g.ch) : "", true);
         cover.className += " cc-tl__dlg-cover";
-        dlgBody.appendChild(cover);
-        dlgBody.appendChild(h("p", { "class": "cc-eyebrow", text: lessonsWord(g.rows.length) }));
-        dlgBody.appendChild(h("h2", { "class": "cc-h2 cc-head", text: groupName(g) }));
+        // cover beside the chapter's name on computers (a full-width cover filled a short screen), above it on phones
+        dlgBody.appendChild(h("div", { "class": "cc-tl__dlg-top" }, [cover, h("div", null, [
+          h("p", { "class": "cc-eyebrow", text: lessonsWord(g.rows.length) }),
+          h("h2", { "class": "cc-h2 cc-head", text: groupName(g) })
+        ])]));
         dlgBody.appendChild(h("ol", { "class": "cc-tl__rows" }, g.rows.map(rowNode)));
         smartQuotes(dlgBody);
         dlg.showModal();

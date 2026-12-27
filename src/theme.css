@@ -2882,8 +2882,10 @@ html body.cco_body .cc-tl__tile:hover .cc-tl__tile-t { color: var(--cc-primary);
 html body.cco_body .cc-tl__tile-more { display: block; margin-top: 5px; font-size: 14px; color: var(--cc-muted); }
 /* the pop-up: the chapter's cover across the top, then its lessons */
 html body.cco_body .cc-dialog.cc-tl__dlg { width: min(720px, calc(100vw - 32px)); }
-html body.cco_body .cc-tl__dlg-cover { margin: -40px -36px 24px; border-radius: 0; }
-html body.cco_body .cc-tl__dlg .cc-h2 { margin-bottom: 20px; }
+html body.cco_body .cc-tl__dlg-top { display: flex; align-items: center; gap: 28px; margin: 0 44px 24px 0; }
+html body.cco_body .cc-tl__dlg-top > .cc-tl__dlg-cover { flex: 0 0 46%; box-shadow: var(--cc-shadow); }
+html body.cco_body .cc-tl__dlg-top > div { flex: 1 1 0; min-width: 0; }
+html body.cco_body .cc-tl__dlg .cc-h2 { margin-bottom: 0; }
 html body.cco_body .cc-tl__dlg .cc-tl__rows { border-top: 1px solid var(--cc-line); padding-top: 16px !important; }
 html body.cco_body .cc-tl__dlg .cc-dialog__x { z-index: 2; box-shadow: 0 2px 8px rgba(47, 6, 25, .3); }
 @media (prefers-reduced-motion: reduce) {
@@ -2903,5 +2905,6 @@ html body.cco_body .cc-tl__dlg .cc-dialog__x { z-index: 2; box-shadow: 0 2px 8px
   html body.cco_body .cc-tl__badge { top: 7px; left: 7px; min-width: 30px; height: 30px; font-size: 13px; }
   html body.cco_body .cc-tl__chip { right: 7px; bottom: 7px; padding: 4px 8px; font-size: 11px; }
   html body.cco_body .cc-tl__thumb-n { font-size: 48px; }
-  html body.cco_body .cc-tl__dlg-cover { margin: -40px -36px 20px; }
+  html body.cco_body .cc-tl__dlg-top { flex-direction: column; align-items: stretch; gap: 0; margin: 0 0 20px; }
+  html body.cco_body .cc-tl__dlg-top > .cc-tl__dlg-cover { flex: 0 0 auto; margin: -40px -36px 20px; border-radius: 0; box-shadow: none; }
 }
