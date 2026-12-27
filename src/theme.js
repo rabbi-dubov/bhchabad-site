@@ -2549,9 +2549,8 @@
       var wrap = q(".cc-wrap", box) || box;
       wrap.textContent = "";
       [
-        h("p", { "class": "cc-eyebrow", text: "Every lesson" }),
         h("h2", { "class": "cc-h2 cc-head", text: "Chapter by chapter" }),
-        h("p", { "class": "cc-lede", text: "Each lesson is about an hour, and each stands on its own. Start at the beginning, pick up with the latest, or go straight to the chapter you are learning." }),
+        h("p", { "class": "cc-lede", text: "Every class" + (/^\d{4}/.test(first.date) ? " since " + ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"][+first.date.slice(5, 7) - 1] + " " + first.date.slice(0, 4) : "") + ", in the order it was taught. Start at the beginning, pick up with the latest, or go straight to the chapter you are learning." }),
         h("div", { "class": "cc-tl__top" }, [
           card("cc-tl__card--first", "Start here", first, ["Lesson 1", first.min ? first.min + " min" : ""].filter(Boolean).join(" · ")),
           card("cc-tl__card--latest", "Latest lesson", last, [whereLabel(last), meta(last)].filter(Boolean).join(" · "))
