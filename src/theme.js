@@ -2340,8 +2340,11 @@
       if (a.closest && a.closest(".cc-nowbar, .cc-library, .cc-cp")) { return; }
       var c = courseOfHref(a.getAttribute("href"));
       if (!c || !c.over || evKey(txt(a)).indexOf(evKey(c.match || c.title)) >= 0) { return; }
-      var now = currentCourse(c.kind, c.slug);
-      if (now) { a.setAttribute("href", "/" + now.page); }
+      // between courses (none in session, none announced): the one that finished last
+      var now = currentCourse(c.kind, c.slug) || slugs.map(function (k) { return COURSES[k]; })
+        .filter(function (x) { return x.over && x.page && x.kind === c.kind; })
+        .sort(function (x, y) { return (x.ends || "") > (y.ends || "") ? -1 : 1; })[0];
+      if (now && now !== c) { a.setAttribute("href", "/" + now.page); }
     });
 
     // 4, first half: the status on the cards that are already there
