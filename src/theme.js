@@ -2308,7 +2308,13 @@
 
     // 1 and 2: the strips
     var MON = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
-    function lastDate(text) {
+    // The day a typed strip is about. A strip may say it outright (data-until="2027-03-23" on the .cc-nowbar);
+    // otherwise the last full date in its line counts, unless the line speaks of a beginning or a deadline
+    // ("from May 4, 2027", "starts ...", "RSVP by ..."): then the date is not the end, and the strip stays.
+    function lastDate(text, bar) {
+      var until = bar && bar.getAttribute("data-until");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(until || "")) { return until; }
+      if (/\b(from|starts?|starting|begins?|beginning|since|by|until|through)\b/i.test(text)) { return ""; }
       var re = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b/gi, m, best = "";
       while ((m = re.exec(text))) {
         var v = m[3] + "-" + ("0" + (MON.indexOf(m[1].toLowerCase()) + 1)).slice(-2) + "-" + ("0" + m[2]).slice(-2);
@@ -2316,7 +2322,7 @@
       }
       return best;
     }
-    var typed = [], kinds = {}, anyKind = false, spots = qa(".cc-courses-auto", root);
+    var typed = [], kinds = {}, spots = qa(".cc-courses-auto", root);
     qa(".cc-nowbar", root).forEach(function (bar) {
       var c = null;
       qa("a[href]", bar).forEach(function (a) { c = c || courseOfHref(a.getAttribute("href")); });
@@ -2326,20 +2332,20 @@
         if (c.over) { away(bar); }      // at once, before the list arrives: a finished course never shows as current
         return;
       }
-      var when = lastDate(txt(q(".cc-nowbar__meta", bar) || bar));
+      var when = lastDate(txt(q(".cc-nowbar__meta", bar) || bar), bar);
       if (when && when < today) { away(bar); }
     });
-    spots.forEach(function (s) {
-      var m = /(?:^|\s)cc-kind-([a-z0-9]+)(?:\s|$)/.exec(s.className);
-      if (m) { kinds[m[1]] = 1; } else { anyKind = true; }
-    });
+    function spotKind(s) { var m = /(?:^|\s)cc-kind-([a-z0-9]+)(?:\s|$)/.exec(s.className); return m ? m[1] : ""; }
     var lib = q(".cc-library", root);
 
     // 3: a button to a finished course that does not name it
     qa("a[href]", root).forEach(function (a) {
       if (a.closest && a.closest(".cc-nowbar, .cc-library, .cc-cp")) { return; }
       var c = courseOfHref(a.getAttribute("href"));
-      if (!c || !c.over || evKey(txt(a)).indexOf(evKey(c.match || c.title)) >= 0) { return; }
+      if (!c || !c.over) { return; }
+      // "names it": in the link's own words, or in the card or sentence the link sits in ("Kabbalah ... Learn more")
+      var name = evKey(c.match || c.title), box = a.closest ? a.closest(".cc-card, .cc-ev, .cc-callout, .cc-course, li, p") : null;
+      if (!name || evKey(txt(a)).indexOf(name) >= 0 || (box && evKey(txt(box)).indexOf(name) >= 0)) { return; }
       // between courses (none in session, none announced): the one that finished last
       var now = currentCourse(c.kind, c.slug) || slugs.map(function (k) { return COURSES[k]; })
         .filter(function (x) { return x.over && x.page && x.kind === c.kind; })
@@ -2384,10 +2390,16 @@
         ])])]);
       }
       if (wantStrips) {
-        var at = spots[0] || typed[0], made = [];
-        live.forEach(function (k) {
-          if (!anyKind && !kinds[COURSES[k].kind]) { return; }
-          var s = strip(k); at.parentNode.insertBefore(s, at); made.push(s);
+        // each marked spot gets the courses of its own kind (every kind when it names none); a page without a
+        // spot gets them where its first typed course strip stood, for the kinds its typed strips were about
+        var made = [];
+        (spots.length ? spots : [typed[0]]).forEach(function (at) {
+          var only = spots.length ? spotKind(at) : "";
+          live.forEach(function (k) {
+            var kind = COURSES[k].kind;
+            if (spots.length ? (only && kind !== only) : !kinds[kind]) { return; }
+            var s = strip(k); at.parentNode.insertBefore(s, at); made.push(s);
+          });
         });
         typed.forEach(away);
         made.forEach(function (s) { smartQuotes(s); });
@@ -2435,10 +2447,12 @@
       watch: '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>'
     };
     function plain(t) { return String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, ""); }
+    // for searching: small letters, and one kind of apostrophe and quotation mark (phones type the curly ones)
+    function straight(t) { return String(t || "").toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"'); }
     function parse(title) {
       var t = String(title || "").replace(/^\s*(the\s+)?tanya\b\s*[-–:|]?\s*/i, "").trim(), m;
       if ((m = /^ch\.?\s*(\d+)\s*(?:\((\d+)\))?(?:\s*[-–]\s*(?:ch\.?\s*)?(\d+)\s*(?:\((\d+)\))?)?\s*:\s*(.+)$/i.exec(t))) {
-        return { kind: "c", ch: +m[1], part: m[2] ? +m[2] : 0, into: m[3] ? +m[3] : 0, name: m[5] };
+        return { kind: "c", ch: +m[1], part: m[2] ? +m[2] : 0, into: m[3] ? +m[3] : 0, intoPart: m[4] ? +m[4] : 0, name: m[5] };
       }
       if ((m = /^review\s+ch\.?\s*(\d+)\s*[-–]\s*(\d+)\s*(?::\s*(.+))?$/i.exec(t))) { return { kind: "r", from: +m[1], to: +m[2], name: m[3] || "Review" }; }
       if ((m = /^(.*?)\s*\(ch\.?\s*(\d+)\s*[-–]\s*(\d+)\)\s*$/i.exec(t))) { return { kind: "r", from: +m[2], to: +m[3], name: m[1].replace(/\s*\|\s*part\s*\d+\s*:\s*/i, ": ") }; }
@@ -2453,7 +2467,7 @@
     function meta(l) { return [monthYear(l.date), l.min ? l.min + " min" : ""].filter(Boolean).join(" · "); }
     function partLabel(l) {
       var p = l.p;
-      if (p.kind === "c") { return [p.part ? "Part " + p.part : "", p.into ? "into chapter " + p.into : ""].filter(Boolean).join(", "); }
+      if (p.kind === "c") { return [p.part ? "Part " + p.part : "", p.into ? "into chapter " + p.into : "", p.from ? "begins in chapter " + p.from : ""].filter(Boolean).join(", "); }
       if (p.kind === "r") { return "Chapters " + p.from + "–" + p.to; }
       if (p.kind === "i") { return p.label || "Introduction"; }
       return "Special lesson";
@@ -2467,7 +2481,7 @@
     function goLinks(l) {
       return h("div", { "class": "cc-tl__links" }, [["listen", "Listen", l.listen], ["watch", "Watch", l.watch]].map(function (x) {
         if (!x[2]) { return null; }
-        var a = h("a", { "class": "cc-tl__go", href: x[2], target: "_blank", rel: "noopener", "aria-label": x[1] + ": " + l.p.name });
+        var a = h("a", { "class": "cc-tl__go", href: x[2], target: "_blank", rel: "noopener", "aria-label": x[1] + ": " + l.p.name + " (opens in a new tab)" });
         a.innerHTML = ICON[x[0]]; a.appendChild(h("span", { text: x[1] }));
         return a;
       }));
@@ -2491,6 +2505,13 @@
         if (!cur || cur.key !== key) { cur = { key: key, kind: k, ch: l.p.ch || 0, rows: [] }; groups.push(cur); }
         if (k === "c") { chapters[l.p.ch] = cur; }
         cur.rows.push(l);
+        // a lesson that runs on into the next chapter ("Ch. 6 (3) - 7 (1)") is listed there too, so chapter 7
+        // does not open at its part 2; the second line is marked `also` and is not counted twice
+        if (k === "c" && l.p.into && l.p.into !== l.p.ch && !chapters[l.p.into]) {
+          cur = { key: "c" + l.p.into, kind: "c", ch: l.p.into, rows: [] }; groups.push(cur); chapters[l.p.into] = cur;
+          cur.rows.push({ n: l.n, date: l.date, raw: l.raw, min: l.min, listen: l.listen, watch: l.watch, also: true,
+            p: { kind: "c", ch: l.p.into, part: l.p.intoPart, from: l.p.ch, name: l.p.name } });
+        }
       });
       var nCh = groups.filter(function (g) { return g.kind === "c"; }).length, first = list[0], last = list[list.length - 1], show = data.show || {};
       function card(cls, kicker, l, note) {
@@ -2509,7 +2530,7 @@
       var body = h("div", { "class": "cc-tl__list" }, groups.map(function (g) {
         var word = g.kind === "c" ? "Chapter" : g.kind === "r" ? "Review" : g.kind === "i" ? "Start here" : "Special";
         var sec = h("section", { "class": "cc-tl__group cc-tl__group--" + g.kind, id: g.kind === "c" ? "tanya-ch-" + g.ch : null }, [
-          h("h3", { "class": "cc-tl__head" }, [h("span", { "class": "cc-tl__word", text: word }), g.kind === "c" ? h("span", { "class": "cc-tl__num cc-head", text: String(g.ch) }) : null]),
+          h("h3", { "class": "cc-tl__head" }, [h("span", { "class": "cc-tl__word", text: word }), g.kind === "c" ? d.createTextNode(" ") : null, g.kind === "c" ? h("span", { "class": "cc-tl__num cc-head", text: String(g.ch) }) : null]),
           h("ol", { "class": "cc-tl__rows" }, g.rows.map(function (l) {
             var pl = partLabel(l), li = h("li", { "class": "cc-tl__row" }, [
               h("div", { "class": "cc-tl__text" }, [
@@ -2518,7 +2539,7 @@
               ]),
               goLinks(l)
             ]);
-            rows.push({ li: li, l: l, text: (l.p.name + " " + pl + " " + word).toLowerCase() });
+            rows.push({ li: li, l: l, text: straight(l.p.name + " " + pl + " " + word) });
             return li;
           }))
         ]);
@@ -2528,7 +2549,7 @@
         groups.filter(function (g) { return g.kind === "c"; }).map(function (g) { return h("a", { href: "#tanya-ch-" + g.ch, text: String(g.ch), "aria-label": "Chapter " + g.ch }); })));
       function total() { return list.length + " lessons · " + nCh + " chapters so far"; }
       function filter() {
-        var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), shown = 0;
+        var words = straight(input.value).split(/\s+/).filter(Boolean), shown = 0;
         rows.forEach(function (r) {
           var p = r.l.p, hit = words.every(function (w) {
             w = w.replace(/^ch\.?$|^chapter$/, "");
@@ -2537,7 +2558,7 @@
             return r.text.indexOf(w) >= 0;
           });
           r.li.hidden = !hit;
-          if (hit) { shown++; }
+          if (hit && !r.l.also) { shown++; }
         });
         qa(".cc-tl__group", body).forEach(function (sec) { sec.hidden = !qa(".cc-tl__row", sec).some(function (li) { return !li.hidden; }); });
         none.hidden = shown > 0;
@@ -2547,6 +2568,9 @@
       input.addEventListener("input", filter);
       var follow = [["Spotify", show.spotify], ["Apple Podcasts", show.apple], ["YouTube", show.youtube]].filter(function (x) { return x[1]; });
       var wrap = q(".cc-wrap", box) || box;
+      // drawn a second time when the feed brings new lessons: what the visitor typed in the search box stays
+      var was = q(".cc-tl__input", wrap), typedNow = was ? was.value : "", hadFocus = !!was && d.activeElement === was;
+      input.value = typedNow;
       wrap.textContent = "";
       [
         h("h2", { "class": "cc-h2 cc-head", text: "Chapter by chapter" }),
@@ -2567,6 +2591,7 @@
         }))) : null
       ].forEach(function (n) { if (n) { wrap.appendChild(n); } });
       filter();
+      if (hadFocus) { try { input.focus(); } catch (e) {} }
       smartQuotes(wrap);
       addClass(box, "cc-tl--ready");
       var part = /^#tanya-ch-\d+$/.test(location.hash) ? d.getElementById(location.hash.slice(1)) : null;
@@ -2590,7 +2615,9 @@
           function tx(tag) { var n = it.getElementsByTagName(tag)[0]; return n ? (n.textContent || "").trim() : ""; }
           var when = new Date(tx("pubDate")), title = tx("title");
           if (!title || isNaN(when.getTime())) { return; }
-          var ymd = when.toISOString().slice(0, 10);
+          // the visitor's own calendar day, as everywhere else in this script (not UTC: an evening lesson
+          // on the last day of a month would show under the next month)
+          var ymd = when.getFullYear() + "-" + ("0" + (when.getMonth() + 1)).slice(-2) + "-" + ("0" + when.getDate()).slice(-2);
           if (ymd <= lastDate || known[plain(title)]) { return; }
           var dur = tx("itunes:duration"), bits = dur.split(":").map(Number), secs = bits.length === 3 ? bits[0] * 3600 + bits[1] * 60 + bits[2] : bits.length === 2 ? bits[0] * 60 + bits[1] : +dur || 0;
           var link = tx("link");

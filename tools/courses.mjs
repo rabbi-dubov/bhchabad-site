@@ -12,8 +12,9 @@ export const COURSE_MARK = '/*@@COURSES*/{}/*@@*/';
 // build.mjs stores them beside a build; check.mjs compares them to tell a build that is older than its sources.
 export function sourcePrints(root) {
   const out = {};
-  for (const f of ['src/theme.js', 'src/theme.css', 'src/course-pages.json']) {
-    out[f] = crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex').slice(0, 16);
+  for (const f of ['src/theme.js', 'src/theme.css', 'src/course-pages.json', 'data/tanya-lessons.json']) {
+    if (!fs.existsSync(path.join(root, f))) { continue; }
+    out[f] =crypto.createHash('sha256').update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n'), 'utf8').digest('hex').slice(0, 16);
   }
   return out;
 }
@@ -37,7 +38,7 @@ export function courseIndex(root) {
     if (!day.test(c.starts || '') || !day.test(c.ends || '')) { bad('"starts" and "ends" must be dates like 2027-01-20 (first and last class)'); }
     else if (c.ends < c.starts) { bad('"ends" is before "starts"'); }
     if (!['open', 'closed'].includes(c.state)) { bad('"state" must be "open" or "closed"'); }
-    const ev = /eventid=(\d+)/.exec(c.register || '');
+    const ev = /eventid[=\/](\d+)/i.exec(c.register || '');   // register.asp?eventid=N or register_cdo/eventid/N
     const event = ev ? ev[1] : (c.event ? String(c.event) : '');
     if (c.state === 'open' && !ev) { bad('an open course needs its "register" link (...register.asp?eventid=NUMBER)'); }
     if (event && events[event]) { bad(`event ${event} already belongs to "${events[event]}"`); }

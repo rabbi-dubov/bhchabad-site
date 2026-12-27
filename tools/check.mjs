@@ -22,7 +22,8 @@ const read = f => fs.readFileSync(path.join(root, f), 'utf8');
 const exists = f => fs.existsSync(path.join(root, f));
 const problems = [], notes = [], passed = [];
 const problem = m => problems.push(m), note = m => notes.push(m), ok = m => passed.push(m);
-const today = new Date().toISOString().slice(0, 10);
+// today on this computer's own calendar (the site compares course dates the same way, in the visitor's day)
+const now = new Date(), today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
 // ---------- 1. Sources ----------
 const js = read('src/theme.js'), css = read('src/theme.css');
@@ -86,7 +87,7 @@ try {
   const files = ['src/theme.js', 'src/theme.css', 'src/course-pages.json', 'loader/header.html', 'loader/footer.html']
     .concat(exists('pages') ? fs.readdirSync(path.join(root, 'pages')).map(f => 'pages/' + f) : [])
     .concat(exists('campaign') ? fs.readdirSync(path.join(root, 'campaign')).map(f => 'campaign/' + f) : [])
-    .filter(exists);
+    .filter(f => exists(f) && fs.statSync(path.join(root, f)).isFile());
   let clean = true;
   for (const f of files) {
     const t = read(f);
