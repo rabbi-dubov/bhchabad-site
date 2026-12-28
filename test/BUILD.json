@@ -1,9 +1,9 @@
 {
-  "version": "20261227.2022",
+  "version": "20261228.0325",
   "sources": {
-    "src/theme.js": "2d36350f64a73e9d",
-    "src/theme.css": "53f58d5985ddeb84",
-    "src/course-pages.json": "de7884767481ef6f",
+    "src/theme.js": "2c359f58e29559da",
+    "src/theme.css": "dabbe9ea9eb3abc8",
+    "src/course-pages.json": "2520102814b18f83",
     "data/tanya-lessons.json": "35fe0bbd94ccb4db"
   }
 }

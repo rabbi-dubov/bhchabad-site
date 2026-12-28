@@ -1477,6 +1477,18 @@
     var root = q(".cc-landing");
     if (!root) { return; }
     addClass(html, "cc-landing-page");
+    // ChabadOne's editor can split one button into two when a page is saved ("Begin" + "studying", each its own
+    // link to the same place; seen again Dec 27 on the Tanya Project page). Two buttons side by side with the
+    // same address and the same look are one button: they are joined again here.
+    qa("a.cc-btn", root).forEach(function (a) {
+      var n = a.nextElementSibling;
+      while (n && a.parentNode && n.tagName === "A" && n.className === a.className && n.getAttribute("href") === a.getAttribute("href")) {
+        var s = q("span", a) || a, dead = n;
+        s.textContent = (txt(a) + " " + txt(n)).replace(/\s+/g, " ").trim();
+        n = n.nextElementSibling;
+        dead.parentNode.removeChild(dead);
+      }
+    });
     qa(".cc-quotes", root).forEach(function (box) {
       var items = parseTestimonials(box);
       if (!items.length) { return; }
@@ -1997,14 +2009,23 @@
     ]);
     var artImg = c.art ? h("img", { src: c.art, alt: c.artAlt || "", style: c.artPos ? "object-position:" + c.artPos : null }) : null;
     var banner = c.opening === "banner";
+    // "blend" (Levi, Dec 27, on The Missing Piece: "a more polished hero banner ... more seamless more like the way
+    // the kabbalah banner looked"): one continuous ground for the whole opening, made from the course art itself
+    // (a soft, blurred copy fills the width), the art at the right with its edges fading into that ground instead
+    // of sitting in a box, and the words at the left, as on the Kabbalah page. No seam down the middle.
+    var blend = c.opening === "blend";
     // a faint line pattern taken from the course's own graphics (hexagons for The Missing Piece) behind the words
     var lines = (c.pattern || []).filter(function (p) { return /^[MmLlHhVvZz0-9 .,-]+$/.test(p); });
-    if (lines.length && !banner) {
+    if (lines.length && !banner && !blend) {
       var pat = h("span", { "class": "cc-cp__pattern", "aria-hidden": "true" });
       pat.innerHTML = '<svg viewBox="0 0 680 660" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1.5">' + lines.map(function (p) { return '<path d="' + p + '"/>'; }).join("") + "</svg>";
       words.insertBefore(pat, words.firstChild);
     }
-    var top = h("header", { "class": "cc-cp__top cc-cp__top--" + (banner ? "banner" : "split") }, banner ? [
+    var top = blend ? h("header", { "class": "cc-cp__top cc-cp__top--blend" }, [
+      c.art ? h("img", { "class": "cc-cp__backdrop", src: c.art, alt: "", "aria-hidden": "true" }) : null,
+      artImg ? h("div", { "class": "cc-cp__art" }, [artImg]) : null,
+      h("div", { "class": "cc-wrap" }, [words])
+    ]) : h("header", { "class": "cc-cp__top cc-cp__top--" + (banner ? "banner" : "split") }, banner ? [
       c.banner ? h("img", { "class": "cc-cp__backdrop", src: c.banner, alt: "" }) : null,
       h("div", { "class": "cc-wrap" }, [words, artImg ? h("div", { "class": "cc-cp__art" }, [artImg]) : null])
     ] : [artImg ? h("div", { "class": "cc-cp__art" }, [artImg]) : null, words]);

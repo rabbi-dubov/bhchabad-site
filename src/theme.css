@@ -2908,3 +2908,39 @@ html body.cco_body .cc-tl__dlg .cc-dialog__x { z-index: 2; box-shadow: 0 2px 8px
   html body.cco_body .cc-tl__dlg-top { flex-direction: column; align-items: stretch; gap: 0; margin: 0 0 20px; }
   html body.cco_body .cc-tl__dlg-top > .cc-tl__dlg-cover { flex: 0 0 auto; margin: -40px -36px 20px; border-radius: 0; box-shadow: none; }
 }
+
+/* ---------- 34. COURSE PAGE OPENING, "BLEND" (html.cc-v2; Levi, Dec 27, 2026, on The Missing Piece: "a more polished
+   hero banner ... more seamless more like the way the kabbalah banner looked") ----------
+   The "split" opening puts the course art in one half and a flat panel in the other: a seam runs down the middle.
+   Here the whole opening is one ground: a soft blurred copy of the art fills the width over the course color, the
+   art itself sits at the right and fades into that ground on every side, and the words stand at the left, as on
+   the Kabbalah page. On tablets and phones the words come first and the art follows, fading in from the top.
+   Set per course with "opening": "blend" in src/course-pages.json. */
+html.cc-v2 body.cco_body .cc-cp__top--blend { position: relative; overflow: hidden; isolation: isolate; }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__backdrop { position: absolute; top: -12%; left: -6%; width: 112% !important; height: 124% !important; max-width: none; object-fit: cover; opacity: .5; filter: blur(64px) saturate(1.15); z-index: -2; pointer-events: none; }
+html.cc-v2 body.cco_body .cc-cp__top--blend::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(90deg, var(--cp-bg) 0%, var(--cp-bg) 30%, transparent 72%); }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__art { position: absolute; top: 0; right: 0; bottom: 0; width: min(60%, 900px); z-index: -1; }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__art img { position: absolute; top: 0; left: 0; width: 100% !important; height: 100% !important; max-width: none; object-fit: cover;
+  -webkit-mask-image: radial-gradient(ellipse 66% 72% at 54% 48%, #000 52%, transparent 100%); mask-image: radial-gradient(ellipse 66% 72% at 54% 48%, #000 52%, transparent 100%); }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-wrap { position: relative; display: flex; align-items: center; box-sizing: border-box; min-height: min(660px, 78vh); padding-top: 84px; padding-bottom: 124px; }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__words { flex: 0 1 50%; min-width: 0; }
+html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__title { font-size: clamp(42px, 5.6vw, 86px) !important; }
+@media (max-width: 1039px) {
+  html.cc-v2 body.cco_body .cc-cp__top--blend { display: flex; flex-direction: column; }
+  html.cc-v2 body.cco_body .cc-cp__top--blend::before { background: linear-gradient(180deg, var(--cp-bg) 0%, var(--cp-bg) 36%, transparent 78%); }
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-wrap { order: 1; min-height: 0; padding-top: 56px; padding-bottom: 8px; }
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__words { flex-basis: 100%; }
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__art { order: 2; position: relative; width: 100%; height: clamp(300px, 62vw, 460px); margin-bottom: 72px; }
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__art img { -webkit-mask-image: radial-gradient(ellipse 78% 74% at 50% 52%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 78% 74% at 50% 52%, #000 50%, transparent 100%); }
+}
+@media (max-width: 760px) {
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-wrap { padding-top: 36px; }
+  html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__art { margin-bottom: 40px; }
+}
+
+/* ---------- 33b. TANYA PROJECT PAGE TOP ON PHONES (seen live Dec 27: the book stood first, 335px wide and 540px tall,
+   and pushed the title off the first screen) ---------- */
+@media (max-width: 760px) {
+  html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media { order: 2; flex-basis: 100%; }
+  html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media > img { width: 190px !important; max-width: 60% !important; }
+}
