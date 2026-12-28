@@ -1480,12 +1480,15 @@
     // ChabadOne's editor can split one button into two when a page is saved ("Begin" + "studying", each its own
     // link to the same place; seen again Dec 27 on the Tanya Project page). Two buttons side by side with the
     // same address and the same look are one button: they are joined again here.
-    qa("a.cc-btn", root).forEach(function (a) {
-      var n = a.nextElementSibling;
-      while (n && a.parentNode && n.tagName === "A" && n.className === a.className && n.getAttribute("href") === a.getAttribute("href")) {
+    // (Dec 27 audit: the same on a plain link, "Watch" + "the classes" on a Past courses card, so every link is looked at.)
+    qa("a[href]", root).forEach(function (a) {
+      if (!a.parentNode) { return; }   // already joined into the link before it
+      function nextLink(x) { var s = x.nextSibling; while (s && s.nodeType === 3 && !/\S/.test(s.nodeValue)) { s = s.nextSibling; } return s && s.nodeType === 1 ? s : null; }
+      var n = nextLink(a);
+      while (n && n.tagName === "A" && n.className === a.className && n.getAttribute("href") === a.getAttribute("href") && !q("img", n) && !q("img", a)) {
         var s = q("span", a) || a, dead = n;
         s.textContent = (txt(a) + " " + txt(n)).replace(/\s+/g, " ").trim();
-        n = n.nextElementSibling;
+        n = nextLink(n);
         dead.parentNode.removeChild(dead);
       }
     });
@@ -2445,6 +2448,24 @@
     }).catch(function () {});
   }
 
+  /* ---------- Small repairs to the platform's own markup (audit of Dec 27, 2026) ---------- */
+  function platformTidy() {
+    // an empty, invisible logo link in the header took a keyboard stop between the site name and "About"
+    qa("a.menu_logo").forEach(function (a) {
+      if (!txt(a) && !q("img, svg", a)) { a.setAttribute("tabindex", "-1"); a.setAttribute("aria-hidden", "true"); }
+    });
+    // the events list invited every visitor to log in to ChabadOne ("Login to expedite the registration
+    // process", "Login before registering"): nobody needs an account to register, so those lines step aside
+    if (q(".event")) {
+      qa("a[href*='/tools/login/']").forEach(function (a) {
+        if ((a.closest && a.closest("#header, #cc-footer, footer, nav")) || !/^\s*log\s?in\b/i.test(txt(a))) { return; }
+        var box = a.parentNode, t = box ? txt(box) : "";
+        var gone = box && t.length < 90 && /^\s*log\s?in\b/i.test(t) && !q("form, input, .event", box) ? box : a;
+        gone.setAttribute("aria-hidden", "true"); gone.style.setProperty("display", "none", "important");
+      });
+    }
+  }
+
   /* ---------- Tanya: every lesson, chapter by chapter (any page with a .cc-tanya-lessons block) ----------
      The master plan: "every lesson listed by chapter ... Listeners ask for this more than anything."
      Page markup: <div class="cc-tanya-lessons"><div class="cc-wrap"> a line with the podcast links, shown only
@@ -2780,7 +2801,7 @@
 
   /* ---------- Run ---------- */
   onReady(function () {
-    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, courseStrips, tanyaLessons, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
+    [favicon, header, noticeBar, footer, shabbatTimes, homeShell, landingPage, coursePageNext, courseLibrary, courseStrips, tanyaLessons, registration, registrationCourse, registrationDate, registrationCap, rsvpJump, hashSettle, closedCourse, eventsListClosed, platformTidy, notFound, subscribePage, campaignJump, fixLinks, smartQuotes].forEach(function (fn) {
       try { fn(); } catch (e) {
         if (window.console) { console.error("[cc-theme]", fn.name, e); }
         if (fn === homeShell) { addClass(html, "cc-shell-failed"); }

@@ -2944,3 +2944,17 @@ html.cc-v2 body.cco_body .cc-cp__top--blend .cc-cp__title { font-size: clamp(42p
   html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media { order: 2; flex-basis: 100%; }
   html body.cco_body .cc-landing .cc-hero.cc-hero--tp .cc-hero__media > img { width: 190px !important; max-width: 60% !important; }
 }
+
+/* ---------- 35. FOUND IN THE DEC 27 AUDIT (report: Website\_claude-previews\site-audit-2026-12-27.md, private) ----------
+   A3: First Name and Last Name of the homepage sign-up showed no sign of keyboard focus (a platform rule removed
+       the outline from text boxes; the Email box kept it).
+   A11: tap targets on phones: the dots under a rotating quote were 10px, the footer links 19px tall.
+   P2: on phones the platform printed its own unstyled "Quick Links" box (Contact, Subscribe, Donate, a pale
+       yellow heading) under the search and newsletter pages; the site's footer already has those links. */
+html body.cco_body input[type="text"]:focus-visible, html body.cco_body input:not([type]):focus-visible { outline: 2px solid var(--cc-focus) !important; outline-offset: 2px !important; }
+html body.cco_body .cc-testimonials__dots button { position: relative; }
+html body.cco_body .cc-testimonials__dots button::after { content: ""; position: absolute; top: -16px; right: -5px; bottom: -16px; left: -5px; }
+html body.cco_body .local-navigation-quick-links { display: none !important; }
+@media (max-width: 760px) {
+  html body.cco_body #cc-footer a { display: inline-block; padding-top: 6px; padding-bottom: 6px; }
+}
